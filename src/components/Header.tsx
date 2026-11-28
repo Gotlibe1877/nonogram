@@ -1,6 +1,7 @@
 "use client";
 
 import { useAbout } from "@/components/AboutProvider";
+import { withBase } from "@/lib/basePath";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 
@@ -14,7 +15,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="wrap site-header__inner">
-        <a className="brand" href="/" aria-label={text("brand")}>
+        <a className="brand" href={withBase("/")} aria-label={text("brand")}>
           <span className="brand__seal kanji" aria-hidden="true">
             乃
           </span>
@@ -25,8 +26,8 @@ export function Header() {
         </a>
 
         <nav className="nav" aria-label={text("nav.label")}>
-          <a href="/#puzzles">{t("nav.puzzles")}</a>
-          <a href="/#how">{t("nav.how")}</a>
+          <a href={withBase("/#puzzles")}>{t("nav.puzzles")}</a>
+          <a href={withBase("/#how")}>{t("nav.how")}</a>
           <button type="button" onClick={openAbout}>
             {t("nav.about")}
           </button>

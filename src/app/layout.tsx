@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/Providers";
+import { withBase } from "@/lib/basePath";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: "Нонограм — тушь, клетка и тишина",
   description:
     "Японские кроссворды в эстетике средневековой Японии: рисовая бумага, тушь и картина, которая проступает шаг за шагом.",
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: withBase("/favicon.svg") },
   openGraph: {
     title: "Нонограм — тушь, клетка и тишина",
     description:

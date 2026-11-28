@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import { withBase } from "@/lib/basePath";
 import { useI18n } from "@/lib/i18n";
 import { puzzles, puzzleSizes, type Difficulty, type Puzzle } from "@/lib/puzzles";
 
@@ -97,7 +98,7 @@ export function TrainingCatalog() {
             <a
               key={puzzle.id}
               className="card reveal is-in"
-              href={`/puzzle/${puzzle.id}/`}
+              href={withBase(`/puzzle/${puzzle.id}/`)}
               aria-label={`${name} — ${puzzle.size} × ${puzzle.size}`}
             >
               <div className="card__print">

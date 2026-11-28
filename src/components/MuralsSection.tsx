@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { withBase } from "@/lib/basePath";
 import { useI18n } from "@/lib/i18n";
 import type { Cell } from "@/lib/game";
 import {
@@ -92,7 +93,7 @@ export function MuralsSection() {
             <a
               key={mural.id}
               className="mural-card"
-              href={`/mural/${mural.id}/`}
+              href={withBase(`/mural/${mural.id}/`)}
               aria-label={`${name} — ${mural.size} × ${mural.size}`}
             >
               <div className="mural-card__map" aria-hidden="true">

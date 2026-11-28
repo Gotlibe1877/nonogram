@@ -1,6 +1,7 @@
 "use client";
 
 import { useAbout } from "@/components/AboutProvider";
+import { withBase } from "@/lib/basePath";
 import { useI18n } from "@/lib/i18n";
 
 export function Footer() {
@@ -11,7 +12,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap site-footer__inner">
         <div className="site-footer__brand">
-          <a className="brand" href="/">
+          <a className="brand" href={withBase("/")}>
             <span className="brand__seal kanji" aria-hidden="true">
               乃
             </span>
@@ -24,8 +25,8 @@ export function Footer() {
 
         <div className="site-footer__col">
           <h4>{t("footer.play")}</h4>
-          <a href="/#puzzles">{t("nav.puzzles")}</a>
-          <a href="/#how">{t("nav.how")}</a>
+          <a href={withBase("/#puzzles")}>{t("nav.puzzles")}</a>
+          <a href={withBase("/#how")}>{t("nav.how")}</a>
         </div>
 
         <div className="site-footer__col">
@@ -33,7 +34,7 @@ export function Footer() {
           <button type="button" onClick={openAbout}>
             {t("nav.about")}
           </button>
-          <a href="/">{t("footer.top")}</a>
+          <a href={withBase("/")}>{t("footer.top")}</a>
         </div>
       </div>
 

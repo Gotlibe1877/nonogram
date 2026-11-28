@@ -1,6 +1,7 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n";
+import { withBase } from "@/lib/basePath";
 
 export function Hero() {
   const { t } = useI18n();
@@ -26,7 +27,7 @@ export function Hero() {
         <p className="hero__lead">{t("hero.lead")}</p>
 
         <div className="hero__actions">
-          <a className="btn btn--shu" href="/puzzle/crane/">
+          <a className="btn btn--shu" href={withBase("/puzzle/crane/")}>
             <span>{t("hero.cta")}</span>
             <svg
               width="16"
@@ -70,10 +71,10 @@ export function Hero() {
             <picture>
               <source
                 media="(max-width: 720px)"
-                srcSet="/images/hero-japan-sm.jpg"
+                srcSet={withBase("/images/hero-japan-sm.jpg")}
               />
               <img
-                src="/images/hero-japan.jpg"
+                src={withBase("/images/hero-japan.jpg")}
                 width="1536"
                 height="1536"
                 alt={t("painting.alt") as string}

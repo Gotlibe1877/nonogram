@@ -9,6 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import { DocumentTitle } from "@/components/DocumentTitle";
+import { withBase } from "@/lib/basePath";
 import { MuralViewer } from "@/components/MuralViewer";
 import { SectorBoard } from "@/components/SectorBoard";
 import { useI18n } from "@/lib/i18n";
@@ -159,7 +160,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
         ru={`${mural.ru} — большая картина ${mural.size}×${mural.size} | Нонограм`}
         en={`${mural.en} — large picture ${mural.size}×${mural.size} | Nonogram`}
       />
-      <a className="puzzle__back" href="/#puzzles">
+      <a className="puzzle__back" href={withBase("/#puzzles")}>
         <span aria-hidden="true">←</span> {t("mural.back")}
       </a>
 

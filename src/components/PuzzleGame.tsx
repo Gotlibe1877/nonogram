@@ -11,6 +11,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { DocumentTitle } from "@/components/DocumentTitle";
+import { withBase } from "@/lib/basePath";
 import { useI18n } from "@/lib/i18n";
 import {
   formatTime,
@@ -564,7 +565,7 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
         ru={`${puzzle.ru} — головоломка ${puzzle.size}×${puzzle.size} | Нонограм`}
         en={`${puzzle.en} — puzzle ${puzzle.size}×${puzzle.size} | Nonogram`}
       />
-      <a className="puzzle__back" href="/#training">
+      <a className="puzzle__back" href={withBase("/#training")}>
         <span aria-hidden="true">←</span> {t("puzzle.back")}
       </a>
 
@@ -892,7 +893,7 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
               <button type="button" className="btn btn--shu" onClick={reset}>
                 {t("puzzle.win.again")}
               </button>
-              <a className="btn btn--ghost" href="/#training">
+              <a className="btn btn--ghost" href={withBase("/#training")}>
                 {t("puzzle.win.gallery")}
               </a>
             </div>
