@@ -20,6 +20,14 @@ describe("решатель нонограмм", () => {
     expect(result.count).toBe(2);
   });
 
+  it("возвращает найденные решения", () => {
+    const result = solve(cluesFromRows(["#.", ".#"]), { limit: 2 });
+    const shapes = result.solutions.map((solution) => solution.flat().join(""));
+
+    expect(shapes.sort()).toEqual(["0110", "1001"]);
+    expect(result.solutions[0]).toEqual(result.solution);
+  });
+
   it("подсказка-фикс снимает неоднозначность", () => {
     const result = solve(cluesFromRows(["#.", ".#"]), {
       givens: [{ index: 0, value: 1 }],

@@ -1,5 +1,8 @@
 import { generatedMurals } from "../src/lib/murals.generated.ts";
-import { sectorGivens } from "../src/lib/mural-givens.ts";
+import {
+  sectorGivens,
+  wholeGivens,
+} from "../src/lib/mural-givens.ts";
 import { cluesFromRows, solve } from "../src/lib/solver.ts";
 
 const strict = process.argv.includes("--strict");
@@ -69,13 +72,28 @@ for (const mural of generatedMurals) {
   console.log(`\n${mural.id} — ${mural.size}×${mural.size}`);
 
   if (!sectorsOnly) {
+    const givens = wholeGivens(mural.id);
+
+    for (const given of givens) {
+      const row = Math.floor(given.index / mural.size);
+      const col = given.index % mural.size;
+      const expected = mural.solution[row][col] === "#" ? 1 : 2;
+      if (given.value !== expected) {
+        console.log(
+          `  вся картина: фикс ${row}-${col} не совпадает с картиной`,
+        );
+        wholeFailed = true;
+      }
+    }
+
     const result = solve(cluesFromRows(mural.solution), {
       limit: 2,
       nodeLimit: WHOLE_NODE_LIMIT,
       deadline: Date.now() + WHOLE_DEADLINE,
+      givens,
     });
     const kind = classify(result);
-    console.log(`  вся картина: ${kind} (информационно)`);
+    console.log(`  вся картина: ${kind} (фиксов ${givens.length})`);
     if (kind !== "unique") wholeFailed = true;
   }
 

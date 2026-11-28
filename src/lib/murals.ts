@@ -1,6 +1,6 @@
 import { runsOf, type Cell } from "@/lib/game";
 import { generatedMurals } from "@/lib/murals.generated";
-import { sectorGivens, type SectorGiven } from "@/lib/mural-givens";
+import { sectorGivens, type MuralGiven } from "@/lib/mural-givens";
 
 export type Mural = {
   id: string;
@@ -20,7 +20,7 @@ export type Sector = {
   clues: { rows: number[][]; cols: number[][] };
   hasInk: boolean;
   solved: boolean;
-  givens: SectorGiven[];
+  givens: MuralGiven[];
 };
 
 

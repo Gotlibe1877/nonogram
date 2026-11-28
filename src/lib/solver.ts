@@ -26,6 +26,7 @@ export type SolveResult = {
   count: number;
   capped: boolean;
   solution: number[][] | null;
+  solutions: number[][][];
 };
 
 /** Длины групп в строке; пустая строка даёт [0]. */
@@ -210,6 +211,7 @@ type State = {
   count: number;
   capped: boolean;
   solution: number[][] | null;
+  solutions: number[][][];
   nodes: number;
   limit: number;
   nodeLimit: number;
@@ -246,18 +248,19 @@ function search(
 
   if (unknown === -1) {
     state.count += 1;
-    if (!state.solution) {
-      const solution: number[][] = [];
-      for (let row = 0; row < size; row += 1) {
-        solution.push(
-          Array.from(
-            grid.subarray(row * size, row * size + size),
-            (value) => (value === 1 ? 1 : 0),
-          ),
-        );
-      }
-      state.solution = solution;
+
+    const solution: number[][] = [];
+    for (let row = 0; row < size; row += 1) {
+      solution.push(
+        Array.from(
+          grid.subarray(row * size, row * size + size),
+          (value) => (value === 1 ? 1 : 0),
+        ),
+      );
     }
+
+    if (!state.solution) state.solution = solution;
+    state.solutions.push(solution);
     return;
   }
 
@@ -284,6 +287,7 @@ export function solve(
     count: 0,
     capped: false,
     solution: null,
+    solutions: [],
     nodes: 0,
     limit: options.limit ?? 2,
     nodeLimit: options.nodeLimit ?? 500_000,
@@ -303,5 +307,6 @@ export function solve(
     count: state.count,
     capped: state.capped,
     solution: state.solution,
+    solutions: state.solutions,
   };
 }

@@ -14,6 +14,7 @@
     "test:all": "npm run test && npm run test:e2e",
     "mural": "node scripts/make-mural.mjs",
     "check:murals": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-murals.mjs",
+    "givens": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/find-givens.mjs",
     "hooks": "git config core.hooksPath .githooks"
   },
   "dependencies": {

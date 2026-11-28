@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Cell } from "@/lib/game";
-import { sectorGivens } from "@/lib/mural-givens";
+import { sectorGivens, wholeGivens } from "@/lib/mural-givens";
 import { cluesFromRows, solve } from "@/lib/solver";
 import {
   buildSectors,
@@ -174,6 +174,27 @@ describe("прогресс картины", () => {
         }
       }
     }
+  });
+
+  it("вся картина уникальна с глобальными фиксами", () => {
+    const givens = wholeGivens(mural.id);
+
+    for (const given of givens) {
+      const row = Math.floor(given.index / mural.size);
+      const col = given.index % mural.size;
+      const expected = mural.solution[row][col] === "#" ? 1 : 2;
+      expect(given.value, `${row}-${col}`).toBe(expected);
+    }
+
+    const result = solve(cluesFromRows(mural.solution), {
+      limit: 2,
+      nodeLimit: 300_000,
+      deadline: Date.now() + 20_000,
+      givens,
+    });
+
+    expect(result.capped).toBe(false);
+    expect(result.count).toBe(1);
   });
 
   it("в наборе есть мурал, и он не пустой", () => {
