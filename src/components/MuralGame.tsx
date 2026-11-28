@@ -16,11 +16,13 @@ import { useI18n } from "@/lib/i18n";
 import type { Cell } from "@/lib/game";
 import {
   buildSectors,
+  globalIndex,
   inkProgress,
   isMuralSolved,
   sectorTotals,
   type Mural,
 } from "@/lib/murals";
+import { sectorGivens } from "@/lib/mural-givens";
 
 const storageKey = (id: string) => `nonogram:mural:${id}`;
 
@@ -144,6 +146,36 @@ export function MuralGame({ mural }: { mural: Mural }) {
       document.body.style.overflow = previous;
     };
   }, [active, viewerOpen]);
+
+  const openSector = (row: number, col: number) => {
+    const givens = sectorGivens(mural.id, sectorSize, row, col);
+
+    if (givens.length > 0) {
+      setCells((prev) => {
+        const next = prev.slice();
+        let changed = false;
+
+        for (const given of givens) {
+          const index = globalIndex(
+            mural,
+            sectorSize,
+            row,
+            col,
+            Math.floor(given.index / sectorSize),
+            given.index % sectorSize,
+          );
+          if (next[index] !== given.value) {
+            next[index] = given.value;
+            changed = true;
+          }
+        }
+
+        return changed ? next : prev;
+      });
+    }
+
+    setActive({ row, col });
+  };
 
   const setCell = (index: number, value: Cell) => {
     setCells((prev) => {
@@ -273,7 +305,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
               data-mural-sector={key}
               className="mural-tile"
               aria-label={`${t("mural.open")} ${number}`}
-              onClick={() => setActive({ row: sector.row, col: sector.col })}
+              onClick={() => openSector(sector.row, sector.col)}
             >
               {hasProgress ? <MiniGrid crop={partial} /> : null}
               <span className="mural-tile__num">{number}</span>

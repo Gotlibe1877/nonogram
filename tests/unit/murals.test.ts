@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Cell } from "@/lib/game";
+import { sectorGivens } from "@/lib/mural-givens";
+import { cluesFromRows, solve } from "@/lib/solver";
 import {
   buildSectors,
   cluesFor,
@@ -144,6 +146,34 @@ describe("прогресс картины", () => {
     const firstInk = missing.findIndex((cell) => cell === 1);
     missing[firstInk] = 0;
     expect(isMuralSolved(mural, missing)).toBe(false);
+  });
+
+  it("все игровые сектора уникальны с учётом фиксов", () => {
+    for (const size of [5, 10]) {
+      const count = mural.size / size;
+
+      for (let row = 0; row < count; row += 1) {
+        for (let col = 0; col < count; col += 1) {
+          const crop = sectorCrop(mural, size, row, col);
+          if (!crop.some((line) => line.includes("#"))) continue;
+
+          const givens = sectorGivens(mural.id, size, row, col);
+          for (const given of givens) {
+            const expected =
+              crop[Math.floor(given.index / size)][given.index % size] === "#"
+                ? 1
+                : 2;
+            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
+          }
+
+          const result = solve(cluesFromRows(crop), {
+            limit: 2,
+            givens,
+          });
+          expect(result.count, `${size} ${row}-${col}`).toBe(1);
+        }
+      }
+    }
   });
 
   it("в наборе есть мурал, и он не пустой", () => {

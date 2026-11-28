@@ -81,3 +81,20 @@ test("собранная картина открывается в просмот
   await page.keyboard.press("Escape");
   await expect(viewer).toBeHidden();
 });
+
+test("неоднозначный сектор содержит заблокированный фикс", async ({ page }) => {
+  await page.goto("/mural/fuji/");
+  await page.getByRole("button", { name: "5 × 5" }).click();
+  await page.locator('[data-mural-sector="4-4"]').click();
+
+  const given = page.locator('[data-sector-cell="0"]');
+  await expect(given).toHaveClass(/is-given/);
+  await expect(given).toHaveClass(/is-cross/);
+  await expect(given).toBeDisabled();
+
+  for (const index of [1, 6, 10]) {
+    await page.locator(`[data-sector-cell="${index}"]`).click();
+  }
+
+  await expect(page.locator(".sector-done")).toBeVisible();
+});

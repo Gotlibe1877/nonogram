@@ -1,4 +1,5 @@
 import { generatedMurals } from "../src/lib/murals.generated.ts";
+import { sectorGivens } from "../src/lib/mural-givens.ts";
 import { cluesFromRows, solve } from "../src/lib/solver.ts";
 
 const strict = process.argv.includes("--strict");
@@ -33,10 +34,22 @@ function checkSectors(mural, size) {
       const sector = crop(mural.solution, size, row, col);
       if (!sector.some((line) => line.includes("#"))) continue;
 
+      const givens = sectorGivens(mural.id, size, row, col);
+      for (const given of givens) {
+        const expected =
+          sector[Math.floor(given.index / size)][given.index % size] === "#"
+            ? 1
+            : 2;
+        if (given.value !== expected) {
+          problems.push(`${row}-${col} (фикс не совпадает с картиной)`);
+        }
+      }
+
       const result = solve(cluesFromRows(sector), {
         limit: 2,
         nodeLimit: SECTOR_NODE_LIMIT,
         deadline: Date.now() + SECTOR_DEADLINE,
+        givens,
       });
       const kind = classify(result);
       stats[kind] += 1;
@@ -88,4 +101,8 @@ if ((strict && sectorsFailed) || (strictWhole && wholeFailed)) {
   process.exit(1);
 }
 
-console.log("\nготово (без --strict проблемы не считаются ошибкой)");
+console.log(
+  strict || strictWhole
+    ? "\nготово"
+    : "\nготово (без --strict проблемы не считаются ошибкой)",
+);

@@ -1,5 +1,6 @@
 import { runsOf, type Cell } from "@/lib/game";
 import { generatedMurals } from "@/lib/murals.generated";
+import { sectorGivens, type SectorGiven } from "@/lib/mural-givens";
 
 export type Mural = {
   id: string;
@@ -19,6 +20,7 @@ export type Sector = {
   clues: { rows: number[][]; cols: number[][] };
   hasInk: boolean;
   solved: boolean;
+  givens: SectorGiven[];
 };
 
 
@@ -71,6 +73,7 @@ export function buildSectors(
         clues: cluesFor(crop),
         hasInk: crop.some((line) => line.includes("#")),
         solved: isSectorSolved(mural, sectorSize, row, col, cells),
+        givens: sectorGivens(mural.id, sectorSize, row, col),
       };
     }),
   );

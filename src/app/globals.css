@@ -737,6 +737,10 @@
     .board__cell.is-sep-row { border-bottom-color: var(--line-strong); }
     .board__cell:hover { background: var(--washi-2); }
     .board__cell.is-on { background: var(--sumi); }
+    .board__cell.is-given {
+      box-shadow: inset 0 0 0 2px var(--kin);
+      cursor: default;
+    }
     .board__cell.is-wrong {
       box-shadow: inset 0 0 0 2px var(--shu);
       z-index: 1;

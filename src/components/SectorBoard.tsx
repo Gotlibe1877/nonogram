@@ -87,6 +87,11 @@ export function SectorBoard({
     [showMistakes, localGrid, crop],
   );
 
+  const givenMap = useMemo(
+    () => new Map(sector.givens.map((given) => [given.index, given.value])),
+    [sector.givens],
+  );
+
   const doneRows = useMemo(
     () =>
       clues.rows.map((clue, row) =>
@@ -138,7 +143,7 @@ export function SectorBoard({
 
   const apply = (local: number) => {
     const current = stroke.current;
-    if (!current) return;
+    if (!current || givenMap.has(local)) return;
 
     const index = indices[local];
     if (cells[index] === current.value) return;
@@ -167,7 +172,7 @@ export function SectorBoard({
   });
 
   const startStroke = (local: number, button: number) => {
-    if (solved) return;
+    if (solved || givenMap.has(local)) return;
 
     const active: Tool = button === 2 ? "cross" : tool;
     const current = localGrid[local];
@@ -212,7 +217,7 @@ export function SectorBoard({
   };
 
   const applyValue = (local: number, value: Cell) => {
-    if (solved) return;
+    if (solved || givenMap.has(local)) return;
     const index = indices[local];
     if (cells[index] === value) return;
     pushHistory([{ index, prev: cells[index] }]);
@@ -252,8 +257,9 @@ export function SectorBoard({
 
   const clear = () => {
     const entry = indices
-      .map((index) => ({ index, prev: cells[index] }))
-      .filter((item) => item.prev !== 0);
+      .map((index, local) => ({ index, local, prev: cells[index] }))
+      .filter((item) => item.prev !== 0 && !givenMap.has(item.local))
+      .map(({ index, prev }) => ({ index, prev }));
     if (entry.length === 0) return;
     pushHistory(entry);
     entry.forEach((item) => onSet(item.index, 0));
@@ -388,10 +394,12 @@ export function SectorBoard({
 
                 {Array.from({ length: sectorSize }, (_, col) => {
                   const local = row * sectorSize + col;
-                  const value = localGrid[local];
+                  const given = givenMap.get(local);
+                  const value = given ?? localGrid[local];
                   const classes = ["board__cell"];
                   if (value === 1) classes.push("is-on");
                   if (value === 2) classes.push("is-cross");
+                  if (given !== undefined) classes.push("is-given");
                   if (showMistakes && mistakes.includes(local)) {
                     classes.push("is-wrong");
                   }
@@ -418,7 +426,7 @@ export function SectorBoard({
                       data-sector-cell={local}
                       className={classes.join(" ")}
                       aria-label={`${t("puzzle.row")} ${row + 1}, ${t("puzzle.col")} ${col + 1}: ${stateLabel}`}
-                      disabled={solved}
+                      disabled={solved || given !== undefined}
                     />
                   );
                 })}
