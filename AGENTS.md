@@ -7,3 +7,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Правила работы
+
+- Любое изменение вносится и локально, и в Git: правка → проверка → коммит → пуш в `main`.
+- Незакоммиченных изменений в конце задачи не остаётся.
+- Перед коммитом: `npm run typecheck` и `npm test`; для интерфейсных правок — `npm run test:e2e`.
+- Пуш в `main` автоматически публикует сайт на GitHub Pages. После пуша проверить зелёный workflow `Deploy to GitHub Pages`.
+- Не коммитить: `.env*`, `.vercel`, `out/`, `.next/`, `node_modules/`.
+- Не делать force-push в `main`.
+- Хук: `npm run hooks` подключает `.githooks/pre-push` (блокирует грязное дерево, гоняет typecheck и юнит-тесты).

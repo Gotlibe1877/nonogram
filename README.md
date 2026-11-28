@@ -68,6 +68,13 @@ npm run mural
 - `TESTING.md` — тесты.
 - `IDEAS.md` — бэклог и статусы.
 
+## Рабочий процесс
+
+- Любое изменение вносится и локально, и в Git: правка → проверка → коммит → пуш в `main`.
+- Перед коммитом: `npm run typecheck`, `npm test`; для интерфейсных правок — `npm run test:e2e`.
+- Пуш в `main` публикует сайт; после пуша проверяется workflow `Deploy to GitHub Pages`.
+- Один раз включить хук: `npm run hooks`. Он не даст запушить незакоммиченное и прогонит typecheck и юнит-тесты.
+
 ## Автор
 
 Даньшин Илья — [japcross@mail.ru](mailto:japcross@mail.ru)

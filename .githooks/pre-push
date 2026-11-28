@@ -1,0 +1,28 @@
+#!/bin/sh
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if [ -n "$(git status --porcelain)" ]; then
+  echo "pre-push: есть незакоммиченные изменения."
+  echo "Закоммитьте их и повторите пуш."
+  exit 1
+fi
+
+if ! command -v npm >/dev/null 2>&1; then
+  export PATH="$HOME/.local/node/bin:$PATH"
+fi
+
+if ! command -v npm >/dev/null 2>&1; then
+  echo "pre-push: npm не найден. Добавьте Node в PATH."
+  exit 1
+fi
+
+echo "pre-push: проверка типов..."
+npm run typecheck || exit 1
+
+echo "pre-push: юнит-тесты..."
+npm test || exit 1
+
+echo "pre-push: ок."
+echo "После пуша проверьте Deploy to GitHub Pages:"
+echo "https://github.com/Gotlibe1877/nonogram/actions"

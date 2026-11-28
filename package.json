@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "test:all": "npm run test && npm run test:e2e",
     "mural": "node scripts/make-mural.mjs",
-    "check:murals": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-murals.mjs"
+    "check:murals": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-murals.mjs",
+    "hooks": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "next": "16.4.6",
