@@ -1,0 +1,60 @@
+import { expect, test } from "@playwright/test";
+
+test.use({ viewport: { width: 320, height: 800 } });
+
+const noOverflow = async (page: import("@playwright/test").Page) => {
+  expect(
+    await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth <=
+        document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+};
+
+test("320: главная, обучение и «О проекте» без прокрутки", async ({ page }) => {
+  await page.goto("/");
+  await noOverflow(page);
+
+  const headerFits = await page.evaluate(() => {
+    const header = document.querySelector(".site-header__inner")!;
+    return header.scrollWidth <= header.clientWidth;
+  });
+  expect(headerFits).toBe(true);
+
+  await page.locator(".gate").click();
+  await expect(page.locator("#training-panel .card")).toHaveCount(6);
+
+  await page.locator(".site-footer").getByRole("button", { name: "О проекте" }).click();
+  await expect(page.locator(".about-overlay")).toBeVisible();
+
+  const overlayFits = await page.evaluate(() => {
+    const overlay = document.querySelector(".about-overlay")!.getBoundingClientRect();
+    return overlay.width <= document.documentElement.clientWidth;
+  });
+  expect(overlayFits).toBe(true);
+});
+
+test("320: доска головоломки и сектор 10×10 влезают", async ({ page }) => {
+  await page.goto("/puzzle/koi/");
+  await noOverflow(page);
+
+  const boardFits = await page.evaluate(() => {
+    const board = document.querySelector(".board-wrap")!.getBoundingClientRect();
+    return board.left >= 0 && board.right <= document.documentElement.clientWidth;
+  });
+  expect(boardFits).toBe(true);
+
+  await page.goto("/mural/fuji/");
+  await page.getByRole("button", { name: "10 × 10" }).click();
+  await page.locator('[data-mural-sector="2-2"]').click();
+
+  const sectorFits = await page.evaluate(() => {
+    const inner = document.querySelector(".sector-board")!;
+    return (
+      inner.scrollWidth <= inner.clientWidth &&
+      document.documentElement.scrollWidth <= document.documentElement.clientWidth
+    );
+  });
+  expect(sectorFits).toBe(true);
+});

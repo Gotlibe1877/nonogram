@@ -269,7 +269,7 @@ export function SectorBoard({
   const maxColClues = Math.max(...clues.cols.map((col) => col.length));
   const clueWidth = maxRowClues * 18 + 10;
   const clueHeight = maxColClues * 15 + 8;
-  const cell = `min(38px, calc((min(86vw, 520px) - ${clueWidth}px) / ${sectorSize}))`;
+  const cell = `min(38px, calc((min(78vw, 520px) - ${clueWidth}px) / ${sectorSize}))`;
 
   const boardStyle = {
     gridTemplateColumns: `${clueWidth}px repeat(${sectorSize}, ${cell})`,
