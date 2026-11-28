@@ -2,6 +2,8 @@
 
 Японские кроссворды в эстетике средневековой Японии: рисовая бумага, тушь, печати и картины, которые проступают по клеткам.
 
+**Сайт:** https://gotlibe1877.github.io/nonogram/
+
 ![Акварель: самурай и пагода](public/images/hero-japan-sm.jpg)
 
 ## Что внутри
@@ -29,6 +31,12 @@ npm run build
 ```
 
 Готовая статика — в `out/`.
+
+## Хостинг
+
+Сайт публикуется на GitHub Pages: `.github/workflows/pages.yml` собирает проект и выкладывает `out/` при пуше в `main`.
+
+Для Pages используется префикс `/nonogram` (`NEXT_PUBLIC_BASE_PATH`): сайт живёт по адресу `https://gotlibe1877.github.io/nonogram/`. Локально префикс пустой, поэтому `npm run dev` открывается в корне `localhost:3000`.
 
 ## Тесты
 

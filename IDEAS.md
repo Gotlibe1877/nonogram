@@ -132,7 +132,7 @@
 - [x] title/description по страницам, favicon
 - [ ] OG-картинка (в `openGraph` пока нет `images`)
 - [ ] `sitemap.xml` и `robots.txt`
-- [ ] Деплой на статический хостинг, домен, HTTPS
+- [x] Деплой: GitHub Pages, https://gotlibe1877.github.io/nonogram/ (HTTPS); свой домен — позже
 - [ ] Проверка на реальном телефоне
 
 ### Мелочи
@@ -140,7 +140,7 @@
 - [ ] Пара строк о приватности (данные только в localStorage)
 - [ ] Скрипт добавления новой головоломки (сейчас арт и метаданные — вручную в `puzzles.ts`)
 - [x] Скрипт добавления мурала (`npm run mural`)
-- [ ] Git-репозиторий и первый коммит (сейчас папка не под git)
+- [x] Git-репозиторий: https://github.com/Gotlibe1877/nonogram
 
 ## В работе
 
