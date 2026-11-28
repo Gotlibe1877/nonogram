@@ -1331,6 +1331,20 @@
     }
     .account-empty { padding: 24px 0; color: var(--muted); font-size: 13px; }
 
+    .account-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; width: auto; padding: 0 14px 0 12px;
+      border-radius: 999px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .account-link__label { line-height: 1; }
+    .account-link:hover { border-color: var(--line-strong); color: var(--sumi); }
+    @media (max-width: 720px) {
+      .account-link { width: 38px; padding: 0; border-radius: 50%; }
+      .account-link__label { display: none; }
+    }
+
     @media (max-width: 900px) {
       .account-grid { grid-template-columns: 1fr; }
       .account__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1351,6 +1365,7 @@
       .brand { gap: 8px; }
       .brand__name { font-size: 16px; }
       .icon-btn { width: 34px; height: 34px; }
+      .account-link { width: 34px; padding: 0; }
       .header-actions { gap: 4px; }
       .lang button { padding: 5px 6px; }
     }

@@ -109,6 +109,7 @@ export function Header() {
               <circle cx="12" cy="8" r="3.4" />
               <path d="M5.2 20c.7-3.6 3.3-5.7 6.8-5.7s6.1 2.1 6.8 5.7" />
             </svg>
+            <span className="account-link__label">{t("account.title")}</span>
           </a>
         </div>
       </div>
