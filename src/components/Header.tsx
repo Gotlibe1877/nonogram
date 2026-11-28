@@ -55,7 +55,7 @@ export function Header() {
 
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn theme-btn"
             onClick={toggle}
             aria-label={text(theme === "dark" ? "theme.toLight" : "theme.toDark")}
           >
@@ -89,6 +89,27 @@ export function Header() {
               <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
             </svg>
           </button>
+
+          <a
+            className="icon-btn account-link"
+            href={withBase("/account/")}
+            aria-label={text("account.title")}
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="3.4" />
+              <path d="M5.2 20c.7-3.6 3.3-5.7 6.8-5.7s6.1 2.1 6.8 5.7" />
+            </svg>
+          </a>
         </div>
       </div>
     </header>

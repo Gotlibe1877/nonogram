@@ -58,3 +58,23 @@ test("320: доска головоломки и сектор 10×10 влезаю
   });
   expect(sectorFits).toBe(true);
 });
+
+test("320: кабинет и иконка в шапке влезают", async ({ page }) => {
+  await page.goto("/account/");
+  await noOverflow(page);
+
+  const headerFits = await page.evaluate(() => {
+    const header = document.querySelector(".site-header__inner")!;
+    return header.scrollWidth <= header.clientWidth;
+  });
+  expect(headerFits).toBe(true);
+
+  await expect(
+    page
+      .locator(".site-header")
+      .getByRole("link", { name: "Личный кабинет" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Личный кабинет" }),
+  ).toBeVisible();
+});

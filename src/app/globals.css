@@ -1195,3 +1195,162 @@
       .brand__name { font-size: 17px; }
       .lang button { padding: 5px 7px; }
     }
+
+    /* ---------------- account ---------------- */
+    .account { padding-block: clamp(34px, 5vw, 60px) clamp(64px, 8vw, 96px); }
+    .account__hero {
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      padding-bottom: 26px; border-bottom: 1px solid var(--line);
+    }
+    .account__seal {
+      width: 56px; height: 56px; border-radius: 4px; font-size: 28px;
+    }
+    .account__intro { flex: 1; min-width: 220px; }
+    .account__intro h1 { margin: 10px 0 8px; font-size: clamp(30px, 4vw, 44px); }
+    .account__intro p { max-width: 62ch; color: var(--muted); font-size: 14px; }
+    .account__badge {
+      margin-left: auto; padding: 5px 10px;
+      border: 1px solid var(--line); border-radius: 2px;
+      color: var(--muted); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+    }
+
+    .account__stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px; margin: 24px 0 26px;
+    }
+    .account-stat {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--washi-3) 62%, transparent);
+    }
+    .account-stat strong {
+      display: block; font-family: var(--serif); font-size: 28px;
+      font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums;
+    }
+    .account-stat span {
+      display: block; margin-top: 6px;
+      color: var(--muted); font-size: 10.5px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .account-grid {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px; align-items: start;
+    }
+    .account-col { display: grid; gap: 20px; }
+    .account-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--washi-3) 52%, transparent);
+    }
+    :root[data-theme="dark"] .account-card {
+      background: color-mix(in srgb, var(--washi-2) 72%, transparent);
+    }
+    .account-card h2 { font-size: 22px; }
+    .account-card__lead {
+      margin: 6px 0 16px;
+      color: var(--muted); font-size: 13px; line-height: 1.55;
+    }
+    .account-subtitle {
+      margin: 18px 0 4px;
+      color: var(--muted); font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .account-subtitle:first-of-type { margin-top: 0; }
+
+    .account-list { margin: 0; padding: 0; list-style: none; }
+    .account-item {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 18px; padding: 11px 0; border-top: 1px solid var(--line);
+    }
+    .account-item:first-child { border-top: 0; padding-top: 0; }
+    .account-item:last-child { padding-bottom: 0; }
+    .account-item__main { display: grid; gap: 2px; min-width: 0; }
+    .account-item__main strong {
+      font-family: var(--serif); font-size: 15px; font-weight: 600;
+    }
+    .account-item__main span { color: var(--muted); font-size: 11.5px; }
+    .account-item__meta {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: flex-end; gap: 5px 12px;
+      color: var(--sumi-soft); font-size: 12px; text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .account-status {
+      padding: 2px 8px; border: 1px solid var(--line); border-radius: 2px;
+      color: var(--muted); font-size: 10px; letter-spacing: 0.06em;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    .account-status.is-done {
+      border-color: color-mix(in srgb, var(--matcha) 55%, var(--line));
+      color: var(--matcha);
+    }
+    .account-status.is-progress {
+      border-color: color-mix(in srgb, var(--kin) 55%, var(--line));
+      color: var(--kin);
+    }
+
+    .account-actions {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;
+    }
+    .account-actions .btn { padding: 10px 16px; font-size: 12.5px; }
+    .account-btn-small { padding: 8px 14px; font-size: 12px; }
+    .account-danger { color: var(--shu); border-color: var(--line-strong); }
+    .account-danger:hover {
+      border-color: var(--shu);
+      background: color-mix(in srgb, var(--shu) 6%, transparent);
+    }
+
+    .account-settings-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 11px 0; border-top: 1px solid var(--line);
+    }
+    .account-settings-row:first-of-type { border-top: 0; padding-top: 0; }
+    .account-settings-row--stack { align-items: flex-start; flex-wrap: wrap; }
+    .account-settings-row--stack > div { flex: 1; min-width: 190px; }
+    .account-settings-label { font-size: 13px; }
+    .account-note {
+      margin-top: 6px; color: var(--muted); font-size: 11.5px; line-height: 1.5;
+    }
+    .account-notice {
+      min-height: 20px; margin: -8px 0 12px;
+      color: var(--matcha); font-size: 12px;
+    }
+    .account-notice.is-error { color: var(--shu); }
+    .account-confirm {
+      margin-top: 14px; padding: 12px;
+      border: 1px solid color-mix(in srgb, var(--shu) 40%, var(--line));
+      background: color-mix(in srgb, var(--shu) 5%, transparent);
+    }
+    .account-confirm p { font-size: 12.5px; }
+    .account-confirm .account-actions { margin-top: 10px; }
+    .account-file {
+      position: absolute; width: 1px; height: 1px;
+      opacity: 0; pointer-events: none;
+    }
+    .account-empty { padding: 24px 0; color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 900px) {
+      .account-grid { grid-template-columns: 1fr; }
+      .account__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .account { padding-block: 28px 64px; }
+      .account__hero { position: relative; align-items: flex-start; gap: 14px; }
+      .account__badge { position: absolute; top: 0; right: 0; margin: 0; }
+      .account__intro h1 { font-size: 30px; }
+      .account-card { padding: 18px 16px; }
+      .account-stat { padding: 12px 14px; }
+      .account-stat strong { font-size: 24px; }
+      .account-item { flex-direction: column; gap: 6px; }
+      .account-item__meta { justify-content: flex-start; text-align: left; }
+      .account-settings-row { flex-wrap: wrap; }
+    }
+    @media (max-width: 380px) {
+      .brand { gap: 8px; }
+      .brand__name { font-size: 16px; }
+      .icon-btn { width: 34px; height: 34px; }
+      .header-actions { gap: 4px; }
+      .lang button { padding: 5px 6px; }
+    }

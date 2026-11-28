@@ -31,6 +31,7 @@ export function Footer() {
 
         <div className="site-footer__col">
           <h4>{t("footer.more")}</h4>
+          <a href={withBase("/account/")}>{t("nav.account")}</a>
           <button type="button" onClick={openAbout}>
             {t("nav.about")}
           </button>

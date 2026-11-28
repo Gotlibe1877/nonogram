@@ -8,7 +8,7 @@ test("язык и тема переключаются и переживают п
   await expect(page).toHaveTitle(/Nonogram/);
   await expect(page.locator(".nav")).toContainText("Puzzles");
 
-  await page.locator(".icon-btn").click();
+  await page.locator(".theme-btn").click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 
   await page.reload();
