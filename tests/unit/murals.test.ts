@@ -1,0 +1,153 @@
+import { describe, expect, it } from "vitest";
+import type { Cell } from "@/lib/game";
+import {
+  buildSectors,
+  cluesFor,
+  getMural,
+  globalIndex,
+  inkProgress,
+  isMuralSolved,
+  isSectorSolved,
+  murals,
+  sectorCrop,
+  sectorTotals,
+} from "@/lib/murals";
+
+const mural = getMural("fuji")!;
+const empty = () => Array<Cell>(mural.size * mural.size).fill(0);
+
+function complete(
+  cells: Cell[],
+  sectorSize: number,
+  row: number,
+  col: number,
+) {
+  for (let r = 0; r < sectorSize; r += 1) {
+    for (let c = 0; c < sectorSize; c += 1) {
+      const index = globalIndex(mural, sectorSize, row, col, r, c);
+      cells[index] = mural.solution[row * sectorSize + r][col * sectorSize + c] === "#" ? 1 : 2;
+    }
+  }
+}
+
+describe("мурал «Фудзи»", () => {
+  it("50×50, квадратный и с двумя размерами секторов", () => {
+    expect(mural.size).toBe(50);
+    expect(mural.solution).toHaveLength(50);
+    for (const line of mural.solution) expect(line).toHaveLength(50);
+    expect(mural.sectorSizes).toEqual([5, 10]);
+  });
+
+  it("режется на 100 секторов 5×5 и 25 секторов 10×10", () => {
+    expect(buildSectors(mural, 5, empty())).toHaveLength(10);
+    expect(buildSectors(mural, 5, empty())[0]).toHaveLength(10);
+    expect(buildSectors(mural, 10, empty())).toHaveLength(5);
+    expect(buildSectors(mural, 10, empty())[0]).toHaveLength(5);
+  });
+
+  it("считает локальные подсказки по вырезанному куску", () => {
+    const crop = sectorCrop(mural, 5, 3, 4);
+    expect(crop).toEqual([".....", ".....", ".....", ".....", "..#.."]);
+    expect(cluesFor(crop)).toEqual({
+      rows: [[0], [0], [0], [0], [1]],
+      cols: [[0], [0], [1], [0], [0]],
+    });
+  });
+});
+
+describe("решённость сектора", () => {
+  it("пустой сектор не решён, пока в нём нет туши", () => {
+    const cells = empty();
+    expect(isSectorSolved(mural, 5, 3, 4, cells)).toBe(false);
+    cells[globalIndex(mural, 5, 3, 4, 4, 2)] = 1;
+    expect(isSectorSolved(mural, 5, 3, 4, cells)).toBe(true);
+  });
+
+  it("лишняя тушь или крестик на туши ломают сектор", () => {
+    const cells = empty();
+    cells[globalIndex(mural, 5, 3, 4, 4, 2)] = 1;
+
+    const extra = cells.slice();
+    extra[globalIndex(mural, 5, 3, 4, 0, 0)] = 1;
+    expect(isSectorSolved(mural, 5, 3, 4, extra)).toBe(false);
+
+    const crossed = cells.slice();
+    crossed[globalIndex(mural, 5, 3, 4, 4, 2)] = 2;
+    expect(isSectorSolved(mural, 5, 3, 4, crossed)).toBe(false);
+  });
+
+  it("крестики на пустых клетках не мешают", () => {
+    const cells = empty();
+    cells[globalIndex(mural, 5, 3, 4, 4, 2)] = 1;
+    cells[globalIndex(mural, 5, 3, 4, 0, 0)] = 2;
+    expect(isSectorSolved(mural, 5, 3, 4, cells)).toBe(true);
+  });
+});
+
+describe("общий прогресс между режимами", () => {
+  it("решение блока 10×10 отмечает четыре сектора 5×5", () => {
+    const cells = empty();
+    complete(cells, 10, 1, 2);
+
+    expect(isSectorSolved(mural, 10, 1, 2, cells)).toBe(true);
+    for (let r = 0; r < 2; r += 1) {
+      for (let c = 0; c < 2; c += 1) {
+        expect(isSectorSolved(mural, 5, 2 + r, 4 + c, cells)).toBe(true);
+      }
+    }
+  });
+
+  it("четыре решённых 5×5 дают решённый 10×10", () => {
+    const cells = empty();
+    complete(cells, 5, 2, 4);
+    complete(cells, 5, 2, 5);
+    complete(cells, 5, 3, 4);
+    complete(cells, 5, 3, 5);
+
+    expect(isSectorSolved(mural, 10, 1, 2, cells)).toBe(true);
+  });
+
+  it("прогресс клеток сохраняется при смене нарезки", () => {
+    const cells = empty();
+    complete(cells, 5, 3, 4);
+
+    const fine = sectorTotals(mural, buildSectors(mural, 5, cells));
+    const coarse = sectorTotals(mural, buildSectors(mural, 10, cells));
+
+    expect(fine.solved).toBe(1);
+    expect(coarse.solved).toBe(1);
+  });
+});
+
+describe("прогресс картины", () => {
+  it("считает закрашенную тушь", () => {
+    const cells = empty();
+    const total = inkProgress(mural, cells).total;
+    expect(total).toBeGreaterThan(0);
+    expect(inkProgress(mural, cells).done).toBe(0);
+
+    cells[globalIndex(mural, 5, 3, 4, 4, 2)] = 1;
+    expect(inkProgress(mural, cells).done).toBe(1);
+  });
+
+  it("картина собрана только когда вся тушь на месте", () => {
+    const cells = empty();
+    for (let index = 0; index < cells.length; index += 1) {
+      const row = Math.floor(index / mural.size);
+      const col = index % mural.size;
+      if (mural.solution[row][col] === "#") cells[index] = 1;
+    }
+
+    expect(isMuralSolved(mural, cells)).toBe(true);
+
+    const missing = cells.slice();
+    const firstInk = missing.findIndex((cell) => cell === 1);
+    missing[firstInk] = 0;
+    expect(isMuralSolved(mural, missing)).toBe(false);
+  });
+
+  it("в наборе есть мурал, и он не пустой", () => {
+    expect(murals.length).toBeGreaterThan(0);
+    expect(mural.solution.join("")).toContain("#");
+  });
+});

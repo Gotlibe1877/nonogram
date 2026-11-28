@@ -1,0 +1,28 @@
+import { expect, test } from "@playwright/test";
+
+test("язык и тема переключаются и переживают перезагрузку", async ({ page }) => {
+  await page.goto("/");
+
+  await page.getByRole("button", { name: "EN" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveTitle(/Nonogram/);
+  await expect(page.locator(".nav")).toContainText("Puzzles");
+
+  await page.locator(".icon-btn").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  await page.reload();
+
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page).toHaveTitle(/Nonogram/);
+  await expect(page.locator(".nav")).toContainText("Puzzles");
+});
+
+test("заголовок вкладки головоломки переводится", async ({ page }) => {
+  await page.goto("/puzzle/crane/");
+  await expect(page).toHaveTitle(/Журавль/);
+
+  await page.getByRole("button", { name: "EN" }).click();
+  await expect(page).toHaveTitle(/Crane — puzzle 10×10/);
+});

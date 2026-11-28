@@ -1,0 +1,396 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+
+export type Locale = "ru" | "en";
+
+const ru = {
+  "brand": "Нонограм",
+  "brand.kana": "ののぐらむ",
+  "nav.label": "Основная навигация",
+  "nav.puzzles": "Головоломки",
+  "nav.how": "Как играть",
+  "nav.about": "О проекте",
+
+  "hero.eyebrow": "Японские кроссворды",
+  "hero.title1": "Клетки, тушь",
+  "hero.title2a": "и ",
+  "hero.title2b": "тишина",
+  "hero.lead":
+    "Нонограмма — головоломка, где числа подсказывают, какие клетки закрасить. Медленное занятие без спешки: только бумага, тушь и картина, которая проступает шаг за шагом.",
+  "hero.cta": "Начать с журавля",
+  "hero.cta2": "Как это устроено",
+
+  "stats.art": "обучающих",
+  "stats.size": "клеток в стороне",
+  "stats.level": "уровня сложности",
+
+  "painting.alt":
+    "Акварель: самурай в доспехах и девушка в кимоно среди цветущей сакуры, пагода и тории",
+  "painting.caption": "весенний сад",
+  "painting.medium": "акварель",
+
+  "gate.ask": "Хочешь попробовать?",
+  "gate.hint":
+    "Шесть маленьких картин, чтобы освоиться. Остальные — в «Головоломках».",
+  "filter.label": "Фильтр по размеру",
+  "filter.all": "Все",
+
+  "diff.easy": "лёгкая",
+  "diff.medium": "средняя",
+  "diff.hard": "сложная",
+
+  "how.eyebrow": "Три движения кисти",
+  "how.title": "Как играть",
+  "how.lead":
+    "Правила умещаются в одну фразу: числа говорят, сколько клеток закрашено подряд.",
+  "how.1.title": "Прочтите числа",
+  "how.1.alt":
+    "Схема: подсказка 3 и 2 — три закрашенные клетки, пропуск и ещё две закрашенные.",
+  "how.1.text":
+    "Числа у строки или столбца — это длины групп тёмных клеток по порядку. Между группами всегда есть хотя бы одна пустая клетка.",
+  "how.2.title": "Закрасьте группы",
+  "how.2.alt":
+    "Схема: подсказка 7 — две крайние расстановки группы, четыре общие клетки закрашены.",
+  "how.2.text":
+    "Считайте от краёв, отмечайте пересечения и постепенно сужайте варианты. Тушь не ошибается — ошибается рука.",
+  "how.3.title": "Отметьте пустое",
+  "how.3.alt":
+    "Схема: подсказка 3 и 2 — закрашенные клетки и крестики в пустых.",
+  "how.3.text":
+    "Ставьте крестики там, где клетка точно остаётся пустой. Так доска сама подсказывает следующий ход.",
+
+  "how.note.text":
+    "Те же три правила действуют и для столбцов: числа над доской задают группы сверху вниз — так же, как числа слева задают их для строк.",
+
+  "puzzle.back": "К обучению",
+  "puzzle.eyebrow": "Головоломка",
+  "puzzle.tool.fill": "Тушь",
+  "puzzle.tool.cross": "Крестик",
+  "puzzle.tool.erase": "Ластик",
+  "puzzle.tools": "Инструменты",
+  "puzzle.undo": "Отменить",
+  "puzzle.clear": "Очистить",
+  "puzzle.hint": "Подсказка",
+  "puzzle.hintIn": "через",
+  "puzzle.hintEmpty": "Нет подсказок",
+  "puzzle.pause": "Пауза",
+  "puzzle.resume": "Продолжить",
+  "puzzle.paused": "Доска спрятана",
+  "puzzle.hints": "Подсказок",
+  "puzzle.time": "Время",
+  "puzzle.best": "Рекорд",
+  "puzzle.best.none": "—",
+  "puzzle.solved": "Решено",
+  "puzzle.board": "Поле головоломки",
+  "puzzle.row": "Строка",
+  "puzzle.col": "столбец",
+  "puzzle.cell.filled": "закрашено",
+  "puzzle.cell.empty": "пусто",
+  "puzzle.cell.cross": "крестик",
+  "puzzle.win.title": "Картина готова",
+  "puzzle.win.text":
+    "Все клетки на месте. Тушь легла ровно — можно выдохнуть и выбрать следующую гравюру.",
+  "puzzle.win.time": "Ваше время",
+  "puzzle.win.record": "Новый рекорд",
+  "puzzle.win.again": "Заново",
+  "puzzle.win.gallery": "Другая картина",
+  "puzzle.win.close": "Закрыть",
+  "puzzle.error.title": "В решении есть ошибка",
+  "puzzle.error.text":
+    "Все клетки отмечены, но картина не сходится с подсказками. Показать клетки, которые расходятся?",
+  "puzzle.error.show": "Показать ошибки",
+  "puzzle.error.later": "Позже",
+  "puzzle.error.bar": "В решении есть ошибка.",
+  "puzzle.error.hint":
+    "Киноварью отмечены клетки, которые не сходятся с картиной.",
+
+  "puzzle.tip":
+    "Тяните мышью или пальцем, чтобы закрасить несколько клеток. Правый клик ставит крестик; с клавиатуры работают стрелки, пробел и X.",
+
+  "mural.eyebrow": "Большая картина",
+  "mural.back": "К головоломкам",
+  "mural.lead":
+    "Одна картина, много секторов. Решайте по частям — прогресс общий для всех размеров.",
+  "mural.mode": "Размер сектора",
+  "mural.progress": "Собрано",
+  "mural.of": "из",
+  "mural.sectors": "секторов",
+  "mural.open": "Открыть сектор",
+  "mural.sector": "Сектор",
+  "mural.solvedSector": "Сектор решён",
+  "mural.toMap": "К картине",
+  "mural.close": "Закрыть",
+  "mural.done": "Картина собрана",
+  "mural.done.text": "Все сектора на месте — можно смотреть целиком.",
+  "mural.view": "Смотреть картину",
+  "mural.error": "В секторе есть ошибка.",
+  "mural.catalog.cta": "Собрать картину",
+
+  "training.eyebrow": "Обучение",
+  "training.title": "Начните с малого",
+  "training.lead":
+    "Шесть маленьких картин, чтобы освоиться. Остальные — в разделе «Головоломки».",
+
+  "collection.eyebrow": "Собрание картин",
+  "collection.title": "Головоломки",
+  "collection.lead": "Большие картины. Коллекция пополняется со временем.",
+  "collection.soon": "Скоро",
+  "collection.soonText": "Новые картины появятся позже",
+
+  "about.title": "О проекте",
+  "about.haiku1": "Тушь на бумаге.",
+  "about.haiku2": "Из пустых клеток — сад.",
+  "about.haiku3": "Вместе теплее.",
+  "about.text":
+    "Меня зовут Даньшин Илья. Я люблю японские кроссворды (нонограммы) и в этом проекте хочу объединить любителей этого хобби.",
+  "about.signature": "Искренне ваш, Даньшин И. М.",
+
+  "quote": (
+    <>
+      Пустая клетка — <span>тоже часть картины.</span>
+      <br />
+      Не спешите: тушь ляжет сама.
+    </>
+  ),
+
+  "footer.about":
+    "Спокойные японские кроссворды. Без таймеров на виду, без рекламы и без спешки.",
+  "footer.play": "Играть",
+  "footer.more": "Ещё",
+  "footer.top": "Наверх",
+  "footer.copy": "© 2026 Нонограм · сделано неспешно",
+
+  "theme.toLight": "Включить светлую тему",
+  "theme.toDark": "Включить тёмную тему",
+  "lang.label": "Язык интерфейса",
+} satisfies Record<string, ReactNode>;
+
+export type MessageKey = keyof typeof ru;
+
+const en: Record<MessageKey, ReactNode> = {
+  "brand": "Nonogram",
+  "brand.kana": "ののぐらむ",
+  "nav.label": "Main navigation",
+  "nav.puzzles": "Puzzles",
+  "nav.how": "How to play",
+  "nav.about": "About",
+
+  "hero.eyebrow": "Japanese puzzles",
+  "hero.title1": "Cells, ink",
+  "hero.title2a": "and ",
+  "hero.title2b": "quiet",
+  "hero.lead":
+    "A nonogram is a puzzle where numbers tell you which cells to fill. A slow practice with no rush: just paper, ink and a picture emerging step by step.",
+  "hero.cta": "Start with the crane",
+  "hero.cta2": "How it works",
+
+  "stats.art": "training prints",
+  "stats.size": "cells per side",
+  "stats.level": "levels",
+
+  "painting.alt":
+    "Watercolour: a samurai in armour and a woman in a kimono among blossoming sakura, a pagoda and a torii gate",
+  "painting.caption": "spring garden",
+  "painting.medium": "watercolour",
+
+  "gate.ask": "Want to try?",
+  "gate.hint":
+    "Six small pictures to get comfortable. The rest are in Puzzles.",
+  "filter.label": "Filter by size",
+  "filter.all": "All",
+
+  "diff.easy": "easy",
+  "diff.medium": "medium",
+  "diff.hard": "hard",
+
+  "how.eyebrow": "Three brush strokes",
+  "how.title": "How to play",
+  "how.lead":
+    "The rules fit in one sentence: numbers say how many cells are filled in a row.",
+  "how.1.title": "Read the numbers",
+  "how.1.alt":
+    "Diagram: clues 3 and 2 — three filled cells, a gap and two more filled cells.",
+  "how.1.text":
+    "Numbers by a row or column are the lengths of dark groups in order. Groups are always separated by at least one empty cell.",
+  "how.2.title": "Fill the groups",
+  "how.2.alt":
+    "Diagram: clue 7 — the two extreme placements of the group, with four shared cells filled.",
+  "how.2.text":
+    "Count from the edges, mark overlaps and narrow the options. Ink never errs — the hand does.",
+  "how.3.title": "Mark the empty",
+  "how.3.alt":
+    "Diagram: clues 3 and 2 — filled cells and crosses in the empty ones.",
+  "how.3.text":
+    "Cross out cells that must stay empty. The board starts suggesting the next move.",
+
+  "how.note.text":
+    "The same three rules work for columns: the numbers above the board set groups from top to bottom, just as the numbers on the left do for rows.",
+
+  "puzzle.back": "Back to training",
+  "puzzle.eyebrow": "Puzzle",
+  "puzzle.tool.fill": "Ink",
+  "puzzle.tool.cross": "Cross",
+  "puzzle.tool.erase": "Eraser",
+  "puzzle.tools": "Tools",
+  "puzzle.undo": "Undo",
+  "puzzle.clear": "Clear",
+  "puzzle.hint": "Hint",
+  "puzzle.hintIn": "in",
+  "puzzle.hintEmpty": "No hints",
+  "puzzle.pause": "Pause",
+  "puzzle.resume": "Resume",
+  "puzzle.paused": "Board hidden",
+  "puzzle.hints": "Hints",
+  "puzzle.time": "Time",
+  "puzzle.best": "Best",
+  "puzzle.best.none": "—",
+  "puzzle.solved": "Solved",
+  "puzzle.board": "Puzzle board",
+  "puzzle.row": "Row",
+  "puzzle.col": "column",
+  "puzzle.cell.filled": "filled",
+  "puzzle.cell.empty": "empty",
+  "puzzle.cell.cross": "crossed",
+  "puzzle.win.title": "The picture is ready",
+  "puzzle.win.text":
+    "Every cell is in place. The ink has settled — breathe out and pick the next print.",
+  "puzzle.win.time": "Your time",
+  "puzzle.win.record": "New record",
+  "puzzle.win.again": "Play again",
+  "puzzle.win.gallery": "Another picture",
+  "puzzle.win.close": "Close",
+  "puzzle.error.title": "There is a mistake",
+  "puzzle.error.text":
+    "Every cell is marked, but the picture does not match the clues. Show the cells that differ?",
+  "puzzle.error.show": "Show mistakes",
+  "puzzle.error.later": "Later",
+  "puzzle.error.bar": "There is a mistake in the solution.",
+  "puzzle.error.hint":
+    "Cells that do not match the picture are marked in vermilion.",
+
+  "puzzle.tip":
+    "Drag with the mouse or a finger to fill several cells. Right click marks a cross; the keyboard uses arrows, Space and X.",
+
+  "mural.eyebrow": "Large picture",
+  "mural.back": "Back to puzzles",
+  "mural.lead":
+    "One picture, many sectors. Solve it piece by piece — progress is shared across sizes.",
+  "mural.mode": "Sector size",
+  "mural.progress": "Assembled",
+  "mural.of": "of",
+  "mural.sectors": "sectors",
+  "mural.open": "Open sector",
+  "mural.sector": "Sector",
+  "mural.solvedSector": "Sector solved",
+  "mural.toMap": "Back to picture",
+  "mural.close": "Close",
+  "mural.done": "The picture is assembled",
+  "mural.done.text": "Every sector is in place — view it as a whole.",
+  "mural.view": "View the picture",
+  "mural.error": "There is a mistake in this sector.",
+  "mural.catalog.cta": "Assemble the picture",
+
+  "training.eyebrow": "Training",
+  "training.title": "Start small",
+  "training.lead":
+    "Six small pictures to get comfortable. The rest are in Puzzles.",
+
+  "collection.eyebrow": "The collection",
+  "collection.title": "Puzzles",
+  "collection.lead": "Large pictures. The collection grows over time.",
+  "collection.soon": "Soon",
+  "collection.soonText": "New pictures are on their way",
+
+  "about.title": "About",
+  "about.haiku1": "Ink on the paper.",
+  "about.haiku2": "Empty cells turn into a garden.",
+  "about.haiku3": "Warmer together.",
+  "about.text":
+    "My name is Ilya Danshin. I love Japanese crosswords (nonograms), and in this project I want to bring together fans of this hobby.",
+  "about.signature": "Sincerely yours, I. M. Danshin",
+
+  "quote": (
+    <>
+      An empty cell is <span>part of the picture too.</span>
+      <br />
+      Don&apos;t hurry: the ink will settle by itself.
+    </>
+  ),
+
+  "footer.about":
+    "Quiet Japanese puzzles. No timers in sight, no ads, no rush.",
+  "footer.play": "Play",
+  "footer.more": "More",
+  "footer.top": "Back to top",
+  "footer.copy": "© 2026 Nonogram · made unhurriedly",
+
+  "theme.toLight": "Switch to light theme",
+  "theme.toDark": "Switch to dark theme",
+  "lang.label": "Interface language",
+};
+
+const dictionaries: Record<Locale, Record<MessageKey, ReactNode>> = { ru, en };
+
+type I18nValue = {
+  locale: Locale;
+  setLocale: (locale: Locale) => void;
+  t: (key: MessageKey) => ReactNode;
+};
+
+const I18nContext = createContext<I18nValue | null>(null);
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [locale, setLocaleState] = useState<Locale>("ru");
+
+  useEffect(() => {
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem("nonogram:locale");
+    } catch {
+      stored = null;
+    }
+    if (stored === "ru" || stored === "en") {
+      setLocaleState(stored);
+      document.documentElement.lang = stored;
+    }
+  }, []);
+
+  const setLocale = useCallback((next: Locale) => {
+    setLocaleState(next);
+    document.documentElement.lang = next;
+    try {
+      localStorage.setItem("nonogram:locale", next);
+    } catch {
+      /* localStorage может быть недоступен */
+    }
+  }, []);
+
+  const t = useCallback(
+    (key: MessageKey) => dictionaries[locale][key] ?? ru[key],
+    [locale],
+  );
+
+  const value = useMemo(
+    () => ({ locale, setLocale, t }),
+    [locale, setLocale, t],
+  );
+
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+}
+
+export function useI18n() {
+  const context = useContext(I18nContext);
+  if (!context) {
+    throw new Error("useI18n must be used inside I18nProvider");
+  }
+  return context;
+}

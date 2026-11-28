@@ -1,0 +1,91 @@
+import { generatedMurals } from "../src/lib/murals.generated.ts";
+import { cluesFromRows, solve } from "../src/lib/solver.ts";
+
+const strict = process.argv.includes("--strict");
+const strictWhole = process.argv.includes("--strict-whole");
+const sectorsOnly = process.argv.includes("--sectors-only");
+
+const SECTOR_NODE_LIMIT = 100_000;
+const SECTOR_DEADLINE = 3_000;
+const WHOLE_NODE_LIMIT = 300_000;
+const WHOLE_DEADLINE = 20_000;
+
+function classify(result) {
+  if (result.capped) return "unknown";
+  if (result.count === 0) return "unsolvable";
+  if (result.count === 1) return "unique";
+  return "ambiguous";
+}
+
+function crop(rows, size, row, col) {
+  return rows
+    .slice(row * size, row * size + size)
+    .map((line) => line.slice(col * size, col * size + size));
+}
+
+function checkSectors(mural, size) {
+  const count = mural.size / size;
+  const stats = { unique: 0, ambiguous: 0, unsolvable: 0, unknown: 0 };
+  const problems = [];
+
+  for (let row = 0; row < count; row += 1) {
+    for (let col = 0; col < count; col += 1) {
+      const sector = crop(mural.solution, size, row, col);
+      if (!sector.some((line) => line.includes("#"))) continue;
+
+      const result = solve(cluesFromRows(sector), {
+        limit: 2,
+        nodeLimit: SECTOR_NODE_LIMIT,
+        deadline: Date.now() + SECTOR_DEADLINE,
+      });
+      const kind = classify(result);
+      stats[kind] += 1;
+      if (kind !== "unique") {
+        problems.push(`${row}-${col} (${kind})`);
+      }
+    }
+  }
+
+  return { stats, problems };
+}
+
+let sectorsFailed = false;
+let wholeFailed = false;
+
+for (const mural of generatedMurals) {
+  console.log(`\n${mural.id} — ${mural.size}×${mural.size}`);
+
+  if (!sectorsOnly) {
+    const result = solve(cluesFromRows(mural.solution), {
+      limit: 2,
+      nodeLimit: WHOLE_NODE_LIMIT,
+      deadline: Date.now() + WHOLE_DEADLINE,
+    });
+    const kind = classify(result);
+    console.log(`  вся картина: ${kind} (информационно)`);
+    if (kind !== "unique") wholeFailed = true;
+  }
+
+  for (const size of mural.sectorSizes) {
+    const { stats, problems } = checkSectors(mural, size);
+    const total =
+      stats.unique + stats.ambiguous + stats.unsolvable + stats.unknown;
+    console.log(
+      `  сектора ${size}×${size}: ${total} игровых, ` +
+        `уникальных ${stats.unique}, неоднозначных ${stats.ambiguous}, ` +
+        `нерешаемых ${stats.unsolvable}, не проверено ${stats.unknown}`,
+    );
+
+    if (problems.length > 0) {
+      console.log(`    проблемные: ${problems.join(", ")}`);
+      if (strict) sectorsFailed = true;
+    }
+  }
+}
+
+if ((strict && sectorsFailed) || (strictWhole && wholeFailed)) {
+  console.error("\nесть неоднозначные или нерешаемые места");
+  process.exit(1);
+}
+
+console.log("\nготово (без --strict проблемы не считаются ошибкой)");

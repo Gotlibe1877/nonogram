@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Нонограм — тушь, клетка и тишина</title>
+  <meta name="description" content="Японские кроссворды в эстетике средневековой Японии: рисовая бумага, тушь и картина, которая проступает шаг за шагом." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------------- tokens ---------------- */
+    :root {
+      color-scheme: light;
+
+      --washi: #f2e8d3;
+      --washi-2: #e9dcc1;
+      --washi-3: #fbf5e7;
+      --sumi: #1b1916;
+      --sumi-soft: #3b352b;
+      --muted: #7a6d58;
+      --line: rgba(27, 25, 22, 0.14);
+      --line-strong: rgba(27, 25, 22, 0.34);
+      --indigo: #2b4a63;
+      --shu: #b23a2e;
+      --shu-deep: #8f2c22;
+      --kin: #a8833a;
+      --matcha: #62744a;
+
+      --shadow-sm: 0 1px 0 rgba(27, 25, 22, 0.06);
+      --shadow-md: 0 18px 36px -26px rgba(43, 32, 16, 0.55), 0 2px 0 rgba(27, 25, 22, 0.04);
+      --shadow-lg: 0 40px 80px -48px rgba(43, 32, 16, 0.6);
+
+      --serif: "Noto Serif", "Noto Serif JP", Georgia, "Times New Roman", serif;
+      --jp: "Noto Serif JP", "Noto Serif", serif;
+      --sans: "Noto Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+
+      --washi: #16140f;
+      --washi-2: #1d1a14;
+      --washi-3: #221e17;
+      --sumi: #efe3c9;
+      --sumi-soft: #d3c5a9;
+      --muted: #9b8d73;
+      --line: rgba(239, 227, 201, 0.14);
+      --line-strong: rgba(239, 227, 201, 0.32);
+      --indigo: #8fb2cd;
+      --shu: #d25b4c;
+      --shu-deep: #b8463a;
+      --kin: #d0a75f;
+      --matcha: #9aae7e;
+
+      --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 20px 40px -28px rgba(0, 0, 0, 0.9), 0 2px 0 rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 46px 90px -52px rgba(0, 0, 0, 0.95);
+    }
+
+    /* ---------------- base ---------------- */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--sumi);
+      background-color: var(--washi);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 18% -8%, rgba(168, 131, 58, 0.13), transparent 62%),
+        radial-gradient(ellipse 60% 40% at 96% 4%, rgba(178, 58, 46, 0.09), transparent 60%),
+        linear-gradient(180deg, rgba(255, 252, 243, 0.55), transparent 38%);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* paper fibre overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: var(--grain);
+      background-size: 180px 180px;
+      opacity: 0.055;
+      mix-blend-mode: multiply;
+    }
+    :root[data-theme="dark"] body::before { mix-blend-mode: screen; opacity: 0.045; }
+
+    :root[data-theme="dark"] body {
+      background-image:
+        radial-gradient(ellipse 70% 45% at 18% -8%, rgba(208, 167, 95, 0.10), transparent 62%),
+        radial-gradient(ellipse 60% 40% at 96% 4%, rgba(210, 91, 76, 0.09), transparent 60%);
+    }
+
+    h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    img, svg { display: block; }
+    ::selection { background: var(--shu); color: #fdf6e7; }
+    :focus-visible { outline: 2px solid var(--shu); outline-offset: 3px; }
+
+    .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin: 0; color: var(--muted);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .eyebrow__rule { width: 34px; height: 1px; background: var(--line-strong); }
+    .eyebrow .kanji { font-family: var(--jp); letter-spacing: 0.08em; color: var(--shu); }
+
+    .kanji { font-family: var(--jp); }
+
+    /* ---------------- buttons ---------------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 24px;
+      border: 1px solid transparent; border-radius: 2px;
+      font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: 0.03em;
+      transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .btn--shu {
+      background: var(--shu); color: #fdf6e7;
+      box-shadow: 0 14px 26px -18px rgba(178, 58, 46, 0.9), inset 0 1px 0 rgba(255,255,255,.14);
+    }
+    .btn--shu:hover { background: var(--shu-deep); transform: translateY(-1px); }
+    .btn--ghost { border-color: var(--line-strong); color: var(--sumi); }
+    .btn--ghost:hover { border-color: var(--sumi); background: rgba(27,25,22,.04); }
+    :root[data-theme="dark"] .btn--ghost:hover { background: rgba(239,227,201,.06); }
+
+    .seal {
+      display: inline-grid; place-items: center;
+      width: 38px; height: 38px;
+      border-radius: 3px;
+      background: var(--shu);
+      color: #fbefdc;
+      font-family: var(--jp); font-size: 20px; line-height: 1;
+      box-shadow: inset 0 0 0 2px rgba(251, 239, 220, 0.28), 0 6px 14px -8px rgba(143, 44, 34, 0.9);
+      user-select: none;
+    }
+
+    /* ---------------- header ---------------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--washi) 88%, transparent);
+      backdrop-filter: blur(14px) saturate(120%);
+    }
+    .site-header__inner {
+      display: flex; align-items: center; gap: 30px;
+      height: 74px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 13px; }
+    .brand__seal {
+      display: grid; place-items: center;
+      width: 42px; height: 42px; border-radius: 3px;
+      background: var(--shu); color: #fbefdc;
+      font-family: var(--jp); font-size: 24px; line-height: 1;
+      box-shadow: inset 0 0 0 2px rgba(251, 239, 220, 0.3), 0 8px 18px -10px rgba(143, 44, 34, 0.95);
+    }
+    .brand__text { display: flex; flex-direction: column; gap: 2px; line-height: 1; }
+    .brand__name { font-family: var(--serif); font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
+    .brand__kana { color: var(--muted); font-family: var(--jp); font-size: 10px; letter-spacing: 0.34em; }
+
+    .nav { display: flex; gap: 26px; margin-left: 14px; }
+    .nav a {
+      position: relative; padding: 6px 0;
+      color: var(--sumi-soft); font-size: 14px;
+    }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; right: 100%; bottom: 0;
+      height: 1px; background: var(--shu); transition: right .22s ease;
+    }
+    .nav a:hover { color: var(--sumi); }
+    .nav a:hover::after { right: 0; }
+
+    .header-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+
+    .lang {
+      display: inline-flex; padding: 3px;
+      border: 1px solid var(--line); border-radius: 2px;
+    }
+    .lang button {
+      padding: 5px 9px; border: 0; border-radius: 1px;
+      background: transparent; color: var(--muted);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    }
+    .lang button.is-active { background: var(--sumi); color: var(--washi); }
+
+    .icon-btn {
+      display: grid; place-items: center;
+      width: 38px; height: 38px;
+      border: 1px solid var(--line); border-radius: 50%;
+      background: transparent; color: var(--sumi-soft);
+      transition: border-color .18s ease, color .18s ease, transform .18s ease;
+    }
+    .icon-btn:hover { border-color: var(--line-strong); color: var(--sumi); transform: translateY(-1px); }
+    .icon-btn .moon { display: block; }
+    .icon-btn .sun { display: none; }
+    :root[data-theme="dark"] .icon-btn .moon { display: none; }
+    :root[data-theme="dark"] .icon-btn .sun { display: block; }
+
+    /* ---------------- hero ---------------- */
+    .hero {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(40px, 6vw, 84px); align-items: center;
+      padding: clamp(52px, 7vw, 96px) 0 clamp(64px, 8vw, 104px);
+    }
+    .hero__title {
+      margin: 26px 0 24px;
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 0.98; letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .hero__title em {
+      font-style: normal; color: var(--shu);
+    }
+    .hero__lead {
+      max-width: 46ch;
+      color: var(--sumi-soft); font-size: clamp(16px, 1.35vw, 18.5px); line-height: 1.72;
+    }
+    .hero__lead .kanji { color: var(--indigo); }
+
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 34px 0 42px; }
+
+    .stats {
+      display: flex; gap: clamp(24px, 4vw, 52px);
+      margin: 0; padding-top: 24px; border-top: 1px solid var(--line);
+    }
+    .stats > div { display: flex; flex-direction: column-reverse; gap: 4px; }
+    .stats dd {
+      margin: 0; font-family: var(--serif); font-size: 30px; line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stats dt { color: var(--muted); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    /* painting (kakemono) */
+    .hero__art { position: relative; display: flex; justify-content: center; }
+    .hero__art::before {
+      content: ""; position: absolute; inset: 4% -8% 0 6%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(178, 58, 46, 0.12), transparent 58%),
+        radial-gradient(circle at 72% 62%, rgba(43, 74, 99, 0.12), transparent 60%);
+      border-radius: 50%;
+      filter: blur(4px);
+    }
+    .painting {
+      position: relative; z-index: 2;
+      width: min(100%, 448px); margin: 0;
+      filter: drop-shadow(0 34px 46px rgba(43, 32, 16, 0.22));
+      transform: rotate(-0.5deg);
+    }
+    .painting__rod {
+      position: relative; height: 15px; margin-inline: -16px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #4a3a29, #2a2017 55%, #5b4732);
+      box-shadow: inset 0 1px 0 rgba(255, 236, 205, 0.28), 0 3px 8px rgba(30, 22, 12, 0.35);
+    }
+    .painting__rod::before, .painting__rod::after {
+      content: ""; position: absolute; top: 50%; width: 9px; height: 22px;
+      border-radius: 3px; transform: translateY(-50%);
+      background: linear-gradient(180deg, #c9a35f, #8a6a33);
+      box-shadow: inset 0 1px 0 rgba(255, 245, 220, 0.5);
+    }
+    .painting__rod::before { left: -8px; }
+    .painting__rod::after { right: -8px; }
+
+    .painting__body {
+      position: relative;
+      padding: 14px 14px 10px;
+      background: linear-gradient(180deg, var(--washi-3), var(--washi-2));
+      border-inline: 1px solid rgba(27, 25, 22, 0.12);
+      box-shadow: inset 0 0 70px rgba(168, 131, 58, 0.10);
+    }
+    .painting img {
+      display: block; width: 100%; height: auto;
+      border: 1px solid rgba(27, 25, 22, 0.16);
+    }
+    .painting__caption {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 10px;
+      color: var(--muted); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .painting__seal {
+      position: absolute; right: -13px; bottom: 30px;
+      display: grid; place-items: center;
+      width: 36px; height: 36px; border-radius: 3px;
+      background: var(--shu); color: #fbefdc;
+      font-family: var(--jp); font-size: 18px; line-height: 1;
+      box-shadow: inset 0 0 0 2px rgba(251, 239, 220, 0.28), 0 8px 18px -10px rgba(143, 44, 34, 0.95);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(var(--n, 15), 1fr);
+      gap: 1px;
+      padding: 1px;
+      background: rgba(27, 25, 22, 0.16);
+      border: 1px solid rgba(27, 25, 22, 0.22);
+    }
+    .grid i { aspect-ratio: 1; background: var(--washi-3); }
+    .grid i.on { background: var(--sumi); }
+    :root[data-theme="dark"] .grid i { background: #241f17; }
+    :root[data-theme="dark"] .grid i.on { background: var(--sumi); }
+
+    /* ---------------- section head ---------------- */
+    .section { position: relative; z-index: 1; padding-block: clamp(56px, 7vw, 92px); }
+    .section__head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 32px;
+      margin-bottom: 34px; padding-bottom: 22px; border-bottom: 1px solid var(--line);
+    }
+    .section__title { margin: 14px 0 10px; font-size: clamp(30px, 3.6vw, 44px); }
+    .section__lead { max-width: 52ch; color: var(--muted); font-size: 15px; }
+    .section__kanji {
+      font-family: var(--jp); font-size: clamp(44px, 6vw, 76px); line-height: 1;
+      color: var(--sumi); opacity: 0.10; letter-spacing: 0.06em; white-space: nowrap;
+    }
+
+    /* ---------------- catalog ---------------- */
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 26px; }
+    .tag {
+      padding: 7px 14px;
+      border: 1px solid var(--line); border-radius: 2px;
+      background: transparent; color: var(--sumi-soft);
+      font-size: 12.5px; letter-spacing: 0.03em;
+      transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+    }
+    .tag:hover { border-color: var(--line-strong); background: rgba(27,25,22,.035); }
+    :root[data-theme="dark"] .tag:hover { background: rgba(239,227,201,.05); }
+    .tag.is-active { background: var(--sumi); border-color: var(--sumi); color: var(--washi); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 22px; }
+
+    .card {
+      position: relative; display: flex; flex-direction: column;
+      padding: 12px 12px 0;
+      background: var(--washi-3);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+
+    .card__print {
+      position: relative; display: grid; place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 118%, transparent 46%, rgba(27,25,22,.07) 47% 48%, transparent 49% 58%, rgba(27,25,22,.06) 59% 60%, transparent 61% 70%, rgba(27,25,22,.05) 71% 72%, transparent 73%),
+        var(--washi-2);
+      background-size: 58px 58px, auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .card__print .grid { width: min(100%, 148px); }
+    .card__print .grid i { background: var(--washi-3); }
+    .card__print .grid i.on { background: var(--sumi); }
+
+    .card__rank {
+      position: absolute; top: 10px; left: 10px;
+      padding: 3px 7px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--washi-3) 88%, transparent);
+      color: var(--muted); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .card__seal {
+      position: absolute; right: 10px; bottom: 10px;
+      width: 26px; height: 26px; display: grid; place-items: center;
+      background: var(--shu); color: #fbefdc; border-radius: 2px;
+      font-family: var(--jp); font-size: 13px;
+      opacity: 0; transform: translateY(3px); transition: opacity .18s ease, transform .18s ease;
+    }
+    .card:hover .card__seal { opacity: 1; transform: none; }
+
+    .card__body { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 4px 15px; }
+    .card__name { font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+    .card__name .kanji { margin-left: 6px; color: var(--muted); font-size: 13px; }
+    .card__meta { margin-top: 4px; color: var(--muted); font-size: 11.5px; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+
+    .diff { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .diff i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .diff--easy { color: var(--matcha); }
+    .diff--medium { color: var(--kin); }
+    .diff--hard { color: var(--shu); }
+
+    /* ---------------- steps ---------------- */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .step { position: relative; padding-top: 34px; border-top: 2px solid var(--sumi); }
+    .step__num {
+      position: absolute; top: -17px; left: 0;
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 2px;
+      background: var(--shu); color: #fbefdc;
+      font-family: var(--jp); font-size: 16px; line-height: 1;
+      box-shadow: inset 0 0 0 2px rgba(251, 239, 220, 0.26);
+    }
+    .step h3 { margin: 6px 0 8px; font-size: 18px; }
+    .step p { color: var(--muted); font-size: 14px; }
+
+    /* ---------------- quote ---------------- */
+    .quote-band {
+      position: relative; overflow: hidden;
+      margin-block: clamp(56px, 7vw, 92px);
+      background: var(--sumi);
+      color: #f2e8d3;
+    }
+    :root[data-theme="dark"] .quote-band { background: #0d0c0a; }
+    .quote-band::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 50% 130%, transparent 42%, rgba(242,232,211,.10) 43% 44%, transparent 45% 55%, rgba(242,232,211,.08) 56% 57%, transparent 58% 68%, rgba(242,232,211,.06) 69% 70%, transparent 71%);
+      background-size: 120px 120px;
+      opacity: 0.55;
+    }
+    .quote {
+      position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(24px, 6vw, 72px);
+      padding-block: clamp(48px, 7vw, 84px);
+    }
+    .quote__text {
+      max-width: 620px;
+      font-family: var(--serif); font-size: clamp(22px, 3vw, 34px); line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .quote__text span { color: var(--kin); }
+    .quote__vertical {
+      writing-mode: vertical-rl;
+      font-family: var(--jp); font-size: 15px; letter-spacing: 0.34em;
+      color: rgba(242, 232, 211, 0.55);
+    }
+    .quote__seal { flex: none; width: 46px; height: 46px; font-size: 24px; }
+
+    /* ---------------- footer ---------------- */
+    .site-footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--line);
+      background: var(--washi-2);
+    }
+    .site-footer__inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 56px;
+      padding-block: 40px 48px;
+    }
+    .site-footer__brand { max-width: 340px; }
+    .site-footer__brand p { margin-top: 8px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+    .site-footer__col h4 {
+      margin: 0 0 10px; color: var(--muted);
+      font-family: var(--sans); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .site-footer__col a { display: block; padding: 3px 0; color: var(--sumi-soft); font-size: 13.5px; }
+    .site-footer__col a:hover { color: var(--sumi); text-decoration: underline; text-underline-offset: 4px; }
+    .site-footer__bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      padding-block: 16px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 11.5px; letter-spacing: 0.04em;
+    }
+
+    /* ---------------- reveal ---------------- */
+    .reveal { opacity: 0; transform: translateY(16px); }
+    .reveal.is-in { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s ease; }
+
+    /* ---------------- responsive ---------------- */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 44px; }
+      .hero__art { order: -1; justify-content: center; padding-left: 0; }
+      .steps { grid-template-columns: 1fr; gap: 40px; }
+      .quote { flex-direction: column; text-align: center; }
+      .quote__vertical { writing-mode: horizontal-tb; letter-spacing: 0.3em; }
+    }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(1180px, 100% - 32px); }
+      .site-header__inner { height: 64px; gap: 14px; }
+      .nav { display: none; }
+      .brand__kana { display: none; }
+      .hero__title { font-size: clamp(42px, 11vw, 60px); }
+      .hero__lead { font-size: 16px; }
+      .stats { gap: 20px; justify-content: space-between; }
+      .stats dd { font-size: 24px; }
+      .stats dt { font-size: 10px; letter-spacing: 0.08em; }
+      .section__kanji { display: none; }
+      .section__head { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .card { padding: 9px 9px 0; }
+      .card__print { padding: 12px; }
+      .card__name { font-size: 15px; }
+      .painting { width: min(100%, 380px); }
+    }
+
+    @media (max-width: 460px) {
+      .hero__actions .btn { width: 100%; }
+      .cards { grid-template-columns: 1fr; }
+      .painting { width: min(100%, 320px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top" aria-label="Нонограм — на главную">
+        <span class="brand__seal kanji" aria-hidden="true">乃</span>
+        <span class="brand__text">
+          <span class="brand__name" data-i18n="brand">Нонограм</span>
+          <span class="brand__kana">ののぐらむ</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#gallery" data-i18n="nav.gallery">Галерея</a>
+        <a href="#how" data-i18n="nav.how">Как играть</a>
+        <a href="#about" data-i18n="nav.about">О проекте</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang" role="group" aria-label="Язык интерфейса">
+          <button type="button" class="is-active" data-lang="ru">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Переключить тему">
+          <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero__copy reveal">
+        <p class="eyebrow">
+          <span class="eyebrow__rule" aria-hidden="true"></span>
+          <span data-i18n="hero.eyebrow">Японские кроссворды</span>
+          <span class="kanji" aria-hidden="true">乃組</span>
+        </p>
+
+        <h1 class="hero__title" data-i18n-html="hero.title">
+          Клетки, тушь<br />и <em>тишина</em>
+        </h1>
+
+        <p class="hero__lead" data-i18n="hero.lead">
+          Нонограмма — головоломка, где числа подсказывают, какие клетки закрасить.
+          Медленное занятие без спешки: только бумага, тушь и картина,
+          которая проступает шаг за шагом.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--shu" href="#gallery">
+            <span data-i18n="hero.cta">Начать с журавля</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#how" data-i18n="hero.cta2">Как это устроено</a>
+        </div>
+
+        <dl class="stats">
+          <div><dd>14</dd><dt data-i18n="stats.art">гравюр</dt></div>
+          <div><dd>5–15</dd><dt data-i18n="stats.size">клеток в стороне</dt></div>
+          <div><dd>3</dd><dt data-i18n="stats.level">уровня сложности</dt></div>
+        </dl>
+      </div>
+
+      <div class="hero__art reveal">
+        <figure class="painting">
+          <div class="painting__rod" aria-hidden="true"></div>
+          <div class="painting__body">
+            <picture>
+              <source media="(max-width: 720px)" srcset="assets/hero-japan-sm.jpg" />
+              <img
+                src="assets/hero-japan.jpg"
+                width="1536" height="1536"
+                alt="Акварель: самурай в доспехах и девушка в кимоно среди цветущей сакуры, пагода и тории"
+              />
+            </picture>
+            <figcaption class="painting__caption">
+              <span>春の庭 · весенний сад</span>
+              <span>акварель</span>
+            </figcaption>
+            <span class="painting__seal kanji" aria-hidden="true">桜</span>
+          </div>
+          <div class="painting__rod" aria-hidden="true"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section wrap" id="gallery">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span><span data-i18n="gallery.eyebrow">Собрание гравюр</span></p>
+          <h2 class="section__title" data-i18n="gallery.title">Галерея картин</h2>
+          <p class="section__lead" data-i18n="gallery.lead">Каждая головоломка — отдельный оттиск. Выберите сюжет по настроению и размеру доски.</p>
+        </div>
+        <span class="section__kanji" aria-hidden="true">絵巻</span>
+      </div>
+
+      <div class="filters" role="group" aria-label="Фильтр по размеру">
+        <button type="button" class="tag is-active" data-filter="all" data-i18n="filter.all">Все</button>
+        <button type="button" class="tag" data-filter="5">5 × 5</button>
+        <button type="button" class="tag" data-filter="8">8 × 8</button>
+        <button type="button" class="tag" data-filter="10">10 × 10</button>
+        <button type="button" class="tag" data-filter="12">12 × 12</button>
+      </div>
+
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="section wrap" id="how">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span><span data-i18n="how.eyebrow">Три движения кисти</span></p>
+          <h2 class="section__title" data-i18n="how.title">Как играть</h2>
+          <p class="section__lead" data-i18n="how.lead">Правила умещаются в одну фразу: числа говорят, сколько клеток закрашено подряд.</p>
+        </div>
+        <span class="section__kanji" aria-hidden="true">作法</span>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step__num" aria-hidden="true">壱</span>
+          <h3 data-i18n="how.1.title">Прочтите числа</h3>
+          <p data-i18n="how.1.text">Числа у строки или столбца — это длины групп тёмных клеток по порядку. Между группами всегда есть хотя бы одна пустая клетка.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step__num" aria-hidden="true">弐</span>
+          <h3 data-i18n="how.2.title">Закрасьте группы</h3>
+          <p data-i18n="how.2.text">Считайте от краёв, отмечайте пересечения и постепенно сужайте варианты. Тушь не ошибается — ошибается рука.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step__num" aria-hidden="true">参</span>
+          <h3 data-i18n="how.3.title">Отметьте пустое</h3>
+          <p data-i18n="how.3.text">Ставьте крестики там, где клетка точно остаётся пустой. Так доска сама подсказывает следующий ход.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-band" id="about">
+      <div class="wrap quote">
+        <span class="seal quote__seal" aria-hidden="true">墨</span>
+        <p class="quote__text" data-i18n-html="quote">
+          Пустая клетка — <span>тоже часть картины.</span><br />
+          Не спешите: тушь ляжет сама.
+        </p>
+        <span class="quote__vertical" aria-hidden="true">余白もまた絵なり</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand" href="#top">
+          <span class="brand__seal kanji" aria-hidden="true">乃</span>
+          <span class="brand__text"><span class="brand__name">Нонограм</span></span>
+        </a>
+        <p data-i18n="footer.about">Спокойные японские кроссворды. Без таймеров на виду, без рекламы и без спешки.</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h4 data-i18n="footer.play">Играть</h4>
+        <a href="#gallery" data-i18n="nav.gallery">Галерея</a>
+        <a href="#how" data-i18n="nav.how">Как играть</a>
+      </div>
+
+      <div class="site-footer__col">
+        <h4 data-i18n="footer.more">Ещё</h4>
+        <a href="#about" data-i18n="nav.about">О проекте</a>
+        <a href="#top" data-i18n="footer.top">Наверх</a>
+      </div>
+    </div>
+
+    <div class="wrap site-footer__bottom">
+      <span data-i18n="footer.copy">© 2026 Нонограм · сделано неспешно</span>
+      <span class="kanji" aria-hidden="true">墨と紙</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- art ---------- */
+    const ART = {
+      fuji: [
+        "..###..........",
+        ".#####.........",
+        "..###..........",
+        "...............",
+        ".......#.......",
+        "......###......",
+        ".....#####.....",
+        "....#######....",
+        "...#########...",
+        "..###########..",
+        ".#############.",
+        "###############",
+        "###############",
+        "###############",
+        "###############"
+      ],
+      crane: [
+        "..#.......",
+        ".###......",
+        "..#.......",
+        "..#.......",
+        "..###.....",
+        ".#####....",
+        "#######...",
+        "#######...",
+        ".#####....",
+        "..##.##..."
+      ],
+      sakura: [
+        "..........",
+        "....##....",
+        "...####...",
+        "..######..",
+        ".##.##.##.",
+        "..######..",
+        "...####...",
+        "....##....",
+        "..........",
+        ".........."
+      ],
+      wave: [
+        "..........",
+        ".......##.",
+        "......####",
+        "....######",
+        "..########",
+        ".#########",
+        "##########",
+        "##########",
+        ".#######..",
+        ".........."
+      ],
+      torii: [
+        "..........",
+        "##########",
+        ".########.",
+        "..........",
+        "..######..",
+        "..#....#..",
+        "..#....#..",
+        "..#....#..",
+        "..#....#..",
+        "..#....#.."
+      ],
+      koi: [
+        "............",
+        "......####..",
+        "....######..",
+        "..##########",
+        ".###########",
+        "############",
+        ".###########",
+        "..##########",
+        "....######..",
+        "......####..",
+        "............",
+        "............"
+      ],
+      lantern: [
+        "...##...",
+        "..####..",
+        ".######.",
+        "########",
+        "#..##..#",
+        "#..##..#",
+        ".######.",
+        "..####.."
+      ]
+    };
+
+    const CARDS = [
+      { id: "crane",  art: "crane",   ru: "Журавль", jp: "鶴",  size: 10, diff: "medium", kanji: "鶴" },
+      { id: "sakura", art: "sakura",  ru: "Сакура",   jp: "桜",  size: 8,  diff: "easy",   kanji: "桜" },
+      { id: "wave",   art: "wave",    ru: "Волна",    jp: "波",  size: 10, diff: "medium", kanji: "波" },
+      { id: "torii",  art: "torii",   ru: "Тории",    jp: "鳥居", size: 8, diff: "easy",   kanji: "鳥" },
+      { id: "koi",    art: "koi",     ru: "Карп",     jp: "鯉",  size: 12, diff: "hard",   kanji: "鯉" },
+      { id: "lantern",art: "lantern", ru: "Фонарь",   jp: "灯籠", size: 8, diff: "easy",   kanji: "灯" }
+    ];
+
+    function renderGrid(el, rows) {
+      const n = rows[0].length;
+      el.style.setProperty("--n", n);
+      el.innerHTML = rows
+        .flatMap((row) => row.split(""))
+        .map((ch) => `<i${ch === "#" ? ' class="on"' : ""}></i>`)
+        .join("");
+    }
+
+    document.querySelectorAll("[data-art]").forEach((el) => {
+      const rows = ART[el.dataset.art];
+      if (rows) renderGrid(el, rows);
+    });
+
+    /* ---------- catalog ---------- */
+    const DIFF = {
+      easy:   { ru: "лёгкая",   en: "easy" },
+      medium: { ru: "средняя",  en: "medium" },
+      hard:   { ru: "сложная",  en: "hard" }
+    };
+
+    const cardsEl = document.getElementById("cards");
+    cardsEl.innerHTML = CARDS.map((card) => `
+      <a class="card reveal" href="#" data-size="${card.size}" aria-label="${card.ru} — ${card.size} на ${card.size}">
+        <div class="card__print">
+          <span class="card__rank">${card.size} × ${card.size}</span>
+          <div class="grid" data-art="${card.art}" aria-hidden="true"></div>
+          <span class="card__seal kanji" aria-hidden="true">${card.kanji}</span>
+        </div>
+        <div class="card__body">
+          <div>
+            <span class="card__name">${card.ru}<span class="kanji">${card.jp}</span></span>
+            <span class="diff diff--${card.diff}"><i></i>${DIFF[card.diff].ru}</span>
+          </div>
+        </div>
+      </a>
+    `).join("");
+
+    cardsEl.querySelectorAll("[data-art]").forEach((el) => {
+      const rows = ART[el.dataset.art];
+      if (rows) renderGrid(el, rows);
+    });
+
+    /* ---------- filters ---------- */
+    const tags = document.querySelectorAll(".tag");
+    tags.forEach((tag) => {
+      tag.addEventListener("click", () => {
+        tags.forEach((t) => t.classList.toggle("is-active", t === tag));
+        const value = tag.dataset.filter;
+        cardsEl.querySelectorAll(".card").forEach((card) => {
+          const match = value === "all" || card.dataset.size === value;
+          card.style.display = match ? "" : "none";
+        });
+      });
+    });
+
+    /* ---------- theme ---------- */
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeToggle");
+    themeBtn.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      themeBtn.setAttribute("aria-label", next === "dark" ? "Включить светлую тему" : "Включить тёмную тему");
+    });
+
+    /* ---------- i18n ---------- */
+    const I18N = {
+      ru: {},
+      en: {
+        "brand": "Nonogram",
+        "nav.gallery": "Gallery",
+        "nav.how": "How to play",
+        "nav.about": "About",
+        "hero.eyebrow": "Japanese puzzles",
+        "hero.title": "Cells, ink<br />and <em>quiet</em>",
+        "hero.lead": "A nonogram is a puzzle where numbers tell you which cells to fill. A slow practice with no rush: just paper, ink and a picture emerging step by step.",
+        "hero.cta": "Start with the crane",
+        "hero.cta2": "How it works",
+        "stats.art": "prints",
+        "stats.size": "cells per side",
+        "stats.level": "levels",
+        "gallery.eyebrow": "A collection of prints",
+        "gallery.title": "Gallery of pictures",
+        "gallery.lead": "Each puzzle is a separate print. Choose a subject by mood and board size.",
+        "filter.all": "All",
+        "how.eyebrow": "Three brush strokes",
+        "how.title": "How to play",
+        "how.lead": "The rules fit in one sentence: numbers say how many cells are filled in a row.",
+        "how.1.title": "Read the numbers",
+        "how.1.text": "Numbers by a row or column are the lengths of dark groups in order. Groups are always separated by at least one empty cell.",
+        "how.2.title": "Fill the groups",
+        "how.2.text": "Count from the edges, mark overlaps and narrow the options. Ink never errs — the hand does.",
+        "how.3.title": "Mark the empty",
+        "how.3.text": "Cross out cells that must stay empty. The board starts suggesting the next move.",
+        "quote": "An empty cell is <span>part of the picture too.</span><br />Don't hurry: the ink will settle by itself.",
+        "footer.about": "Quiet Japanese puzzles. No timers in sight, no ads, no rush.",
+        "footer.play": "Play",
+        "footer.more": "More",
+        "footer.top": "Back to top",
+        "footer.copy": "© 2026 Nonogram · made unhurriedly"
+      }
+    };
+
+    let lang = "ru";
+    const originals = new Map();
+
+    function setLang(next) {
+      lang = next;
+      document.documentElement.lang = next;
+      document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("is-active", b.dataset.lang === next));
+      document.querySelectorAll("[data-i18n], [data-i18n-html]").forEach((el) => {
+        const key = el.dataset.i18n || el.dataset.i18nHtml;
+        if (!originals.has(el)) originals.set(el, el.innerHTML);
+        const value = next === "ru" ? originals.get(el) : (I18N.en[key] || originals.get(el));
+        el.innerHTML = value;
+      });
+      document.querySelectorAll(".diff").forEach((el) => {
+        const kind = [...el.classList].find((c) => c.startsWith("diff--")).slice(6);
+        el.lastChild.textContent = DIFF[kind][next];
+      });
+      document.querySelectorAll(".card").forEach((card, i) => {
+        const c = CARDS[i];
+        card.setAttribute("aria-label", `${next === "ru" ? c.ru : c.ru} — ${c.size} × ${c.size}`);
+      });
+    }
+
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+
+    /* ---------- reveal ---------- */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+    document.querySelectorAll(".reveal").forEach((el, i) => {
+      el.style.transitionDelay = `${Math.min(i * 45, 220)}ms`;
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>

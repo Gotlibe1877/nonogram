@@ -1,0 +1,50 @@
+/* Сгенерировано scripts/fetch-fonts.mjs — не править вручную. */
+/* Noto Serif (латиница и кириллица) + Noto Serif JP (только нужные иероглифы). */
+@font-face {
+  font-family: "Noto Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-serif-400-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Noto Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-serif-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Noto Serif";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/noto-serif-600-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Noto Serif";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/noto-serif-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Noto Serif JP";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-serif-jp-400.woff2") format("woff2");
+  unicode-range: U+3042, U+3044, U+3046, U+3048, U+304a-3062, U+3064-3070, U+3072-3073, U+3075-3076, U+3078-3079, U+307b-307c, U+307e-3082, U+3084, U+3086, U+3088-308d, U+308f, U+3092-3094, U+3099, U+30a2, U+30a4, U+30a6, U+30a8, U+30aa-30c2, U+30c4-30d0, U+30d2-30d3, U+30d5-30d6, U+30d8-30d9, U+30db-30dc, U+30de-30e2, U+30e4, U+30e6, U+30e8-30ed, U+30ef, U+30f2-30f4, U+30f7, U+30fa, U+4e00, U+4e09-4e0b, U+4e2d, U+4e43, U+4e80, U+4e8c, U+4f11, U+4f59, U+4f5c, U+4f8d, U+4fdd, U+5149, U+514e, U+515c, U+5200, U+5224, U+524a, U+524d, U+5317, U+5357, U+5370, U+53f3, U+56f3, U+571f, U+57ce, U+5869, U+58a8, U+58eb, U+5927, U+59cb, U+59eb, U+5b50, U+5b57-5b58, U+5b9a, U+5bcc, U+5bfa, U+5c0f, U+5c45, U+5c71, U+5cf6, U+5ddd, U+5de6, U+5dfb, U+5ead, U+5f13, U+5f62, U+5f8c, U+6210, U+622f, U+6357, U+6570, U+65e5, U+661f, U+6625, U+6697, U+6708, U+6728, U+672c, U+6771, U+677e, U+685c, U+6885, U+68ee, U+693f, U+6a2a, U+6a4b, U+6bbf, U+6c60, U+6cd5, U+6ce2, U+6d77, U+6e56, U+6edd, U+706b, U+706f, U+767d, U+77e2, U+77f3, U+786f, U+793e, U+7a7a, U+7ae0, U+7af9, U+7b46, U+7b54, U+7c60, U+7c73, U+7d05, U+7d19, U+7d42, U+7d44, U+7d75, U+7e26, U+8272, U+82b1, U+831c, U+8336, U+83ca, U+85cd, U+85e4, U+864e, U+8776, U+897f, U+89e3, U+8a00, U+8a18, U+8a2d, U+8a9e, U+8aa4, U+8b0e, U+8d64, U+9032, U+904a, U+9152, U+91d1, U+9244, U+9280, U+9285, U+9332, U+93a7, U+9580, U+958b, U+9593, U+9664, U+96e8, U+96ea, U+96f2, U+9727, U+9752, U+98a8, U+9b5a, U+9bc9, U+9ce5, U+9db4, U+9ed2, U+9f8d;
+}
+@font-face {
+  font-family: "Noto Serif JP";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/noto-serif-jp-600.woff2") format("woff2");
+  unicode-range: U+3042, U+3044, U+3046, U+3048, U+304a-3062, U+3064-3070, U+3072-3073, U+3075-3076, U+3078-3079, U+307b-307c, U+307e-3082, U+3084, U+3086, U+3088-308d, U+308f, U+3092-3094, U+3099, U+30a2, U+30a4, U+30a6, U+30a8, U+30aa-30c2, U+30c4-30d0, U+30d2-30d3, U+30d5-30d6, U+30d8-30d9, U+30db-30dc, U+30de-30e2, U+30e4, U+30e6, U+30e8-30ed, U+30ef, U+30f2-30f4, U+30f7, U+30fa, U+4e00, U+4e09-4e0b, U+4e2d, U+4e43, U+4e80, U+4e8c, U+4f11, U+4f59, U+4f5c, U+4f8d, U+4fdd, U+5149, U+514e, U+515c, U+5200, U+5224, U+524a, U+524d, U+5317, U+5357, U+5370, U+53f3, U+56f3, U+571f, U+57ce, U+5869, U+58a8, U+58eb, U+5927, U+59cb, U+59eb, U+5b50, U+5b57-5b58, U+5b9a, U+5bcc, U+5bfa, U+5c0f, U+5c45, U+5c71, U+5cf6, U+5ddd, U+5de6, U+5dfb, U+5ead, U+5f13, U+5f62, U+5f8c, U+6210, U+622f, U+6357, U+6570, U+65e5, U+661f, U+6625, U+6697, U+6708, U+6728, U+672c, U+6771, U+677e, U+685c, U+6885, U+68ee, U+693f, U+6a2a, U+6a4b, U+6bbf, U+6c60, U+6cd5, U+6ce2, U+6d77, U+6e56, U+6edd, U+706b, U+706f, U+767d, U+77e2, U+77f3, U+786f, U+793e, U+7a7a, U+7ae0, U+7af9, U+7b46, U+7b54, U+7c60, U+7c73, U+7d05, U+7d19, U+7d42, U+7d44, U+7d75, U+7e26, U+8272, U+82b1, U+831c, U+8336, U+83ca, U+85cd, U+85e4, U+864e, U+8776, U+897f, U+89e3, U+8a00, U+8a18, U+8a2d, U+8a9e, U+8aa4, U+8b0e, U+8d64, U+9032, U+904a, U+9152, U+91d1, U+9244, U+9280, U+9285, U+9332, U+93a7, U+9580, U+958b, U+9593, U+9664, U+96e8, U+96ea, U+96f2, U+9727, U+9752, U+98a8, U+9b5a, U+9bc9, U+9ce5, U+9db4, U+9ed2, U+9f8d;
+}

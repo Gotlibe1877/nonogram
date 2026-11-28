@@ -1,0 +1,145 @@
+import { runsOf, type Cell } from "@/lib/game";
+import { generatedMurals } from "@/lib/murals.generated";
+
+export type Mural = {
+  id: string;
+  ru: string;
+  en: string;
+  jp: string;
+  seal: string;
+  size: number;
+  sectorSizes: number[];
+  solution: string[];
+};
+
+export type Sector = {
+  row: number;
+  col: number;
+  crop: string[];
+  clues: { rows: number[][]; cols: number[][] };
+  hasInk: boolean;
+  solved: boolean;
+};
+
+
+
+export const murals: Mural[] = generatedMurals.map((mural) => ({
+  ...mural,
+  sectorSizes: [...mural.sectorSizes],
+  solution: [...mural.solution],
+}));
+
+export const getMural = (id: string) =>
+  murals.find((mural) => mural.id === id);
+
+export function sectorCrop(
+  mural: Mural,
+  sectorSize: number,
+  row: number,
+  col: number,
+): string[] {
+  const top = row * sectorSize;
+  const left = col * sectorSize;
+  return mural.solution
+    .slice(top, top + sectorSize)
+    .map((line) => line.slice(left, left + sectorSize));
+}
+
+export function cluesFor(crop: string[]) {
+  const size = crop.length;
+  return {
+    rows: crop.map((line) => runsOf([...line].map((cell) => cell === "#"))),
+    cols: Array.from({ length: size }, (_, col) =>
+      runsOf(crop.map((line) => line[col] === "#")),
+    ),
+  };
+}
+
+export function buildSectors(
+  mural: Mural,
+  sectorSize: number,
+  cells: Cell[],
+): Sector[][] {
+  const count = mural.size / sectorSize;
+  return Array.from({ length: count }, (_, row) =>
+    Array.from({ length: count }, (_, col) => {
+      const crop = sectorCrop(mural, sectorSize, row, col);
+      return {
+        row,
+        col,
+        crop,
+        clues: cluesFor(crop),
+        hasInk: crop.some((line) => line.includes("#")),
+        solved: isSectorSolved(mural, sectorSize, row, col, cells),
+      };
+    }),
+  );
+}
+
+export function isSectorSolved(
+  mural: Mural,
+  sectorSize: number,
+  row: number,
+  col: number,
+  cells: Cell[],
+): boolean {
+  const top = row * sectorSize;
+  const left = col * sectorSize;
+
+  for (let r = 0; r < sectorSize; r += 1) {
+    for (let c = 0; c < sectorSize; c += 1) {
+      const needInk = mural.solution[top + r][left + c] === "#";
+      const cell = cells[(top + r) * mural.size + left + c];
+      if (needInk && cell !== 1) return false;
+      if (!needInk && cell === 1) return false;
+    }
+  }
+
+  return true;
+}
+
+export function isMuralSolved(mural: Mural, cells: Cell[]): boolean {
+  for (let index = 0; index < cells.length; index += 1) {
+    const row = Math.floor(index / mural.size);
+    const col = index % mural.size;
+    const needInk = mural.solution[row][col] === "#";
+    if (needInk && cells[index] !== 1) return false;
+    if (!needInk && cells[index] === 1) return false;
+  }
+  return true;
+}
+
+export function inkProgress(mural: Mural, cells: Cell[]) {
+  let total = 0;
+  let done = 0;
+
+  for (let index = 0; index < cells.length; index += 1) {
+    const row = Math.floor(index / mural.size);
+    const col = index % mural.size;
+    if (mural.solution[row][col] !== "#") continue;
+    total += 1;
+    if (cells[index] === 1) done += 1;
+  }
+
+  return { done, total };
+}
+
+export function sectorTotals(mural: Mural, sectors: Sector[][]) {
+  const all = sectors.flat();
+  const playable = all.filter((sector) => sector.hasInk);
+  return {
+    total: playable.length,
+    solved: playable.filter((sector) => sector.solved).length,
+  };
+}
+
+export function globalIndex(
+  mural: Mural,
+  sectorSize: number,
+  row: number,
+  col: number,
+  localRow: number,
+  localCol: number,
+) {
+  return (row * sectorSize + localRow) * mural.size + col * sectorSize + localCol;
+}
