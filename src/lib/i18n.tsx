@@ -26,6 +26,10 @@ const ru = {
   "account.lead":
     "Пока это локальный профиль: прогресс хранится в этом браузере. Вход и синхронизация появятся на следующем этапе.",
   "account.local": "Локально",
+  "account.avatar": "Аватар",
+  "account.avatar.lead":
+    "Выберите образ для профиля. Позже он будет привязан к аккаунту.",
+  "account.avatar.clear": "Без аватара",
   "account.loading": "Загружаем прогресс…",
   "account.stat.puzzles": "Головоломок решено",
   "account.stat.sectors": "Секторов собрано",
@@ -75,7 +79,7 @@ const ru = {
   "account.data.error":
     "Не удалось прочитать файл. Нужен JSON, сохранённый на этом сайте.",
   "account.data.note":
-    "Импорт заменяет решения, рекорды и подсказки; язык и тема не меняются.",
+    "Импорт заменяет решения, рекорды, подсказки и аватар; язык и тема не меняются.",
   "account.sync": "Аккаунт и синхронизация",
   "account.sync.text":
     "Следующий этап: вход по email и Google, облачная копия и общий прогресс на всех устройствах.",
@@ -257,6 +261,10 @@ const en: Record<MessageKey, ReactNode> = {
   "account.lead":
     "This is a local profile for now: progress lives in this browser. Sign-in and sync are coming next.",
   "account.local": "Local",
+  "account.avatar": "Avatar",
+  "account.avatar.lead":
+    "Choose an image for your profile. Later it will be linked to your account.",
+  "account.avatar.clear": "No avatar",
   "account.loading": "Loading progress…",
   "account.stat.puzzles": "Puzzles solved",
   "account.stat.sectors": "Sectors solved",
@@ -306,7 +314,7 @@ const en: Record<MessageKey, ReactNode> = {
   "account.data.error":
     "Could not read the file. Use a JSON file exported from this site.",
   "account.data.note":
-    "Import replaces solutions, records and hints; language and theme stay.",
+    "Import replaces solutions, records, hints and the avatar; language and theme stay.",
   "account.sync": "Account and sync",
   "account.sync.text":
     "Next: email and Google sign-in, cloud backup and progress across devices.",

@@ -158,6 +158,33 @@ test("кабинет показывает подсказки муралов", as
   );
 });
 
+test("аватар выбирается, сохраняется и виден в шапке", async ({ page }) => {
+  await page.goto("/account/");
+
+  const options = page.locator(".avatar-option");
+  await expect(options).toHaveCount(36);
+
+  await options.first().click();
+  await expect(options.first()).toHaveClass(/is-active/);
+  await expect(page.locator(".account-link__avatar")).toHaveAttribute(
+    "src",
+    /avatar-01\.webp$/,
+  );
+
+  await page.reload();
+  await expect(page.locator(".avatar-option").first()).toHaveClass(
+    /is-active/,
+  );
+  await expect(page.locator(".account-link__avatar")).toHaveAttribute(
+    "src",
+    /avatar-01\.webp$/,
+  );
+
+  await page.getByRole("button", { name: "Без аватара" }).click();
+  await expect(page.locator(".account-link__avatar")).toHaveCount(0);
+  await expect(options.first()).not.toHaveClass(/is-active/);
+});
+
 test("битый файл не заменяет прогресс", async ({ page }) => {
   await page.goto("/account/");
 

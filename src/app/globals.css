@@ -1443,3 +1443,47 @@
       .full-done__actions { width: 100%; margin-left: 0; }
       .full-done__actions .btn { flex: 1; }
     }
+
+    /* ---------------- avatar picker ---------------- */
+    .account-link__avatar {
+      width: 26px; height: 26px;
+      border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--line-strong);
+    }
+    .account__avatar {
+      width: 56px; height: 56px; flex: none;
+      border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .avatar-picker { display: grid; gap: 12px; }
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .avatar-option {
+      padding: 2px; aspect-ratio: 1; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 50%;
+      background: var(--washi-3); cursor: pointer;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    .avatar-option img {
+      display: block; width: 100%; height: 100%;
+      border-radius: 50%; object-fit: cover;
+    }
+    .avatar-option:hover { border-color: var(--line-strong); }
+    .avatar-option.is-active {
+      border-color: var(--shu);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--shu) 28%, transparent);
+    }
+    .avatar-clear { justify-self: start; padding: 8px 12px; font-size: 12px; }
+
+    @media (max-width: 720px) {
+      .account-link__avatar { width: 28px; height: 28px; }
+    }
+    @media (max-width: 380px) {
+      .account-link__avatar { width: 24px; height: 24px; }
+      .avatar-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+    }

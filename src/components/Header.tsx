@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useAbout } from "@/components/AboutProvider";
+import { AVATAR_EVENT, avatarSrc, readAvatar } from "@/lib/avatars";
 import { withBase } from "@/lib/basePath";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
@@ -9,8 +11,28 @@ export function Header() {
   const { t, locale, setLocale } = useI18n();
   const { theme, toggle } = useTheme();
   const { openAbout } = useAbout();
+  const [avatar, setAvatar] = useState<string | null>(null);
 
   const text = (key: MessageKey) => t(key) as string;
+
+  useEffect(() => {
+    const sync = () => {
+      try {
+        setAvatar(readAvatar(window.localStorage));
+      } catch {
+        setAvatar(null);
+      }
+    };
+
+    sync();
+    window.addEventListener("storage", sync);
+    window.addEventListener(AVATAR_EVENT, sync);
+
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener(AVATAR_EVENT, sync);
+    };
+  }, []);
 
   return (
     <header className="site-header">
@@ -95,20 +117,28 @@ export function Header() {
             href={withBase("/account/")}
             aria-label={text("account.title")}
           >
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="8" r="3.4" />
-              <path d="M5.2 20c.7-3.6 3.3-5.7 6.8-5.7s6.1 2.1 6.8 5.7" />
-            </svg>
+            {avatar && avatarSrc(avatar) ? (
+              <img
+                className="account-link__avatar"
+                src={withBase(avatarSrc(avatar)!)}
+                alt=""
+              />
+            ) : (
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="3.4" />
+                <path d="M5.2 20c.7-3.6 3.3-5.7 6.8-5.7s6.1 2.1 6.8 5.7" />
+              </svg>
+            )}
             <span className="account-link__label">{t("account.title")}</span>
           </a>
         </div>

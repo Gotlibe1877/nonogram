@@ -7,7 +7,10 @@ import {
   useState,
   type ChangeEvent,
 } from "react";
+import { AvatarPicker } from "@/components/AvatarPicker";
 import { DocumentTitle } from "@/components/DocumentTitle";
+import { withBase } from "@/lib/basePath";
+import { AVATAR_EVENT, avatarSrc, saveAvatar } from "@/lib/avatars";
 import {
   applyExport,
   buildExport,
@@ -146,9 +149,23 @@ export function AccountView() {
     try {
       applyExport(window.localStorage, pendingImport);
       setPendingImport(null);
+      window.dispatchEvent(new Event(AVATAR_EVENT));
       refresh();
       setNotice("account.data.importDone");
       setNoticeError(false);
+    } catch {
+      setNotice("account.storageError");
+      setNoticeError(true);
+    }
+  };
+
+  const chooseAvatar = (id: string | null) => {
+    try {
+      saveAvatar(window.localStorage, id);
+      window.dispatchEvent(new Event(AVATAR_EVENT));
+      setSummary((current) =>
+        current === null ? current : { ...current, avatar: id },
+      );
     } catch {
       setNotice("account.storageError");
       setNoticeError(true);
@@ -176,9 +193,17 @@ export function AccountView() {
       />
 
       <div className="account__hero">
-        <span className="seal account__seal kanji" aria-hidden="true">
-          乃
-        </span>
+        {summary?.avatar && avatarSrc(summary.avatar) ? (
+          <img
+            className="account__avatar"
+            src={withBase(avatarSrc(summary.avatar)!)}
+            alt=""
+          />
+        ) : (
+          <span className="seal account__seal kanji" aria-hidden="true">
+            乃
+          </span>
+        )}
         <div className="account__intro">
           <p className="eyebrow">
             <span className="eyebrow__rule" aria-hidden="true"></span>
@@ -458,6 +483,17 @@ export function AccountView() {
                 </ul>
 
                 <p className="account-note">{t("account.hints.mural")}</p>
+              </section>
+
+              <section className="account-card">
+                <h2>{t("account.avatar")}</h2>
+                <p className="account-card__lead">
+                  {t("account.avatar.lead")}
+                </p>
+                <AvatarPicker
+                  selected={summary.avatar}
+                  onSelect={chooseAvatar}
+                />
               </section>
 
               <section className="account-card">

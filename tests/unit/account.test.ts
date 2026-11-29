@@ -11,6 +11,7 @@ import {
   resetProgress,
   type StorageLike,
 } from "@/lib/account";
+import { AVATAR_KEY } from "@/lib/avatars";
 import { muralHintsKey } from "@/lib/mural-hints";
 import type { Cell } from "@/lib/game";
 import { HINT_LIMIT } from "@/lib/hints";
@@ -52,6 +53,7 @@ describe("личный кабинет: данные", () => {
     expect(summary.totals.puzzlesSolved).toBe(0);
     expect(summary.totals.muralsAssembled).toBe(0);
     expect(summary.totals.hintsUsed).toBe(0);
+    expect(summary.avatar).toBeNull();
     expect(summary.totals.sectorsTotal).toBeGreaterThan(0);
     expect(
       summary.puzzles.every((item) => item.hints.available === HINT_LIMIT),
@@ -260,6 +262,29 @@ describe("личный кабинет: данные", () => {
     expect(parseExport(JSON.stringify(valid)).ok).toBe(true);
   });
 
+  it("сохраняет выбранный аватар в экспорте", () => {
+    const storage = new MemoryStorage();
+    storage.setItem(AVATAR_KEY, "avatar-05");
+
+    expect(collectAccount(storage, NOW).avatar).toBe("avatar-05");
+
+    const exported = buildExport(storage, NOW);
+    expect(exported.avatar).toBe("avatar-05");
+
+    const target = new MemoryStorage();
+    applyExport(target, exported);
+
+    expect(target.getItem(AVATAR_KEY)).toBe("avatar-05");
+    expect(collectAccount(target, NOW).avatar).toBe("avatar-05");
+  });
+
+  it("игнорирует неизвестный аватар", () => {
+    const storage = new MemoryStorage();
+    storage.setItem(AVATAR_KEY, "avatar-99");
+
+    expect(collectAccount(storage, NOW).avatar).toBeNull();
+  });
+
   it("понимает старый экспорт без подсказок муралов", () => {
     const mural = getMural("fuji")!;
     const legacy = {
@@ -292,6 +317,7 @@ describe("личный кабинет: данные", () => {
 
     storage.setItem("nonogram:theme", "dark");
     storage.setItem("nonogram:locale", "en");
+    storage.setItem(AVATAR_KEY, "avatar-03");
     storage.setItem(
       puzzleProgressKey(puzzle.id),
       JSON.stringify({ grid: gridOf(puzzle.solution), elapsed: 5, won: true }),
@@ -309,5 +335,6 @@ describe("личный кабинет: данные", () => {
     expect(storage.has(puzzleBestKey(puzzle.id))).toBe(false);
     expect(storage.has(puzzleHintsKey(puzzle.id))).toBe(false);
     expect(storage.has(muralHintsKey(getMural("fuji")!.id))).toBe(false);
+    expect(storage.getItem(AVATAR_KEY)).toBe("avatar-03");
   });
 });

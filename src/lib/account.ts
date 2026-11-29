@@ -5,6 +5,11 @@ import {
   parseHintState,
   type HintState,
 } from "@/lib/hints";
+import {
+  isAvatarId,
+  readAvatar,
+  saveAvatar,
+} from "@/lib/avatars";
 import { muralHintsKey, readMuralHints } from "@/lib/mural-hints";
 import {
   buildSectors,
@@ -66,6 +71,7 @@ export type AccountSummary = {
   puzzles: PuzzleAccount[];
   murals: MuralAccount[];
   totals: AccountTotals;
+  avatar: string | null;
 };
 
 export type ExportPuzzle = {
@@ -86,6 +92,7 @@ export type AccountExport = {
   app: "nonogram";
   version: 1;
   exportedAt: string;
+  avatar: string | null;
   puzzles: Record<string, ExportPuzzle>;
   murals: Record<string, ExportMural>;
 };
@@ -242,6 +249,7 @@ export function collectAccount(
   return {
     puzzles: puzzleAccounts,
     murals: muralAccounts,
+    avatar: readAvatar(storage),
     totals: {
       puzzlesSolved: puzzleAccounts.filter((puzzle) => puzzle.solved).length,
       puzzlesTotal: puzzleAccounts.length,
@@ -266,6 +274,7 @@ export function buildExport(
     app: "nonogram",
     version: 1,
     exportedAt: new Date(now).toISOString(),
+    avatar: summary.avatar,
     puzzles: Object.fromEntries(
       summary.puzzles.map((puzzle) => [
         puzzle.puzzle.id,
@@ -392,6 +401,7 @@ export function parseExport(text: string): ParseExportResult {
     return { ok: false };
   }
 
+  const avatar = isAvatarId(parsed.avatar) ? parsed.avatar : null;
   const puzzleSource = isRecord(parsed.puzzles) ? parsed.puzzles : {};
   const muralSource = isRecord(parsed.murals) ? parsed.murals : {};
   const exportedPuzzles: AccountExport["puzzles"] = {};
@@ -431,6 +441,7 @@ export function parseExport(text: string): ParseExportResult {
         typeof parsed.exportedAt === "string"
           ? parsed.exportedAt
           : new Date().toISOString(),
+      avatar,
       puzzles: exportedPuzzles,
       murals: exportedMurals,
     },
@@ -454,6 +465,7 @@ export function resetProgress(storage: StorageLike) {
 /** Заменяет текущий прогресс данными из проверенного файла. */
 export function applyExport(storage: StorageLike, data: AccountExport) {
   resetProgress(storage);
+  saveAvatar(storage, data.avatar);
 
   for (const [id, item] of Object.entries(data.puzzles)) {
     storage.setItem(
