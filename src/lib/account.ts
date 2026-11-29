@@ -1,5 +1,11 @@
 import type { Cell } from "@/lib/game";
-import { HINT_LIMIT, normalizeHints, type HintState } from "@/lib/hints";
+import {
+  HINT_LIMIT,
+  initialHints,
+  parseHintState,
+  type HintState,
+} from "@/lib/hints";
+import { muralHintsKey, readMuralHints } from "@/lib/mural-hints";
 import {
   buildSectors,
   inkProgress,
@@ -42,6 +48,7 @@ export type MuralAccount = {
   updatedAt: string | null;
   assembled: boolean;
   ink: InkProgress;
+  hints: HintState;
   modes: MuralMode[];
 };
 
@@ -72,6 +79,7 @@ export type ExportPuzzle = {
 export type ExportMural = {
   cells: Cell[];
   updatedAt: string | null;
+  hints: HintState;
 };
 
 export type AccountExport = {
@@ -111,47 +119,9 @@ export function isCellArray(value: unknown, length: number): value is Cell[] {
   );
 }
 
-function finiteNumber(value: unknown, fallback: number): number {
-  return typeof value === "number" && Number.isFinite(value) ? value : fallback;
-}
-
 function clampInt(value: unknown, min: number, max: number, fallback: number) {
   if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
   return Math.min(max, Math.max(min, Math.floor(value)));
-}
-
-function readHints(
-  raw: string | null,
-  now: number,
-  legacyUsed: number,
-): HintState {
-  const data = parseJson(raw);
-
-  if (isRecord(data)) {
-    const used = Math.max(
-      0,
-      Math.floor(finiteNumber(data.used, legacyUsed)),
-    );
-    return normalizeHints(
-      {
-        available: clampInt(
-          data.available,
-          0,
-          HINT_LIMIT,
-          Math.max(0, HINT_LIMIT - used),
-        ),
-        nextAt: Math.max(0, finiteNumber(data.nextAt, 0)),
-        used,
-      },
-      now,
-    );
-  }
-
-  const used = Math.min(HINT_LIMIT, Math.max(0, Math.floor(legacyUsed)));
-  return normalizeHints(
-    { available: HINT_LIMIT - used, nextAt: 0, used },
-    now,
-  );
 }
 
 function puzzleInk(puzzle: Puzzle, grid: Cell[] | null): InkProgress {
@@ -201,7 +171,7 @@ export function readPuzzleAccount(
     if (Number.isFinite(value) && value >= 0) best = Math.floor(value);
   }
 
-  const hints = readHints(
+  const hints = parseHintState(
     storage?.getItem(puzzleHintsKey(puzzle.id)) ?? null,
     now,
     legacyHints,
@@ -225,6 +195,7 @@ export function readPuzzleAccount(
 export function readMuralAccount(
   storage: StorageLike | null,
   mural: Mural,
+  now: number,
 ): MuralAccount {
   const total = mural.size * mural.size;
   const raw = storage?.getItem(muralProgressKey(mural.id)) ?? null;
@@ -239,6 +210,7 @@ export function readMuralAccount(
   }
 
   const safeCells = cells ?? (Array(total).fill(0) as Cell[]);
+  const hints = readMuralHints(storage, mural.id, now);
 
   return {
     mural,
@@ -246,6 +218,7 @@ export function readMuralAccount(
     updatedAt,
     assembled: cells !== null && isMuralSolved(mural, safeCells),
     ink: inkProgress(mural, safeCells),
+    hints,
     modes: mural.sectorSizes.map((size) => ({
       size,
       ...sectorTotals(mural, buildSectors(mural, size, safeCells)),
@@ -261,7 +234,7 @@ export function collectAccount(
     readPuzzleAccount(storage, puzzle, now),
   );
   const muralAccounts = murals.map((mural) =>
-    readMuralAccount(storage, mural),
+    readMuralAccount(storage, mural, now),
   );
 
   const sectors = muralAccounts.flatMap((mural) => mural.modes);
@@ -276,10 +249,9 @@ export function collectAccount(
       sectorsTotal: sectors.reduce((sum, mode) => sum + mode.total, 0),
       muralsAssembled: muralAccounts.filter((mural) => mural.assembled).length,
       muralsTotal: muralAccounts.length,
-      hintsUsed: puzzleAccounts.reduce(
-        (sum, puzzle) => sum + puzzle.hints.used,
-        0,
-      ),
+      hintsUsed:
+        puzzleAccounts.reduce((sum, puzzle) => sum + puzzle.hints.used, 0) +
+        muralAccounts.reduce((sum, mural) => sum + mural.hints.used, 0),
     },
   };
 }
@@ -316,6 +288,7 @@ export function buildExport(
             mural.cells ??
             (Array(mural.mural.size * mural.mural.size).fill(0) as Cell[]),
           updatedAt: mural.updatedAt,
+          hints: mural.hints,
         },
       ]),
     ),
@@ -388,9 +361,16 @@ function normalizeExportMural(
     return null;
   }
 
+  const hints =
+    value.hints === undefined
+      ? initialHints()
+      : normalizeExportHints(value.hints);
+  if (!hints) return null;
+
   return {
     cells: value.cells,
     updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : null,
+    hints,
   };
 }
 
@@ -467,6 +447,7 @@ export function resetProgress(storage: StorageLike) {
 
   for (const mural of murals) {
     storage.removeItem(muralProgressKey(mural.id));
+    storage.removeItem(muralHintsKey(mural.id));
   }
 }
 
@@ -501,5 +482,6 @@ export function applyExport(storage: StorageLike, data: AccountExport) {
         updatedAt: item.updatedAt ?? new Date().toISOString(),
       }),
     );
+    storage.setItem(muralHintsKey(id), JSON.stringify(item.hints));
   }
 }

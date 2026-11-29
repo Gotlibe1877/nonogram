@@ -11,6 +11,7 @@ import {
   resetProgress,
   type StorageLike,
 } from "@/lib/account";
+import { muralHintsKey } from "@/lib/mural-hints";
 import type { Cell } from "@/lib/game";
 import { HINT_LIMIT } from "@/lib/hints";
 import { getMural } from "@/lib/murals";
@@ -119,6 +120,10 @@ describe("личный кабинет: данные", () => {
         updatedAt: new Date(NOW).toISOString(),
       }),
     );
+    storage.setItem(
+      muralHintsKey(mural.id),
+      JSON.stringify({ available: 2, nextAt: 0, used: 1 }),
+    );
 
     const summary = collectAccount(storage, NOW);
     const item = summary.murals.find((entry) => entry.mural.id === mural.id)!;
@@ -128,6 +133,8 @@ describe("личный кабинет: данные", () => {
     expect(item.modes.every((mode) => mode.solved === mode.total)).toBe(true);
     expect(summary.totals.sectorsSolved).toBe(summary.totals.sectorsTotal);
     expect(summary.totals.muralsAssembled).toBe(1);
+    expect(item.hints.used).toBe(1);
+    expect(summary.totals.hintsUsed).toBe(1);
   });
 
   it("экспорт и импорт сохраняют прогресс", () => {
@@ -155,6 +162,10 @@ describe("личный кабинет: данные", () => {
         updatedAt: new Date(NOW).toISOString(),
       }),
     );
+    source.setItem(
+      muralHintsKey(mural.id),
+      JSON.stringify({ available: 2, nextAt: 0, used: 1 }),
+    );
 
     const exported = buildExport(source, NOW);
     const target = new MemoryStorage();
@@ -174,6 +185,9 @@ describe("личный кабинет: данные", () => {
     expect(
       after.murals.find((item) => item.mural.id === mural.id)?.assembled,
     ).toBe(true);
+    expect(
+      after.murals.find((item) => item.mural.id === mural.id)?.hints.used,
+    ).toBe(1);
   });
 
   it("импорт заменяет прогресс, а не смешивает его", () => {
@@ -244,6 +258,32 @@ describe("личный кабинет: данные", () => {
     expect(parseExport(JSON.stringify(valid)).ok).toBe(true);
   });
 
+  it("понимает старый экспорт без подсказок муралов", () => {
+    const mural = getMural("fuji")!;
+    const legacy = {
+      app: "nonogram",
+      version: 1,
+      exportedAt: new Date(NOW).toISOString(),
+      puzzles: {},
+      murals: {
+        [mural.id]: {
+          cells: gridOf(mural.solution),
+          updatedAt: null,
+        },
+      },
+    };
+
+    const parsed = parseExport(JSON.stringify(legacy));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+
+    expect(parsed.data.murals[mural.id].hints).toEqual({
+      available: HINT_LIMIT,
+      nextAt: 0,
+      used: 0,
+    });
+  });
+
   it("сброс не трогает язык и тему", () => {
     const storage = new MemoryStorage();
     const puzzle = getPuzzle("wave")!;
@@ -254,6 +294,10 @@ describe("личный кабинет: данные", () => {
       puzzleProgressKey(puzzle.id),
       JSON.stringify({ grid: gridOf(puzzle.solution), elapsed: 5, won: true }),
     );
+    storage.setItem(
+      muralHintsKey(getMural("fuji")!.id),
+      JSON.stringify({ available: 2, nextAt: 0, used: 1 }),
+    );
 
     resetProgress(storage);
 
@@ -262,5 +306,6 @@ describe("личный кабинет: данные", () => {
     expect(storage.has(puzzleProgressKey(puzzle.id))).toBe(false);
     expect(storage.has(puzzleBestKey(puzzle.id))).toBe(false);
     expect(storage.has(puzzleHintsKey(puzzle.id))).toBe(false);
+    expect(storage.has(muralHintsKey(getMural("fuji")!.id))).toBe(false);
   });
 });

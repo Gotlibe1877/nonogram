@@ -10,8 +10,11 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { HintTimer } from "@/components/HintTimer";
 import { useI18n } from "@/lib/i18n";
 import { isLineDone, wrongCells, type Cell } from "@/lib/game";
+import { HINT_LIMIT, type HintState } from "@/lib/hints";
+import { findMuralHintCell } from "@/lib/mural-hints";
 import {
   globalIndex,
   isSectorSolved,
@@ -27,7 +30,9 @@ export function SectorBoard({
   sector,
   number,
   cells,
+  hints,
   onSet,
+  onUseHint,
   onClose,
 }: {
   mural: Mural;
@@ -35,7 +40,9 @@ export function SectorBoard({
   sector: Sector;
   number: number;
   cells: Cell[];
+  hints: HintState;
   onSet: (index: number, value: Cell) => void;
+  onUseHint: () => void;
   onClose: () => void;
 }) {
   const { t } = useI18n();
@@ -91,6 +98,17 @@ export function SectorBoard({
     () => new Map(sector.givens.map((given) => [given.index, given.value])),
     [sector.givens],
   );
+
+  const hintIndex = useMemo(
+    () =>
+      findMuralHintCell(mural, cells, {
+        size: sectorSize,
+        row: sector.row,
+        col: sector.col,
+      }),
+    [mural, cells, sectorSize, sector.row, sector.col],
+  );
+
 
   const doneRows = useMemo(
     () =>
@@ -248,6 +266,17 @@ export function SectorBoard({
     }
   };
 
+  const hint = () => {
+    if (solved || hints.available <= 0 || hintIndex === null) return;
+
+    const local = indices.indexOf(hintIndex);
+    if (local < 0 || givenMap.has(local)) return;
+
+    pushHistory([{ index: hintIndex, prev: cells[hintIndex] }]);
+    onSet(hintIndex, 1);
+    onUseHint();
+  };
+
   const undo = () => {
     const entry = history.current.pop();
     if (!entry) return;
@@ -349,8 +378,29 @@ export function SectorBoard({
             >
               {t("puzzle.clear")}
             </button>
+            <button
+              type="button"
+              className="tool-btn tool-btn--hint"
+              onClick={hint}
+              disabled={
+                solved ||
+                hints.available <= 0 ||
+                hintIndex === null ||
+                givenMap.has(
+                  hintIndex === null ? -1 : indices.indexOf(hintIndex),
+                )
+              }
+            >
+              {t("puzzle.hint")} · {hints.available}/{HINT_LIMIT}
+            </button>
           </div>
         </div>
+
+        {hints.available < HINT_LIMIT ? (
+          <p className="full-hint">
+            +1 {t("puzzle.hintIn")} <HintTimer nextAt={hints.nextAt} />
+          </p>
+        ) : null}
 
         <div className="sector-board">
           <div

@@ -51,3 +51,60 @@ export function consumeHint(state: HintState, now: number): HintState {
     used: current.used + 1,
   };
 }
+
+/**
+ * Читает состояние подсказок из JSON. Старый формат хранил только `used`
+ * внутри прогресса головоломки — его можно передать вторым аргументом.
+ */
+export function parseHintState(
+  raw: string | null,
+  now: number,
+  legacyUsed = 0,
+): HintState {
+  if (raw !== null) {
+    try {
+      const data = JSON.parse(raw) as unknown;
+
+      if (data && typeof data === "object" && !Array.isArray(data)) {
+        const record = data as Record<string, unknown>;
+        const used = clampInt(
+          record.used,
+          0,
+          Number.MAX_SAFE_INTEGER,
+          Math.max(0, Math.floor(legacyUsed)),
+        );
+
+        return normalizeHints(
+          {
+            available: clampInt(
+              record.available,
+              0,
+              HINT_LIMIT,
+              Math.max(0, HINT_LIMIT - used),
+            ),
+            nextAt:
+              typeof record.nextAt === "number" &&
+              Number.isFinite(record.nextAt)
+                ? Math.max(0, record.nextAt)
+                : 0,
+            used,
+          },
+          now,
+        );
+      }
+    } catch {
+      /* битый JSON — считаем, что подсказок ещё не тратили */
+    }
+  }
+
+  const used = Math.min(HINT_LIMIT, Math.max(0, Math.floor(legacyUsed)));
+  return normalizeHints(
+    { available: HINT_LIMIT - used, nextAt: 0, used },
+    now,
+  );
+}
+
+function clampInt(value: unknown, min: number, max: number, fallback: number) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, Math.floor(value)));
+}

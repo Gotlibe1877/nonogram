@@ -10,10 +10,20 @@ import {
 } from "react";
 import { DocumentTitle } from "@/components/DocumentTitle";
 import { withBase } from "@/lib/basePath";
+import { FullBoard } from "@/components/FullBoard";
+import { HintTimer } from "@/components/HintTimer";
 import { MuralViewer } from "@/components/MuralViewer";
 import { SectorBoard } from "@/components/SectorBoard";
 import { useI18n } from "@/lib/i18n";
 import type { Cell } from "@/lib/game";
+import {
+  consumeHint,
+  initialHints,
+  normalizeHints,
+  HINT_LIMIT,
+  type HintState,
+} from "@/lib/hints";
+import { readMuralHints, saveMuralHints } from "@/lib/mural-hints";
 import {
   buildSectors,
   globalIndex,
@@ -22,7 +32,7 @@ import {
   sectorTotals,
   type Mural,
 } from "@/lib/murals";
-import { sectorGivens } from "@/lib/mural-givens";
+import { sectorGivens, wholeGivens } from "@/lib/mural-givens";
 
 const storageKey = (id: string) => `nonogram:mural:${id}`;
 
@@ -58,9 +68,14 @@ export function MuralGame({ mural }: { mural: Mural }) {
   );
   const [loaded, setLoaded] = useState(false);
   const [viewerOpen, setViewerOpen] = useState(false);
+  const [fullOpen, setFullOpen] = useState(false);
+  const [desktop, setDesktop] = useState(false);
+  const [hintState, setHintState] = useState<HintState>(initialHints);
 
   const cellsRef = useRef(cells);
   cellsRef.current = cells;
+  const hintRef = useRef(hintState);
+  hintRef.current = hintState;
 
   const save = useCallback(
     (value: Cell[]) => {
@@ -101,6 +116,75 @@ export function MuralGame({ mural }: { mural: Mural }) {
     const timer = window.setTimeout(() => save(cells), 300);
     return () => window.clearTimeout(timer);
   }, [cells, loaded, save]);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
+    const update = () => setDesktop(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!desktop && fullOpen) {
+      setFullOpen(false);
+      setSectorSize(defaultSize);
+    }
+  }, [desktop, fullOpen, defaultSize]);
+
+  const saveHints = useCallback(
+    (value: HintState) => {
+      try {
+        saveMuralHints(window.localStorage, mural.id, value);
+      } catch {
+        /* localStorage может быть недоступен */
+      }
+    },
+    [mural.id],
+  );
+
+  useEffect(() => {
+    const stamp = Date.now();
+
+    let loadedHints: HintState;
+    try {
+      loadedHints = readMuralHints(window.localStorage, mural.id, stamp);
+    } catch {
+      loadedHints = normalizeHints(initialHints(), stamp);
+    }
+
+    setHintState(loadedHints);
+    saveHints(loadedHints);
+  }, [mural.id, saveHints]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const stamp = Date.now();
+      const current = hintRef.current;
+      const next = normalizeHints(current, stamp);
+      if (
+        next.available !== current.available ||
+        next.nextAt !== current.nextAt
+      ) {
+        hintRef.current = next;
+        setHintState(next);
+        saveHints(next);
+      }
+    }, 1_000);
+
+    return () => window.clearInterval(timer);
+  }, [saveHints]);
+
+  const useMuralHint = useCallback(() => {
+    const stamp = Date.now();
+    const current = normalizeHints(hintRef.current, stamp);
+    if (current.available <= 0) return;
+
+    const next = consumeHint(current, stamp);
+    hintRef.current = next;
+    setHintState(next);
+    saveHints(next);
+  }, [saveHints]);
 
   useEffect(() => {
     const onHide = () => save(cellsRef.current);
@@ -147,8 +231,32 @@ export function MuralGame({ mural }: { mural: Mural }) {
     };
   }, [active, viewerOpen]);
 
+  const openFull = () => {
+    const givens = wholeGivens(mural.id);
+
+    if (givens.length > 0) {
+      setCells((prev) => {
+        const next = prev.slice();
+        let changed = false;
+
+        for (const given of givens) {
+          if (next[given.index] !== given.value) {
+            next[given.index] = given.value;
+            changed = true;
+          }
+        }
+
+        return changed ? next : prev;
+      });
+    }
+
+    setActive(null);
+    setFullOpen(true);
+  };
+
   const openSector = (row: number, col: number) => {
     const givens = sectorGivens(mural.id, sectorSize, row, col);
+    setFullOpen(false);
 
     if (givens.length > 0) {
       setCells((prev) => {
@@ -237,20 +345,44 @@ export function MuralGame({ mural }: { mural: Mural }) {
             <button
               key={size}
               type="button"
-              className={sectorSize === size ? "is-active" : undefined}
-              aria-pressed={sectorSize === size}
+              className={
+                !fullOpen && sectorSize === size ? "is-active" : undefined
+              }
+              aria-pressed={!fullOpen && sectorSize === size}
               onClick={() => {
                 setActive(null);
+                setFullOpen(false);
                 setSectorSize(size);
               }}
             >
               {size} × {size}
             </button>
           ))}
+          {desktop ? (
+            <button
+              type="button"
+              className={fullOpen ? "is-active" : undefined}
+              aria-pressed={fullOpen}
+              onClick={openFull}
+            >
+              {t("mural.full")}
+            </button>
+          ) : null}
         </div>
-        <span className="mural__count">
-          {t("mural.sectors")}: {totals.total}
-        </span>
+        <div className="mural__meta">
+          <span className="mural__count">
+            {t("mural.sectors")}: {totals.total}
+          </span>
+          <span className="mural__hints">
+            {t("mural.hints")}: {hintState.available}/{HINT_LIMIT}
+            {hintState.available < HINT_LIMIT ? (
+              <>
+                {" "}
+                · +1 {t("puzzle.hintIn")} <HintTimer nextAt={hintState.nextAt} />
+              </>
+            ) : null}
+          </span>
+        </div>
       </div>
 
       <div
@@ -348,10 +480,32 @@ export function MuralGame({ mural }: { mural: Mural }) {
           sector={activeSector}
           number={numbering.get(`${active.row}-${active.col}`) ?? 0}
           cells={cells}
+          hints={hintState}
           onSet={setCell}
+          onUseHint={useMuralHint}
           onClose={() => {
             save(cellsRef.current);
             setActive(null);
+          }}
+        />
+      ) : null}
+
+      {fullOpen && desktop ? (
+        <FullBoard
+          mural={mural}
+          cells={cells}
+          givens={wholeGivens(mural.id)}
+          hints={hintState}
+          onSet={setCell}
+          onUseHint={useMuralHint}
+          onClose={() => {
+            save(cellsRef.current);
+            setFullOpen(false);
+          }}
+          onView={() => {
+            save(cellsRef.current);
+            setFullOpen(false);
+            setViewerOpen(true);
           }}
         />
       ) : null}
