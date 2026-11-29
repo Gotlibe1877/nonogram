@@ -132,6 +132,32 @@ test("экспорт, импорт и сброс прогресса", async ({ p
   );
 });
 
+test("кабинет показывает подсказки муралов", async ({ page }) => {
+  await page.addInitScript(([key, value]) => {
+    localStorage.setItem(key, value as string);
+  }, [
+    "nonogram:mural-hints:fuji",
+    JSON.stringify({
+      available: 2,
+      nextAt: Date.now() + 600_000,
+      used: 1,
+    }),
+  ] as const);
+
+  await page.goto("/account/");
+
+  const hints = page
+    .locator(".account-item")
+    .filter({ hasText: "Фудзи" })
+    .last();
+  await expect(hints).toContainText("Истрачено: 1");
+  await expect(hints).toContainText("Осталось: 2 / 3");
+  await expect(hints).toContainText(/Следующая через: (09:5\d|10:00)/);
+  await expect(page.locator(".account-stat").nth(3).locator("strong")).toHaveText(
+    "1",
+  );
+});
+
 test("битый файл не заменяет прогресс", async ({ page }) => {
   await page.goto("/account/");
 

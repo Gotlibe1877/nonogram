@@ -49,7 +49,7 @@ const ru = {
   "account.hints.full": "Полный запас",
   "account.hints.used": "Истрачено",
   "account.hints.mural":
-    "В муралах подсказки появятся вместе с режимом «Целиком».",
+    "Подсказки мурала общие для 5×5, 10×10 и режима «Целиком».",
   "account.settings": "Настройки",
   "account.settings.language": "Язык",
   "account.settings.theme": "Тема",
@@ -194,6 +194,11 @@ const ru = {
   "mural.done.text": "Все сектора на месте — можно смотреть целиком.",
   "mural.view": "Смотреть картину",
   "mural.error": "В секторе есть ошибка.",
+  "mural.full": "Целиком",
+  "mural.fullLead":
+    "Вся картина на одном поле. Подсказки общие для всех режимов.",
+  "mural.fullError": "В картине есть ошибка.",
+  "mural.hints": "Подсказки",
   "mural.catalog.cta": "Собрать картину",
 
   "training.eyebrow": "Обучение",
@@ -274,7 +279,7 @@ const en: Record<MessageKey, ReactNode> = {
   "account.hints.full": "Full stock",
   "account.hints.used": "Used",
   "account.hints.mural":
-    "Mural hints will arrive with the full-picture mode.",
+    "Mural hints are shared across 5×5, 10×10 and the full picture.",
   "account.settings": "Settings",
   "account.settings.language": "Language",
   "account.settings.theme": "Theme",
@@ -419,6 +424,11 @@ const en: Record<MessageKey, ReactNode> = {
   "mural.done.text": "Every sector is in place — view it as a whole.",
   "mural.view": "View the picture",
   "mural.error": "There is a mistake in this sector.",
+  "mural.full": "Full picture",
+  "mural.fullLead":
+    "The whole picture on one board. Hints are shared across every mode.",
+  "mural.fullError": "There is a mistake in the picture.",
+  "mural.hints": "Hints",
   "mural.catalog.cta": "Assemble the picture",
 
   "training.eyebrow": "Training",

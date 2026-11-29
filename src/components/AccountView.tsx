@@ -419,6 +419,44 @@ export function AccountView() {
                   })}
                 </ul>
 
+                <h3 className="account-subtitle">{t("account.murals")}</h3>
+                <ul className="account-list">
+                  {summary.murals.map((item) => {
+                    const mural = item.mural;
+                    const name = locale === "ru" ? mural.ru : mural.en;
+                    const timer = hintTimer(
+                      item.hints.nextAt,
+                      item.hints.available,
+                    );
+
+                    return (
+                      <li className="account-item" key={mural.id}>
+                        <div className="account-item__main">
+                          <strong>{name}</strong>
+                          <span>
+                            {t("account.hints.used")}: {item.hints.used}
+                          </span>
+                        </div>
+                        <div className="account-item__meta">
+                          <span>
+                            {t("account.hints.left")}: {item.hints.available} /{" "}
+                            {HINT_LIMIT}
+                          </span>
+                          <span>
+                            {timer === null ? (
+                              t("account.hints.full")
+                            ) : (
+                              <>
+                                {t("account.hints.next")}: {timer}
+                              </>
+                            )}
+                          </span>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+
                 <p className="account-note">{t("account.hints.mural")}</p>
               </section>
 

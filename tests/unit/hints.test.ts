@@ -5,6 +5,7 @@ import {
   consumeHint,
   initialHints,
   normalizeHints,
+  parseHintState,
 } from "@/lib/hints";
 
 const NOW = 1_700_000_000_000;
@@ -76,5 +77,37 @@ describe("подсказки", () => {
     );
 
     expect(state.nextAt).toBe(NOW + HINT_REGENERATE_MS);
+  });
+
+  it("читает состояние из JSON и старый счётчик", () => {
+    expect(parseHintState(null, NOW)).toEqual(initialHints());
+
+    const stored = parseHintState(
+      JSON.stringify({ available: 1, nextAt: NOW + 60_000, used: 2 }),
+      NOW,
+    );
+    expect(stored).toEqual({
+      available: 1,
+      nextAt: NOW + 60_000,
+      used: 2,
+    });
+
+    const legacy = parseHintState(null, NOW, 2);
+    expect(legacy.available).toBe(1);
+    expect(legacy.used).toBe(2);
+    expect(legacy.nextAt).toBe(NOW + HINT_REGENERATE_MS);
+  });
+
+  it("переживает битый JSON и не выходит за границы", () => {
+    const broken = parseHintState("{", NOW, 1);
+    expect(broken.used).toBe(1);
+    expect(broken.available).toBe(2);
+
+    const clamped = parseHintState(
+      JSON.stringify({ available: 99, nextAt: 5, used: 0 }),
+      NOW,
+    );
+    expect(clamped.available).toBe(HINT_LIMIT);
+    expect(clamped.nextAt).toBe(0);
   });
 });
