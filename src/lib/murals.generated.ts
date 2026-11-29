@@ -64,9 +64,9 @@ export const generatedMurals = [
   },
   {
     id: "portrait",
-    ru: "Портрет",
-    en: "Portrait",
-    jp: "肖像",
+    ru: "Евгений Леонов",
+    en: "Yevgeny Leonov",
+    jp: "エフゲニー・レオーノフ",
     seal: "顔",
     size: 100,
     sectorSizes: [5, 10],
