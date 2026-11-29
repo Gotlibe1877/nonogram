@@ -202,3 +202,44 @@ describe("прогресс картины", () => {
     expect(mural.solution.join("")).toContain("#");
   });
 });
+
+describe("мурал «Портрет»", () => {
+  it("100×100, квадратный, с двумя размерами секторов", () => {
+    const portrait = getMural("portrait")!;
+
+    expect(portrait.size).toBe(100);
+    expect(portrait.solution).toHaveLength(100);
+    for (const line of portrait.solution) expect(line).toHaveLength(100);
+    expect(portrait.sectorSizes).toEqual([5, 10]);
+  });
+
+  it("все игровые сектора уникальны с учётом фиксов", () => {
+    const portrait = getMural("portrait")!;
+
+    for (const size of [5, 10]) {
+      const count = portrait.size / size;
+
+      for (let row = 0; row < count; row += 1) {
+        for (let col = 0; col < count; col += 1) {
+          const crop = sectorCrop(portrait, size, row, col);
+          if (!crop.some((line) => line.includes("#"))) continue;
+
+          const givens = sectorGivens(portrait.id, size, row, col);
+          for (const given of givens) {
+            const expected =
+              crop[Math.floor(given.index / size)][given.index % size] === "#"
+                ? 1
+                : 2;
+            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
+          }
+
+          const result = solve(cluesFromRows(crop), {
+            limit: 2,
+            givens,
+          });
+          expect(result.count, `${size} ${row}-${col}`).toBe(1);
+        }
+      }
+    }
+  });
+});

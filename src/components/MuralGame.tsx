@@ -71,6 +71,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
   const [fullOpen, setFullOpen] = useState(false);
   const [desktop, setDesktop] = useState(false);
   const [hintState, setHintState] = useState<HintState>(initialHints);
+  const canFull = desktop && mural.size <= 50;
 
   const cellsRef = useRef(cells);
   cellsRef.current = cells;
@@ -126,11 +127,11 @@ export function MuralGame({ mural }: { mural: Mural }) {
   }, []);
 
   useEffect(() => {
-    if (!desktop && fullOpen) {
+    if (!canFull && fullOpen) {
       setFullOpen(false);
       setSectorSize(defaultSize);
     }
-  }, [desktop, fullOpen, defaultSize]);
+  }, [canFull, fullOpen, defaultSize]);
 
   const saveHints = useCallback(
     (value: HintState) => {
@@ -212,6 +213,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
   const totals = useMemo(() => sectorTotals(mural, sectors), [mural, sectors]);
   const done = isMuralSolved(mural, cells);
   const name = locale === "ru" ? mural.ru : mural.en;
+  const title = done ? name : mural.jp;
   const ink = useMemo(() => inkProgress(mural, cells), [mural, cells]);
   const percent = ink.total === 0 ? 0 : (ink.done / ink.total) * 100;
   const percentLabel =
@@ -297,8 +299,8 @@ export function MuralGame({ mural }: { mural: Mural }) {
   return (
     <section className="mural wrap">
       <DocumentTitle
-        ru={`${mural.ru} — большая картина ${mural.size}×${mural.size} | Нонограм`}
-        en={`${mural.en} — large picture ${mural.size}×${mural.size} | Nonogram`}
+        ru={`${title} — большая картина ${mural.size}×${mural.size} | Нонограм`}
+        en={`${title} — large picture ${mural.size}×${mural.size} | Nonogram`}
       />
       <a className="puzzle__back" href={withBase("/#puzzles")}>
         <span aria-hidden="true">←</span> {t("mural.back")}
@@ -313,10 +315,12 @@ export function MuralGame({ mural }: { mural: Mural }) {
             </span>
           </p>
           <h1 className="puzzle__title">
-            {name}
-            <span className="kanji" aria-hidden="true">
-              {mural.jp}
-            </span>
+            {title}
+            {done ? (
+              <span className="kanji" aria-hidden="true">
+                {mural.jp}
+              </span>
+            ) : null}
           </h1>
           <p className="mural__lead">{t("mural.lead")}</p>
         </div>
@@ -358,7 +362,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
               {size} × {size}
             </button>
           ))}
-          {desktop ? (
+          {canFull ? (
             <button
               type="button"
               className={fullOpen ? "is-active" : undefined}
@@ -490,7 +494,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
         />
       ) : null}
 
-      {fullOpen && desktop ? (
+      {fullOpen && canFull ? (
         <FullBoard
           mural={mural}
           cells={cells}

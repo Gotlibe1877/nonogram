@@ -24,6 +24,32 @@ export const sectorGivensMap: Record<
       ],
     },
   },
+  portrait: {
+    5: {
+      "1-14": [{ index: 0, value: 1 }],
+      "11-4": [{ index: 0, value: 1 }],
+      "11-7": [{ index: 0, value: 1 }],
+      "11-11": [{ index: 0, value: 1 }],
+      "13-2": [{ index: 1, value: 1 }],
+      "15-6": [{ index: 0, value: 2 }],
+      "16-5": [{ index: 0, value: 2 }],
+      "17-5": [{ index: 12, value: 2 }],
+      "19-9": [{ index: 0, value: 2 }],
+      "19-14": [{ index: 0, value: 2 }],
+    },
+    10: {
+      "0-7": [{ index: 50, value: 1 }],
+      "6-4": [{ index: 3, value: 2 }],
+      "7-3": [{ index: 30, value: 2 }],
+      "8-2": [
+        { index: 77, value: 2 },
+        { index: 4, value: 2 },
+        { index: 5, value: 2 },
+        { index: 7, value: 2 },
+      ],
+      "9-4": [{ index: 40, value: 2 }],
+    },
+  },
 };
 
 /**

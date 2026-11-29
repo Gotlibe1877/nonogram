@@ -71,7 +71,9 @@ let wholeFailed = false;
 for (const mural of generatedMurals) {
   console.log(`\n${mural.id} — ${mural.size}×${mural.size}`);
 
-  if (!sectorsOnly) {
+  if (!sectorsOnly && mural.size > 50) {
+    console.log("  вся картина: пропущено (полная доска только до 50×50)");
+  } else if (!sectorsOnly) {
     const givens = wholeGivens(mural.id);
 
     for (const given of givens) {

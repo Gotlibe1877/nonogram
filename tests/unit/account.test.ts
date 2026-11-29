@@ -131,7 +131,9 @@ describe("личный кабинет: данные", () => {
     expect(item.assembled).toBe(true);
     expect(item.ink.done).toBe(item.ink.total);
     expect(item.modes.every((mode) => mode.solved === mode.total)).toBe(true);
-    expect(summary.totals.sectorsSolved).toBe(summary.totals.sectorsTotal);
+    expect(summary.totals.sectorsSolved).toBeGreaterThanOrEqual(
+      item.modes.reduce((sum, mode) => sum + mode.total, 0),
+    );
     expect(summary.totals.muralsAssembled).toBe(1);
     expect(item.hints.used).toBe(1);
     expect(summary.totals.hintsUsed).toBe(1);

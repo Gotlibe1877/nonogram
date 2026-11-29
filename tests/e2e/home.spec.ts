@@ -44,7 +44,7 @@ test("коллекция идёт выше обучения", async ({ page }) =
   });
 
   expect(ordered).toBe(true);
-  await expect(page.locator("#puzzles .mural-card")).toBeVisible();
+  await expect(page.locator("#puzzles .mural-card").first()).toBeVisible();
 });
 
 test("пункт меню «Головоломки» ведёт к коллекции", async ({ page }) => {
@@ -56,5 +56,5 @@ test("пункт меню «Головоломки» ведёт к коллек�
     .click();
 
   await expect(page).toHaveURL(/#puzzles$/);
-  await expect(page.locator("#puzzles .mural-card")).toBeVisible();
+  await expect(page.locator("#puzzles .mural-card").first()).toBeVisible();
 });

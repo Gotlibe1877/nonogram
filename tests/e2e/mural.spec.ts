@@ -7,14 +7,14 @@ test("мурал виден в разделе «Головоломки»", async
   await expect(page.locator("#puzzles h2")).toHaveText("Головоломки");
   await expect(page.locator("#training-panel .mural-card")).toHaveCount(0);
 
-  const card = page.locator(".mural-card");
+  const card = page.locator(".mural-card").filter({ hasText: "富士" });
   await expect(card).toBeVisible();
-  await expect(card).toContainText("Фудзи");
+  await expect(card).toContainText("50 × 50");
   await expect(card).toContainText("50 × 50");
 
   await card.click();
   await expect(page).toHaveURL(/\/mural\/fuji\/$/);
-  await expect(page.locator("h1")).toContainText("Фудзи");
+  await expect(page.locator("h1")).toContainText("富士");
 });
 
 test("сектор решается, прогресс переживает смену режима", async ({ page }) => {

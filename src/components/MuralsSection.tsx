@@ -7,6 +7,7 @@ import type { Cell } from "@/lib/game";
 import {
   buildSectors,
   inkProgress,
+  isMuralSolved,
   murals,
   sectorTotals,
   type Sector,
@@ -16,6 +17,7 @@ type MuralProgress = {
   solved: number;
   total: number;
   percent: number;
+  assembled: boolean;
   sectors: Sector[][];
 };
 
@@ -50,6 +52,7 @@ export function MuralsSection() {
           ink.total === 0
             ? 0
             : Number(((ink.done / ink.total) * 100).toFixed(1)),
+        assembled: isMuralSolved(mural, cells),
         sectors,
       };
     }
@@ -88,13 +91,15 @@ export function MuralsSection() {
           const solved = item?.solved ?? 0;
           const total = item?.total ?? sectorTotals(mural, sectors).total;
           const percent = item?.percent ?? 0;
+          const assembled = item?.assembled ?? false;
+          const title = assembled ? name : mural.jp;
 
           return (
             <a
               key={mural.id}
               className="mural-card"
               href={withBase(`/mural/${mural.id}/`)}
-              aria-label={`${name} — ${mural.size} × ${mural.size}`}
+              aria-label={`${title} — ${mural.size} × ${mural.size}`}
             >
               <div className="mural-card__map" aria-hidden="true">
                 {sectors.flat().map((sector) => (
@@ -114,11 +119,15 @@ export function MuralsSection() {
               </div>
 
               <div className="mural-card__body">
-                <span className="mural-card__title">
-                  {name}
-                  <span className="kanji" aria-hidden="true">
-                    {mural.jp}
-                  </span>
+                <span
+                  className={`mural-card__title${assembled ? "" : " kanji"}`}
+                >
+                  {title}
+                  {assembled ? (
+                    <span className="kanji" aria-hidden="true">
+                      {mural.jp}
+                    </span>
+                  ) : null}
                 </span>
                 <span className="mural-card__meta">
                   {mural.size} × {mural.size} ·{" "}
