@@ -402,8 +402,13 @@ export function MuralGame({ mural }: { mural: Mural }) {
               <div
                 key={`${sector.row}-${sector.col}`}
                 className="mural-tile is-empty"
-                aria-hidden="true"
-              />
+                role="img"
+                aria-label={t("mural.emptySector") as string}
+              >
+                <span className="mural-tile__check" aria-hidden="true">
+                  ✓
+                </span>
+              </div>
             );
           }
 

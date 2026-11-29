@@ -15,6 +15,14 @@ test("мурал виден в разделе «Головоломки»", async
   await card.click();
   await expect(page).toHaveURL(/\/mural\/fuji\/$/);
   await expect(page.locator("h1")).toContainText("富士");
+
+  const empty = page.locator(".mural-tile.is-empty");
+  await expect(empty).toHaveCount(2);
+  await expect(empty.first()).toContainText("✓");
+  await expect(empty.first()).toHaveAttribute(
+    "aria-label",
+    "Пустой сектор, решать нечего",
+  );
 });
 
 test("сектор решается, прогресс переживает смену режима", async ({ page }) => {
