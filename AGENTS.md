@@ -17,3 +17,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Не коммитить: `.env*`, `.vercel`, `out/`, `.next/`, `node_modules/`.
 - Не делать force-push в `main`.
 - Хук: `npm run hooks` подключает `.githooks/pre-push` (блокирует грязное дерево, гоняет typecheck и юнит-тесты).
+- Личный кабинет показывает только муралы: прогресс и подсказки обучающих головоломок туда не выводятся.

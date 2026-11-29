@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { getPuzzle } from "../../src/lib/puzzles";
+import { getMural } from "../../src/lib/murals";
 
 function gridOf(rows: string[]) {
   return rows.flatMap((row) =>
@@ -21,26 +21,20 @@ test("иконка в шапке ведёт в кабинет", async ({ page })
   ).toBeVisible();
 });
 
-test("кабинет показывает локальный прогресс и подсказки", async ({ page }) => {
-  const lantern = getPuzzle("lantern")!;
-  const grid = gridOf(lantern.solution);
+test("кабинет показывает только муралы, без обучающих головоломок", async ({ page }) => {
+  const fuji = getMural("fuji")!;
+  const cells = gridOf(fuji.solution);
 
   await page.addInitScript(
-    ([items, now]) => {
-      for (const [key, value] of items) {
-        localStorage.setItem(key, value);
-      }
-      localStorage.setItem(
-        "nonogram:hints:lantern",
-        JSON.stringify({ available: 1, nextAt: Number(now) + 600_000, used: 2 }),
-      );
+    ([key, value, hintsKey, hintsValue]) => {
+      localStorage.setItem(key, JSON.stringify({ cells: value }));
+      localStorage.setItem(hintsKey, hintsValue);
     },
     [
-      [
-        ["nonogram:puzzle:lantern", JSON.stringify({ grid, elapsed: 65, won: true })],
-        ["nonogram:best:lantern", "60"],
-      ],
-      Date.now(),
+      "nonogram:mural:fuji",
+      cells,
+      "nonogram:mural-hints:fuji",
+      JSON.stringify({ available: 1, nextAt: Date.now() + 600_000, used: 2 }),
     ] as const,
   );
 
@@ -51,28 +45,38 @@ test("кабинет показывает локальный прогресс и
   ).toBeVisible();
 
   const stats = page.locator(".account-stat");
-  await expect(stats.nth(0).locator("strong")).toHaveText("1/6");
-  await expect(stats.nth(3).locator("strong")).toHaveText("2");
+  await expect(stats.nth(0).locator("strong")).toHaveText("82/431");
+  await expect(stats.nth(1).locator("strong")).toHaveText("1/2");
+  await expect(stats.nth(2).locator("strong")).toHaveText("2");
+  await expect(stats.nth(2)).toContainText("Подсказок муралов");
 
-  const puzzle = page
-    .locator(".account-item")
-    .filter({ hasText: "Фонарь" })
-    .first();
-  await expect(puzzle).toContainText("Решено");
-  await expect(puzzle).toContainText("Рекорд: 01:00");
-  await expect(puzzle).toContainText("Тушь: 100%");
+  const progress = page.locator(".account-card").filter({
+    has: page.getByRole("heading", { name: "Прогресс" }),
+  });
+  await expect(progress).toContainText("Фудзи");
+  await expect(progress).toContainText("Собрана");
+  await expect(progress).toContainText("5×5: 59/59");
+  await expect(progress).toContainText("10×10: 23/23");
+  await expect(progress).toContainText("Тушь: 100%");
+  await expect(progress).not.toContainText("Фонарь");
+  await expect(progress).not.toContainText("Головоломки");
+
+  const hintsCard = page.locator(".account-card").filter({
+    has: page.getByRole("heading", { name: "Подсказки" }),
+  });
+  await expect(hintsCard).not.toContainText("Фонарь");
 
   const hints = page
     .locator(".account-item")
-    .filter({ hasText: "Фонарь" })
+    .filter({ hasText: "Фудзи" })
     .last();
   await expect(hints).toContainText("Осталось: 1 / 3");
   await expect(hints).toContainText(/Следующая через: (09:5\d|10:00)/);
 });
 
 test("экспорт, импорт и сброс прогресса", async ({ page }) => {
-  const lantern = getPuzzle("lantern")!;
-  const grid = gridOf(lantern.solution);
+  const fuji = getMural("fuji")!;
+  const cells = gridOf(fuji.solution);
 
   await page.goto("/account/");
 
@@ -90,16 +94,14 @@ test("экспорт, импорт и сброс прогресса", async ({ p
     app: "nonogram",
     version: 1,
     exportedAt: new Date().toISOString(),
-    puzzles: {
-      [lantern.id]: {
-        grid,
-        elapsed: 30,
-        won: true,
-        best: 25,
+    puzzles: {},
+    murals: {
+      [fuji.id]: {
+        cells,
+        updatedAt: null,
         hints: { available: 2, nextAt: 0, used: 1 },
       },
     },
-    murals: {},
   };
 
   await page.locator(".account-file").setInputFiles({
@@ -114,12 +116,13 @@ test("экспорт, импорт и сброс прогресса", async ({ p
   await page.getByRole("button", { name: "Заменить прогресс" }).click();
   await expect(page.getByText("Прогресс восстановлен.")).toBeVisible();
 
-  await expect(page.locator(".account-stat").nth(0).locator("strong")).toHaveText(
-    "1/6",
-  );
+  const stats = page.locator(".account-stat");
+  await expect(stats.nth(0).locator("strong")).toHaveText("82/431");
+  await expect(stats.nth(1).locator("strong")).toHaveText("1/2");
+  await expect(stats.nth(2).locator("strong")).toHaveText("1");
   await expect(
-    page.locator(".account-item").filter({ hasText: "Фонарь" }).first(),
-  ).toContainText("Рекорд: 00:25");
+    page.locator(".account-item").filter({ hasText: "Фудзи" }).first(),
+  ).toContainText("Собрана");
 
   await page.getByRole("button", { name: "Сбросить", exact: true }).click();
   await expect(
@@ -127,9 +130,8 @@ test("экспорт, импорт и сброс прогресса", async ({ p
   ).toBeVisible();
   await page.getByRole("button", { name: "Да, сбросить" }).click();
   await expect(page.getByText("Прогресс сброшен.")).toBeVisible();
-  await expect(page.locator(".account-stat").nth(0).locator("strong")).toHaveText(
-    "0/6",
-  );
+  await expect(stats.nth(0).locator("strong")).toHaveText("0/431");
+  await expect(stats.nth(1).locator("strong")).toHaveText("0/2");
 });
 
 test("кабинет показывает подсказки муралов", async ({ page }) => {
@@ -153,7 +155,7 @@ test("кабинет показывает подсказки муралов", as
   await expect(hints).toContainText("Истрачено: 1");
   await expect(hints).toContainText("Осталось: 2 / 3");
   await expect(hints).toContainText(/Следующая через: (09:5\d|10:00)/);
-  await expect(page.locator(".account-stat").nth(3).locator("strong")).toHaveText(
+  await expect(page.locator(".account-stat").nth(2).locator("strong")).toHaveText(
     "1",
   );
 });

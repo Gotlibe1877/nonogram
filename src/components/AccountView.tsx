@@ -26,12 +26,6 @@ import { HINT_LIMIT } from "@/lib/hints";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 
-const diffKeys = {
-  easy: "diff.easy",
-  medium: "diff.medium",
-  hard: "diff.hard",
-} as const;
-
 function percent(ink: InkProgress) {
   if (ink.total === 0) return 0;
   return Math.round((ink.done / ink.total) * 100);
@@ -222,12 +216,6 @@ export function AccountView() {
           <div className="account__stats">
             <div className="account-stat">
               <strong>
-                {summary.totals.puzzlesSolved}/{summary.totals.puzzlesTotal}
-              </strong>
-              <span>{t("account.stat.puzzles")}</span>
-            </div>
-            <div className="account-stat">
-              <strong>
                 {summary.totals.sectorsSolved}/{summary.totals.sectorsTotal}
               </strong>
               <span>{t("account.stat.sectors")}</span>
@@ -239,7 +227,12 @@ export function AccountView() {
               <span>{t("account.stat.murals")}</span>
             </div>
             <div className="account-stat">
-              <strong>{summary.totals.hintsUsed}</strong>
+              <strong>
+                {summary.murals.reduce(
+                  (sum, item) => sum + item.hints.used,
+                  0,
+                )}
+              </strong>
               <span>{t("account.stat.hints")}</span>
             </div>
           </div>
@@ -260,50 +253,6 @@ export function AccountView() {
                 <p className="account-card__lead">
                   {t("account.progress.lead")}
                 </p>
-
-                <h3 className="account-subtitle">{t("account.puzzles")}</h3>
-                <ul className="account-list">
-                  {summary.puzzles.map((item) => {
-                    const puzzle = item.puzzle;
-                    const name = locale === "ru" ? puzzle.ru : puzzle.en;
-                    const status = item.solved
-                      ? t("account.solved")
-                      : item.started
-                        ? t("account.inProgress")
-                        : t("account.notStarted");
-                    const statusClass = item.solved
-                      ? "is-done"
-                      : item.started
-                        ? "is-progress"
-                        : "";
-
-                    return (
-                      <li className="account-item" key={puzzle.id}>
-                        <div className="account-item__main">
-                          <strong>{name}</strong>
-                          <span>
-                            {puzzle.size}×{puzzle.size} ·{" "}
-                            {t(diffKeys[puzzle.diff])}
-                          </span>
-                        </div>
-                        <div className="account-item__meta">
-                          <span
-                            className={`account-status ${statusClass}`.trim()}
-                          >
-                            {status}
-                          </span>
-                          <span>
-                            {t("account.best")}:{" "}
-                            {item.best === null ? "—" : formatTime(item.best)}
-                          </span>
-                          <span>
-                            {t("account.ink")}: {percent(item.ink)}%
-                          </span>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
 
                 <h3 className="account-subtitle">{t("account.murals")}</h3>
                 <ul className="account-list">
@@ -407,44 +356,6 @@ export function AccountView() {
                 <h2>{t("account.hints")}</h2>
                 <p className="account-card__lead">{t("account.hints.lead")}</p>
 
-                <ul className="account-list">
-                  {summary.puzzles.map((item) => {
-                    const puzzle = item.puzzle;
-                    const name = locale === "ru" ? puzzle.ru : puzzle.en;
-                    const timer = hintTimer(
-                      item.hints.nextAt,
-                      item.hints.available,
-                    );
-
-                    return (
-                      <li className="account-item" key={puzzle.id}>
-                        <div className="account-item__main">
-                          <strong>{name}</strong>
-                          <span>
-                            {t("account.hints.used")}: {item.hints.used}
-                          </span>
-                        </div>
-                        <div className="account-item__meta">
-                          <span>
-                            {t("account.hints.left")}: {item.hints.available} /{" "}
-                            {HINT_LIMIT}
-                          </span>
-                          <span>
-                            {timer === null ? (
-                              t("account.hints.full")
-                            ) : (
-                              <>
-                                {t("account.hints.next")}: {timer}
-                              </>
-                            )}
-                          </span>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-
-                <h3 className="account-subtitle">{t("account.murals")}</h3>
                 <ul className="account-list">
                   {summary.murals.map((item) => {
                     const mural = item.mural;
