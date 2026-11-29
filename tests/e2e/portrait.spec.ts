@@ -53,6 +53,26 @@ test("100×100: карточка в коллекции тоже раскрыва
     .filter({ hasText: "Евгений Леонов" });
   await expect(card).toBeVisible();
   await expect(card).toContainText("100 × 100");
+
+  const canvas = card.locator("canvas");
+  await expect(canvas).toHaveAttribute("width", "100");
+  await expect(canvas).toHaveAttribute("height", "100");
+
+  await expect
+    .poll(async () =>
+      canvas.evaluate((element) => {
+        const elementCanvas = element as HTMLCanvasElement;
+        const data = elementCanvas
+          .getContext("2d")!
+          .getImageData(0, 0, elementCanvas.width, elementCanvas.height).data;
+        let ink = 0;
+        for (let index = 0; index < data.length; index += 4) {
+          if (data[index + 3] > 200 && data[index] < 60) ink += 1;
+        }
+        return ink;
+      }),
+    )
+    .toBeGreaterThan(1000);
 });
 
 test("длинное японское имя не ломает мобильную страницу", async ({ page }) => {

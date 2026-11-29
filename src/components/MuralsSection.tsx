@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { withBase } from "@/lib/basePath";
+import { MuralPreview } from "@/components/MuralPreview";
 import { useI18n } from "@/lib/i18n";
 import type { Cell } from "@/lib/game";
 import {
@@ -10,7 +11,6 @@ import {
   isMuralSolved,
   murals,
   sectorTotals,
-  type Sector,
 } from "@/lib/murals";
 
 type MuralProgress = {
@@ -18,7 +18,7 @@ type MuralProgress = {
   total: number;
   percent: number;
   assembled: boolean;
-  sectors: Sector[][];
+  cells: Cell[];
 };
 
 export function MuralsSection() {
@@ -53,7 +53,7 @@ export function MuralsSection() {
             ? 0
             : Number(((ink.done / ink.total) * 100).toFixed(1)),
         assembled: isMuralSolved(mural, cells),
-        sectors,
+        cells,
       };
     }
 
@@ -81,15 +81,13 @@ export function MuralsSection() {
           const name = locale === "ru" ? mural.ru : mural.en;
           const item = progress[mural.id];
           const size = mural.sectorSizes.includes(10) ? 10 : mural.sectorSizes[0];
-          const sectors =
-            item?.sectors ??
-            buildSectors(
-              mural,
-              size,
-              Array<Cell>(mural.size * mural.size).fill(0),
-            );
+          const empty = Array<Cell>(mural.size * mural.size).fill(0);
+          const fallbackTotal = sectorTotals(
+            mural,
+            buildSectors(mural, size, empty),
+          ).total;
           const solved = item?.solved ?? 0;
-          const total = item?.total ?? sectorTotals(mural, sectors).total;
+          const total = item?.total ?? fallbackTotal;
           const percent = item?.percent ?? 0;
           const assembled = item?.assembled ?? false;
           const title = assembled ? name : mural.jp;
@@ -99,23 +97,10 @@ export function MuralsSection() {
               key={mural.id}
               className="mural-card"
               href={withBase(`/mural/${mural.id}/`)}
-              aria-label={`${title} — ${mural.size} × ${mural.size}`}
+              aria-label={`${title} — ${mural.size} × ${mural.size}, ${percent}%`}
             >
-              <div className="mural-card__map" aria-hidden="true">
-                {sectors.flat().map((sector) => (
-                  <span
-                    key={`${sector.row}-${sector.col}`}
-                    className={
-                      !sector.hasInk
-                        ? "is-empty"
-                        : sector.solved
-                          ? "is-solved"
-                          : undefined
-                    }
-                  >
-                    {sector.hasInk && sector.solved ? "✓" : ""}
-                  </span>
-                ))}
+              <div className="mural-card__preview">
+                <MuralPreview mural={mural} cells={item?.cells ?? null} />
               </div>
 
               <div className="mural-card__body">
