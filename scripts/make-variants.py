@@ -7,6 +7,7 @@
   python3 scripts/make-variants.py --source input.png --id castle --fit pad
   python3 scripts/make-variants.py --source input.png --id face --crop 40,20,400,400
   python3 scripts/make-variants.py --source statue.png --id statue --fit pad --pad-color black --invert
+  python3 scripts/make-variants.py --source engraving.png --id venus --crop 15,10,500,800 --thicken 1
 
 Результат: murals/<id>/variants/01.png … 10.png и contact.png.
 Рабочий image.png скрипт не трогает.
@@ -125,6 +126,13 @@ def main() -> None:
         help="инвертировать тона: тёмный фон станет светлым, светлый объект — тушью",
     )
     parser.add_argument(
+        "--thicken",
+        type=int,
+        choices=(0, 1, 2),
+        default=0,
+        help="утолщить линии: 1 или 2 (для гравюр и контуров)",
+    )
+    parser.add_argument(
         "--out",
         type=Path,
         default=None,
@@ -160,6 +168,10 @@ def main() -> None:
             number += 1
             base = soft if mode == "soft" else sharp
             result = threshold(base, threshold_value)
+            if args.thicken > 0:
+                result = result.filter(
+                    ImageFilter.MinFilter(args.thicken * 2 + 1)
+                )
             result = remove_small_black(result)
             name = f"{number:02d}.png"
             path = out_dir / name
@@ -185,9 +197,10 @@ def main() -> None:
     )
     draw = ImageDraw.Draw(sheet)
     inversion = " · invert" if args.invert else ""
+    thickening = f" · thick{args.thicken}" if args.thicken else ""
     draw.text(
         (12, 10),
-        f"{args.id} · {args.size}×{args.size} · {frame_label}{inversion}",
+        f"{args.id} · {args.size}×{args.size} · {frame_label}{inversion}{thickening}",
         fill="#1b1916",
     )
 

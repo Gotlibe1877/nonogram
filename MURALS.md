@@ -47,6 +47,7 @@ python3 scripts/make-variants.py --source input.png --id face --crop 40,20,400,4
 - портрет — `--crop x,y,w,h` вокруг лица;
 - пейзаж или сцена — `--fit pad`, чтобы белые поля сохранили все детали;
 - светлая статуя или объект на тёмном фоне — `--fit pad --pad-color black --invert`, иначе фон зальётся тушью;
+- гравюра или контурный рисунок — `--thicken 1` (или `2`), чтобы линии не исчезли при уменьшении;
 - результат: `murals/<id>/variants/01.png` … `10.png` и `contact.png`;
 - папка `variants/` не коммитится, рабочий `image.png` — коммитится;
 - нужен Python 3 с Pillow.
