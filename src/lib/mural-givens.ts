@@ -27,11 +27,8 @@ export const sectorGivensMap: Record<
   scream: {
     5: {
       "20-19": [{ index: 11, value: 2 }],
-      "25-16": [{ index: 0, value: 2 }],
-      "27-14": [{ index: 0, value: 2 }],
     },
     10: {
-      "8-5": [{ index: 51, value: 1 }],
       "10-9": [{ index: 24, value: 2 }],
     },
   },
