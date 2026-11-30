@@ -24,6 +24,24 @@ export const sectorGivensMap: Record<
       ],
     },
   },
+  scream: {
+    5: {
+      "2-7": [{ index: 0, value: 1 }],
+      "2-13": [{ index: 0, value: 2 }],
+      "5-11": [{ index: 0, value: 2 }],
+      "7-8": [{ index: 0, value: 2 }],
+      "7-14": [{ index: 0, value: 1 }],
+    },
+    10: {
+      "1-5": [{ index: 44, value: 2 }],
+      "2-2": [{ index: 50, value: 1 }],
+      "3-3": [{ index: 0, value: 1 }],
+      "3-4": [
+        { index: 54, value: 1 },
+        { index: 0, value: 2 },
+      ],
+    },
+  },
   portrait: {
     5: {
       "1-14": [{ index: 0, value: 1 }],
