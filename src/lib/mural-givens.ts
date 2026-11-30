@@ -24,6 +24,26 @@ export const sectorGivensMap: Record<
       ],
     },
   },
+  car: {
+    5: {
+      "5-6": [{ index: 0, value: 1 }],
+      "5-7": [
+        { index: 2, value: 2 },
+        { index: 10, value: 1 },
+      ],
+      "5-8": [
+        { index: 12, value: 1 },
+        { index: 5, value: 1 },
+      ],
+      "8-3": [{ index: 0, value: 2 }],
+    },
+    10: {
+      "2-4": [
+        { index: 72, value: 1 },
+        { index: 60, value: 1 },
+      ],
+    },
+  },
   portrait: {
     5: {
       "1-14": [{ index: 0, value: 1 }],

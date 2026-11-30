@@ -243,3 +243,44 @@ describe("мурал «Портрет»", () => {
     }
   });
 });
+
+describe("мурал «Спорткар»", () => {
+  it("70×70, квадратный, с двумя размерами секторов", () => {
+    const car = getMural("car")!;
+
+    expect(car.size).toBe(70);
+    expect(car.solution).toHaveLength(70);
+    for (const line of car.solution) expect(line).toHaveLength(70);
+    expect(car.sectorSizes).toEqual([5, 10]);
+  });
+
+  it("все игровые сектора уникальны с учётом фиксов", () => {
+    const car = getMural("car")!;
+
+    for (const size of [5, 10]) {
+      const count = car.size / size;
+
+      for (let row = 0; row < count; row += 1) {
+        for (let col = 0; col < count; col += 1) {
+          const crop = sectorCrop(car, size, row, col);
+          if (!crop.some((line) => line.includes("#"))) continue;
+
+          const givens = sectorGivens(car.id, size, row, col);
+          for (const given of givens) {
+            const expected =
+              crop[Math.floor(given.index / size)][given.index % size] === "#"
+                ? 1
+                : 2;
+            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
+          }
+
+          const result = solve(cluesFromRows(crop), {
+            limit: 2,
+            givens,
+          });
+          expect(result.count, `${size} ${row}-${col}`).toBe(1);
+        }
+      }
+    }
+  });
+});

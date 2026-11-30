@@ -61,7 +61,7 @@ test("сектор решается, прогресс переживает см�
 });
 
 test("собранная картина открывается в просмотре", async ({ page }) => {
-  const fuji = generatedMurals[0];
+  const fuji = generatedMurals.find((mural) => mural.id === "fuji")!;
   const cells = fuji.solution.flatMap((line) =>
     [...line].map((cell) => (cell === "#" ? 1 : 0)),
   );
