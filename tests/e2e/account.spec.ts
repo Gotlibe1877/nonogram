@@ -1,11 +1,29 @@
 import { expect, test } from "@playwright/test";
-import { getMural } from "../../src/lib/murals";
+import type { Cell } from "../../src/lib/game";
+import {
+  buildSectors,
+  getMural,
+  murals,
+  sectorTotals,
+} from "../../src/lib/murals";
 
 function gridOf(rows: string[]) {
   return rows.flatMap((row) =>
     [...row].map((cell) => (cell === "#" ? 1 : 0)),
   );
 }
+
+const totalSectors = murals.reduce(
+  (sum, mural) =>
+    sum +
+    mural.sectorSizes.reduce((sectorSum, size) => {
+      const cells = Array<Cell>(mural.size * mural.size).fill(0);
+      return (
+        sectorSum + sectorTotals(mural, buildSectors(mural, size, cells)).total
+      );
+    }, 0),
+  0,
+);
 
 test("иконка в шапке ведёт в кабинет", async ({ page }) => {
   await page.goto("/");
@@ -45,8 +63,8 @@ test("кабинет показывает только муралы, без об
   ).toBeVisible();
 
   const stats = page.locator(".account-stat");
-  await expect(stats.nth(0).locator("strong")).toHaveText("82/431");
-  await expect(stats.nth(1).locator("strong")).toHaveText("1/2");
+  await expect(stats.nth(0).locator("strong")).toHaveText(`82/${totalSectors}`);
+  await expect(stats.nth(1).locator("strong")).toHaveText(`1/${murals.length}`);
   await expect(stats.nth(2).locator("strong")).toHaveText("2");
   await expect(stats.nth(2)).toContainText("Подсказок муралов");
 
@@ -117,8 +135,8 @@ test("экспорт, импорт и сброс прогресса", async ({ p
   await expect(page.getByText("Прогресс восстановлен.")).toBeVisible();
 
   const stats = page.locator(".account-stat");
-  await expect(stats.nth(0).locator("strong")).toHaveText("82/431");
-  await expect(stats.nth(1).locator("strong")).toHaveText("1/2");
+  await expect(stats.nth(0).locator("strong")).toHaveText(`82/${totalSectors}`);
+  await expect(stats.nth(1).locator("strong")).toHaveText(`1/${murals.length}`);
   await expect(stats.nth(2).locator("strong")).toHaveText("1");
   await expect(
     page.locator(".account-item").filter({ hasText: "Фудзи" }).first(),
@@ -130,8 +148,8 @@ test("экспорт, импорт и сброс прогресса", async ({ p
   ).toBeVisible();
   await page.getByRole("button", { name: "Да, сбросить" }).click();
   await expect(page.getByText("Прогресс сброшен.")).toBeVisible();
-  await expect(stats.nth(0).locator("strong")).toHaveText("0/431");
-  await expect(stats.nth(1).locator("strong")).toHaveText("0/2");
+  await expect(stats.nth(0).locator("strong")).toHaveText(`0/${totalSectors}`);
+  await expect(stats.nth(1).locator("strong")).toHaveText(`0/${murals.length}`);
 });
 
 test("кабинет показывает подсказки муралов", async ({ page }) => {
