@@ -6,6 +6,7 @@
   python3 scripts/make-variants.py --source input.png --id castle
   python3 scripts/make-variants.py --source input.png --id castle --fit pad
   python3 scripts/make-variants.py --source input.png --id face --crop 40,20,400,400
+  python3 scripts/make-variants.py --source statue.png --id statue --fit pad --pad-color black --invert
 
 Результат: murals/<id>/variants/01.png … 10.png и contact.png.
 Рабочий image.png скрипт не трогает.
@@ -33,6 +34,7 @@ def square_source(
     image: Image.Image,
     fit: str,
     crop: tuple[int, int, int, int] | None,
+    pad_color: str,
 ) -> tuple[Image.Image, str]:
     if crop is not None:
         left, top, width, height = crop
@@ -44,7 +46,7 @@ def square_source(
         label = f"crop {left},{top},{width},{height}"
     elif fit == "pad":
         side = max(image.width, image.height)
-        box = Image.new("RGB", (side, side), "white")
+        box = Image.new("RGB", (side, side), pad_color)
         box.paste(
             image,
             ((side - image.width) // 2, (side - image.height) // 2),
@@ -59,7 +61,7 @@ def square_source(
 
     if box.width != box.height:
         side = max(box.width, box.height)
-        canvas = Image.new("RGB", (side, side), "white")
+        canvas = Image.new("RGB", (side, side), pad_color)
         canvas.paste(box, ((side - box.width) // 2, (side - box.height) // 2))
         box = canvas
 
@@ -113,6 +115,16 @@ def main() -> None:
     parser.add_argument("--fit", choices=("crop", "pad"), default="crop")
     parser.add_argument("--crop", type=parse_crop, default=None, help="x,y,w,h")
     parser.add_argument(
+        "--pad-color",
+        default="white",
+        help="цвет полей при --fit pad: имя или #rrggbb",
+    )
+    parser.add_argument(
+        "--invert",
+        action="store_true",
+        help="инвертировать тона: тёмный фон станет светлым, светлый объект — тушью",
+    )
+    parser.add_argument(
         "--out",
         type=Path,
         default=None,
@@ -124,11 +136,15 @@ def main() -> None:
         raise SystemExit("--size должен быть кратен 10")
 
     source = Image.open(args.source).convert("RGB")
-    square, frame_label = square_source(source, args.fit, args.crop)
+    square, frame_label = square_source(
+        source, args.fit, args.crop, args.pad_color
+    )
     out_dir = args.out or Path("murals") / args.id / "variants"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     gray = ImageOps.autocontrast(square.convert("L"))
+    if args.invert:
+        gray = ImageOps.invert(gray)
     soft = gray.filter(ImageFilter.MedianFilter(3)).resize(
         (args.size, args.size), Image.LANCZOS
     )
@@ -168,9 +184,10 @@ def main() -> None:
         "#f2e8d3",
     )
     draw = ImageDraw.Draw(sheet)
+    inversion = " · invert" if args.invert else ""
     draw.text(
         (12, 10),
-        f"{args.id} · {args.size}×{args.size} · {frame_label}",
+        f"{args.id} · {args.size}×{args.size} · {frame_label}{inversion}",
         fill="#1b1916",
     )
 
