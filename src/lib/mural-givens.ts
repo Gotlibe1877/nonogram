@@ -24,21 +24,6 @@ export const sectorGivensMap: Record<
       ],
     },
   },
-  venus: {
-    5: {
-      "11-6": [{ index: 1, value: 2 }],
-      "12-4": [{ index: 12, value: 2 }],
-      "13-4": [{ index: 0, value: 2 }],
-      "15-13": [{ index: 0, value: 1 }],
-      "17-4": [{ index: 0, value: 1 }],
-    },
-    10: {
-      "4-5": [{ index: 17, value: 1 }],
-      "4-7": [{ index: 1, value: 2 }],
-      "7-1": [{ index: 7, value: 2 }],
-      "8-2": [{ index: 40, value: 1 }],
-    },
-  },
   portrait: {
     5: {
       "1-14": [{ index: 0, value: 1 }],
