@@ -243,3 +243,44 @@ describe("мурал «Портрет»", () => {
     }
   });
 });
+
+describe("мурал «BMW Z3 над бухтой»", () => {
+  it("150×150, квадратный, с двумя размерами секторов", () => {
+    const z3 = getMural("z3")!;
+
+    expect(z3.size).toBe(150);
+    expect(z3.solution).toHaveLength(150);
+    for (const line of z3.solution) expect(line).toHaveLength(150);
+    expect(z3.sectorSizes).toEqual([5, 10]);
+  });
+
+  it("все игровые сектора уникальны с учётом фиксов", () => {
+    const z3 = getMural("z3")!;
+
+    for (const size of [5, 10]) {
+      const count = z3.size / size;
+
+      for (let row = 0; row < count; row += 1) {
+        for (let col = 0; col < count; col += 1) {
+          const crop = sectorCrop(z3, size, row, col);
+          if (!crop.some((line) => line.includes("#"))) continue;
+
+          const givens = sectorGivens(z3.id, size, row, col);
+          for (const given of givens) {
+            const expected =
+              crop[Math.floor(given.index / size)][given.index % size] === "#"
+                ? 1
+                : 2;
+            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
+          }
+
+          const result = solve(cluesFromRows(crop), {
+            limit: 2,
+            givens,
+          });
+          expect(result.count, `${size} ${row}-${col}`).toBe(1);
+        }
+      }
+    }
+  });
+});
