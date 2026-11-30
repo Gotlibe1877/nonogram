@@ -19,3 +19,6 @@ npm-debug.log*
 /playwright/.cache/
 .vercel
 .env*
+
+# черновые варианты картины
+/murals/*/variants/
