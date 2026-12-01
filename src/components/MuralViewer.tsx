@@ -45,7 +45,7 @@ export function MuralViewer({
           <div>
             <p className="eyebrow">
               <span className="eyebrow__rule" aria-hidden="true"></span>
-              {t("mural.eyebrow")} · {mural.size} × {mural.size}
+              {t("mural.eyebrow")} · {mural.width} × {mural.height}
             </p>
             <h2 id="viewer-title">
               {name}
@@ -69,8 +69,8 @@ export function MuralViewer({
           <div
             className="mural-viewer__picture"
             role="img"
-            aria-label={`${name} — ${mural.size} × ${mural.size}`}
-            style={{ gridTemplateColumns: `repeat(${mural.size}, 1fr)` }}
+            aria-label={`${name} — ${mural.width} × ${mural.height}`}
+            style={{ gridTemplateColumns: `repeat(${mural.width}, 1fr)` }}
           >
             {cells.map((cell, index) => (
               <i key={index} className={cell === 1 ? "on" : undefined} />
@@ -83,7 +83,7 @@ export function MuralViewer({
             {mural.seal}
           </span>
           <span>
-            {mural.size} × {mural.size}
+            {mural.width} × {mural.height}
           </span>
         </p>
       </div>

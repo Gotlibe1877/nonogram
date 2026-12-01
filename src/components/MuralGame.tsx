@@ -54,7 +54,7 @@ function MiniGrid({ crop }: { crop: string[] }) {
 
 export function MuralGame({ mural }: { mural: Mural }) {
   const { t, locale } = useI18n();
-  const total = mural.size * mural.size;
+  const total = mural.width * mural.height;
   const defaultSize = mural.sectorSizes.includes(10)
     ? 10
     : mural.sectorSizes[0];
@@ -71,7 +71,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
   const [fullOpen, setFullOpen] = useState(false);
   const [desktop, setDesktop] = useState(false);
   const [hintState, setHintState] = useState<HintState>(initialHints);
-  const canFull = desktop && mural.size <= 50;
+  const canFull = desktop && mural.width <= 50 && mural.height <= 50;
 
   const cellsRef = useRef(cells);
   cellsRef.current = cells;
@@ -209,7 +209,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
     }
     return map;
   }, [sectors]);
-  const cols = mural.size / sectorSize;
+  const cols = mural.width / sectorSize;
   const totals = useMemo(() => sectorTotals(mural, sectors), [mural, sectors]);
   const done = isMuralSolved(mural, cells);
   const name = locale === "ru" ? mural.ru : mural.en;
@@ -299,8 +299,8 @@ export function MuralGame({ mural }: { mural: Mural }) {
   return (
     <section className="mural wrap">
       <DocumentTitle
-        ru={`${title} — большая картина ${mural.size}×${mural.size} | Нонограм`}
-        en={`${title} — large picture ${mural.size}×${mural.size} | Nonogram`}
+        ru={`${title} — большая картина ${mural.width}×${mural.height} | Нонограм`}
+        en={`${title} — large picture ${mural.width}×${mural.height} | Nonogram`}
       />
       <a className="puzzle__back" href={withBase("/#puzzles")}>
         <span aria-hidden="true">←</span> {t("mural.back")}
@@ -311,7 +311,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
           <p className="eyebrow">
             <span className="eyebrow__rule" aria-hidden="true"></span>
             <span>
-              {t("mural.eyebrow")} · {mural.size} × {mural.size}
+              {t("mural.eyebrow")} · {mural.width} × {mural.height}
             </span>
           </p>
           <h1 className="puzzle__title">
@@ -431,7 +431,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
           const partial = Array.from({ length: sectorSize }, (_, row) =>
             Array.from({ length: sectorSize }, (_, col) => {
               const index =
-                (sector.row * sectorSize + row) * mural.size +
+                (sector.row * sectorSize + row) * mural.width +
                 sector.col * sectorSize +
                 col;
               return cells[index] === 1 ? "#" : ".";

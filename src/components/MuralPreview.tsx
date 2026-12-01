@@ -24,26 +24,29 @@ export function MuralPreview({
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    const size = mural.size;
-    canvas.width = size;
-    canvas.height = size;
-    context.clearRect(0, 0, size, size);
+    const width = mural.width;
+    const height = mural.height;
+    canvas.width = width;
+    canvas.height = height;
+    context.clearRect(0, 0, width, height);
 
     // Едва заметная сетка секторов, чтобы пустая карточка не выглядела полой.
     context.fillStyle = "rgba(27, 25, 22, 0.09)";
     const step = 10;
-    for (let index = step; index < size; index += step) {
-      context.fillRect(index, 0, 1, size);
-      context.fillRect(0, index, size, 1);
+    for (let index = step; index < width; index += step) {
+      context.fillRect(index, 0, 1, height);
+    }
+    for (let index = step; index < height; index += step) {
+      context.fillRect(0, index, width, 1);
     }
 
     if (!cells) return;
 
     context.fillStyle = "#1b1916";
-    for (let row = 0; row < size; row += 1) {
-      for (let col = 0; col < size; col += 1) {
+    for (let row = 0; row < height; row += 1) {
+      for (let col = 0; col < width; col += 1) {
         if (
-          cells[row * size + col] === 1 &&
+          cells[row * width + col] === 1 &&
           mural.solution[row][col] === "#"
         ) {
           context.fillRect(col, row, 1, 1);
@@ -56,8 +59,8 @@ export function MuralPreview({
     <canvas
       ref={canvasRef}
       className="mural-card__canvas"
-      width={mural.size}
-      height={mural.size}
+      width={mural.width}
+      height={mural.height}
       aria-hidden="true"
     />
   );

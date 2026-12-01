@@ -29,7 +29,7 @@ export function MuralsSection() {
     const next: Record<string, MuralProgress> = {};
 
     for (const mural of murals) {
-      let cells = Array<Cell>(mural.size * mural.size).fill(0);
+      let cells = Array<Cell>(mural.width * mural.height).fill(0);
       try {
         const raw = localStorage.getItem(`nonogram:mural:${mural.id}`);
         if (raw) {
@@ -81,7 +81,7 @@ export function MuralsSection() {
           const name = locale === "ru" ? mural.ru : mural.en;
           const item = progress[mural.id];
           const size = mural.sectorSizes.includes(10) ? 10 : mural.sectorSizes[0];
-          const empty = Array<Cell>(mural.size * mural.size).fill(0);
+          const empty = Array<Cell>(mural.width * mural.height).fill(0);
           const fallbackTotal = sectorTotals(
             mural,
             buildSectors(mural, size, empty),
@@ -97,7 +97,7 @@ export function MuralsSection() {
               key={mural.id}
               className="mural-card"
               href={withBase(`/mural/${mural.id}/`)}
-              aria-label={`${title} — ${mural.size} × ${mural.size}, ${percent}%`}
+              aria-label={`${title} — ${mural.width} × ${mural.height}, ${percent}%`}
             >
               <div className="mural-card__preview">
                 <MuralPreview mural={mural} cells={item?.cells ?? null} />
@@ -115,7 +115,7 @@ export function MuralsSection() {
                   ) : null}
                 </span>
                 <span className="mural-card__meta">
-                  {mural.size} × {mural.size} ·{" "}
+                  {mural.width} × {mural.height} ·{" "}
                   {mural.sectorSizes.map((value) => `${value}×${value}`).join(" / ")}
                 </span>
                 <span className="mural-card__progress">

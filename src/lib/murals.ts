@@ -8,7 +8,8 @@ export type Mural = {
   en: string;
   jp: string;
   seal: string;
-  size: number;
+  width: number;
+  height: number;
   sectorSizes: number[];
   solution: string[];
 };
@@ -22,8 +23,6 @@ export type Sector = {
   solved: boolean;
   givens: MuralGiven[];
 };
-
-
 
 export const murals: Mural[] = generatedMurals.map((mural) => ({
   ...mural,
@@ -62,9 +61,10 @@ export function buildSectors(
   sectorSize: number,
   cells: Cell[],
 ): Sector[][] {
-  const count = mural.size / sectorSize;
-  return Array.from({ length: count }, (_, row) =>
-    Array.from({ length: count }, (_, col) => {
+  const rowsCount = mural.height / sectorSize;
+  const colsCount = mural.width / sectorSize;
+  return Array.from({ length: rowsCount }, (_, row) =>
+    Array.from({ length: colsCount }, (_, col) => {
       const crop = sectorCrop(mural, sectorSize, row, col);
       return {
         row,
@@ -92,7 +92,7 @@ export function isSectorSolved(
   for (let r = 0; r < sectorSize; r += 1) {
     for (let c = 0; c < sectorSize; c += 1) {
       const needInk = mural.solution[top + r][left + c] === "#";
-      const cell = cells[(top + r) * mural.size + left + c];
+      const cell = cells[(top + r) * mural.width + left + c];
       if (needInk && cell !== 1) return false;
       if (!needInk && cell === 1) return false;
     }
@@ -103,8 +103,8 @@ export function isSectorSolved(
 
 export function isMuralSolved(mural: Mural, cells: Cell[]): boolean {
   for (let index = 0; index < cells.length; index += 1) {
-    const row = Math.floor(index / mural.size);
-    const col = index % mural.size;
+    const row = Math.floor(index / mural.width);
+    const col = index % mural.width;
     const needInk = mural.solution[row][col] === "#";
     if (needInk && cells[index] !== 1) return false;
     if (!needInk && cells[index] === 1) return false;
@@ -117,8 +117,8 @@ export function inkProgress(mural: Mural, cells: Cell[]) {
   let done = 0;
 
   for (let index = 0; index < cells.length; index += 1) {
-    const row = Math.floor(index / mural.size);
-    const col = index % mural.size;
+    const row = Math.floor(index / mural.width);
+    const col = index % mural.width;
     if (mural.solution[row][col] !== "#") continue;
     total += 1;
     if (cells[index] === 1) done += 1;
@@ -144,5 +144,5 @@ export function globalIndex(
   localRow: number,
   localCol: number,
 ) {
-  return (row * sectorSize + localRow) * mural.size + col * sectorSize + localCol;
+  return (row * sectorSize + localRow) * mural.width + col * sectorSize + localCol;
 }

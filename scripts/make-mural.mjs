@@ -5,7 +5,7 @@ import { PNG } from "pngjs";
 const MURALS_DIR = "murals";
 const OUT_FILE = "src/lib/murals.generated.ts";
 
-const CELL = 10;
+const STEP = 5;
 
 function toCell(r, g, b, a) {
   if (a < 128) return ".";
@@ -14,11 +14,12 @@ function toCell(r, g, b, a) {
 }
 
 function sectorStats(rows, sectorSize) {
-  const count = rows.length / sectorSize;
+  const rowsCount = rows.length / sectorSize;
+  const colsCount = rows[0].length / sectorSize;
   let empty = 0;
 
-  for (let row = 0; row < count; row += 1) {
-    for (let col = 0; col < count; col += 1) {
+  for (let row = 0; row < rowsCount; row += 1) {
+    for (let col = 0; col < colsCount; col += 1) {
       let ink = 0;
       for (let r = 0; r < sectorSize; r += 1) {
         for (let c = 0; c < sectorSize; c += 1) {
@@ -29,7 +30,7 @@ function sectorStats(rows, sectorSize) {
     }
   }
 
-  return { sectors: count * count, empty };
+  return { sectors: rowsCount * colsCount, empty };
 }
 
 function requiredString(meta, key, id) {
@@ -68,23 +69,17 @@ for (const id of entries) {
     );
   }
 
-  if (png.width !== png.height) {
-    throw new Error(
-      `murals/${id}/image.png: нужна квадратная картинка, сейчас ${png.width}×${png.height}`,
-    );
-  }
-
-  const source = png.width;
-  const size = Math.ceil(source / CELL) * CELL;
+  const width = Math.ceil(png.width / STEP) * STEP;
+  const height = Math.ceil(png.height / STEP) * STEP;
   const rows = [];
 
-  for (let y = 0; y < size; y += 1) {
+  for (let y = 0; y < height; y += 1) {
     let line = "";
-    for (let x = 0; x < size; x += 1) {
-      if (x >= source || y >= source) {
+    for (let x = 0; x < width; x += 1) {
+      if (x >= png.width || y >= png.height) {
         line += ".";
       } else {
-        const index = (y * source + x) * 4;
+        const index = (y * png.width + x) * 4;
         line += toCell(
           png.data[index],
           png.data[index + 1],
@@ -100,8 +95,8 @@ for (const id of entries) {
     (sum, line) => sum + [...line].filter((cell) => cell === "#").length,
     0,
   );
-  // размер всегда кратен 10 — доступны оба режима
-  const sectorSizes = [5, 10];
+  const sectorSizes = [5];
+  if (width % 10 === 0 && height % 10 === 0) sectorSizes.push(10);
 
   const stats = sectorSizes
     .map((sectorSize) => {
@@ -110,8 +105,13 @@ for (const id of entries) {
     })
     .join("; ");
 
+  const padded =
+    width !== png.width || height !== png.height
+      ? ` (добито с ${png.width}×${png.height})`
+      : "";
+
   console.log(
-    `${id}: ${size}×${size}${size !== source ? ` (добито с ${source})` : ""}, туши ${((ink / (size * size)) * 100).toFixed(1)}%; ${stats}`,
+    `${id}: ${width}×${height}${padded}, туши ${((ink / (width * height)) * 100).toFixed(1)}%; ${stats}`,
   );
 
   murals.push({
@@ -120,7 +120,8 @@ for (const id of entries) {
     en: requiredString(meta, "en", id),
     jp: requiredString(meta, "jp", id),
     seal: requiredString(meta, "seal", id),
-    size,
+    width,
+    height,
     sectorSizes,
     solution: rows,
   });
@@ -135,7 +136,8 @@ const body = murals
     en: ${JSON.stringify(mural.en)},
     jp: ${JSON.stringify(mural.jp)},
     seal: ${JSON.stringify(mural.seal)},
-    size: ${mural.size},
+    width: ${mural.width},
+    height: ${mural.height},
     sectorSizes: [${mural.sectorSizes.join(", ")}],
     solution: [
 ${rows}

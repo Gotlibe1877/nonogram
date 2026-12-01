@@ -265,7 +265,7 @@ export function AccountView() {
                         <div className="account-item__main">
                           <strong>{name}</strong>
                           <span>
-                            {mural.size}×{mural.size}
+                            {mural.width}×{mural.height}
                           </span>
                         </div>
                         <div className="account-item__meta">

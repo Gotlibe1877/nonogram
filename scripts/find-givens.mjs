@@ -142,7 +142,7 @@ if (targets.length === 0) {
 
 for (const mural of targets) {
   const totals = { checked: 0, ok: 0, fixed: 0, added: 0, problems: 0 };
-  console.log(`\n${mural.id} — ${mural.size}×${mural.size}`);
+  console.log(`\n${mural.id} — ${mural.width}×${mural.height}`);
 
   if (sizeArg === "all" || sizeArg === "whole") {
     checkSite(
@@ -157,10 +157,11 @@ for (const mural of targets) {
   for (const size of mural.sectorSizes) {
     if (sizeArg !== "all" && sizeArg !== String(size)) continue;
 
-    const count = mural.size / size;
+    const rowsCount = mural.height / size;
+    const colsCount = mural.width / size;
 
-    for (let row = 0; row < count; row += 1) {
-      for (let col = 0; col < count; col += 1) {
+    for (let row = 0; row < rowsCount; row += 1) {
+      for (let col = 0; col < colsCount; col += 1) {
         const sector = crop(mural.solution, size, row, col);
         if (!sector.some((line) => line.includes("#"))) continue;
 

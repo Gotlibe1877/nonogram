@@ -20,8 +20,8 @@ export async function generateMetadata({
   if (!mural) return { title: "Нонограм" };
 
   return {
-    title: `${mural.ru} — большая картина ${mural.size}×${mural.size} | Нонограм`,
-    description: `Соберите «${mural.ru}» по секторам: ${mural.size}×${mural.size} клеток, режимы 5×5 и 10×10, общий прогресс.`,
+    title: `${mural.ru} — большая картина ${mural.width}×${mural.height} | Нонограм`,
+    description: `Соберите «${mural.ru}» по секторам: ${mural.width}×${mural.height} клеток, режимы 5×5 и 10×10, общий прогресс.`,
   };
 }
 

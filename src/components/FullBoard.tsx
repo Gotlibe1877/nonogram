@@ -41,7 +41,8 @@ export function FullBoard({
   onView: () => void;
 }) {
   const { t } = useI18n();
-  const size = mural.size;
+  const width = mural.width;
+  const height = mural.height;
 
   const [tool, setTool] = useState<Tool>("fill");
   const [showMistakes, setShowMistakes] = useState(false);
@@ -73,13 +74,13 @@ export function FullBoard({
       clues.rows.map((clue, row) =>
         isLineDone(
           Array.from(
-            { length: size },
-            (_, col) => cells[row * size + col] === 1,
+            { length: width },
+            (_, col) => cells[row * width + col] === 1,
           ),
           clue,
         ),
       ),
-    [clues.rows, cells, size],
+    [clues.rows, cells, width],
   );
 
   const doneCols = useMemo(
@@ -87,13 +88,13 @@ export function FullBoard({
       clues.cols.map((clue, col) =>
         isLineDone(
           Array.from(
-            { length: size },
-            (_, row) => cells[row * size + col] === 1,
+            { length: height },
+            (_, row) => cells[row * width + col] === 1,
           ),
           clue,
         ),
       ),
-    [clues.cols, cells, size],
+    [clues.cols, cells, width, height],
   );
 
   const hintIndex = useMemo(
@@ -278,11 +279,11 @@ export function FullBoard({
   const maxColClues = Math.max(...clues.cols.map((col) => col.length));
   const clueWidth = Math.max(44, maxRowClues * 10 + 8);
   const clueHeight = Math.max(44, maxColClues * 12 + 6);
-  const cell = `clamp(8px, min(calc((100vw - ${clueWidth + 72}px) / ${size}), calc((100vh - ${clueHeight + 230}px) / ${size})), 17px)`;
+  const cell = `clamp(8px, min(calc((100vw - ${clueWidth + 72}px) / ${width}), calc((100vh - ${clueHeight + 230}px) / ${height})), 17px)`;
 
   const boardStyle = {
-    gridTemplateColumns: `${clueWidth}px repeat(${size}, ${cell})`,
-    gridTemplateRows: `${clueHeight}px repeat(${size}, ${cell})`,
+    gridTemplateColumns: `${clueWidth}px repeat(${width}, ${cell})`,
+    gridTemplateRows: `${clueHeight}px repeat(${height}, ${cell})`,
     "--cell": cell,
     "--clue-line": "12px",
   } as CSSProperties;
@@ -302,7 +303,7 @@ export function FullBoard({
           <div>
             <p className="eyebrow">
               <span className="eyebrow__rule" aria-hidden="true"></span>
-              {t("mural.eyebrow")} · {size} × {size}
+              {t("mural.eyebrow")} · {width} × {height}
             </p>
             <h2 id="full-title">{t("mural.full")}</h2>
             <p className="mural__lead">{t("mural.fullLead")}</p>
@@ -423,8 +424,8 @@ export function FullBoard({
                   ))}
                 </div>
 
-                {Array.from({ length: size }, (_, col) => {
-                  const index = row * size + col;
+                {Array.from({ length: width }, (_, col) => {
+                  const index = row * width + col;
                   const given = givenMap.get(index);
                   const value = given ?? cells[index];
                   const classes = ["board__cell"];
@@ -437,10 +438,10 @@ export function FullBoard({
                   }
                   if (col === 0) classes.push("is-first-col");
                   if (row === 0) classes.push("is-first-row");
-                  if ((col + 1) % 5 === 0 && col < size - 1) {
+                  if ((col + 1) % 5 === 0 && col < width - 1) {
                     classes.push("is-sep-col");
                   }
-                  if ((row + 1) % 5 === 0 && row < size - 1) {
+                  if ((row + 1) % 5 === 0 && row < height - 1) {
                     classes.push("is-sep-row");
                   }
 

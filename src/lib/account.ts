@@ -204,7 +204,7 @@ export function readMuralAccount(
   mural: Mural,
   now: number,
 ): MuralAccount {
-  const total = mural.size * mural.size;
+  const total = mural.width * mural.height;
   const raw = storage?.getItem(muralProgressKey(mural.id)) ?? null;
   const data = parseJson(raw);
 
@@ -295,7 +295,7 @@ export function buildExport(
         {
           cells:
             mural.cells ??
-            (Array(mural.mural.size * mural.mural.size).fill(0) as Cell[]),
+            (Array(mural.mural.width * mural.mural.height).fill(0) as Cell[]),
           updatedAt: mural.updatedAt,
           hints: mural.hints,
         },
@@ -365,7 +365,7 @@ function normalizeExportMural(
   mural: Mural,
 ): ExportMural | null {
   if (!isRecord(value)) return null;
-  if (!isCellArray(value.cells, mural.size * mural.size)) return null;
+  if (!isCellArray(value.cells, mural.width * mural.height)) return null;
   if (value.updatedAt !== null && typeof value.updatedAt !== "string") {
     return null;
   }

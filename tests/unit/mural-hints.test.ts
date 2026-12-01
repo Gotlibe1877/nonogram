@@ -27,12 +27,12 @@ class MemoryStorage implements HintStorage {
 describe("подсказки муралов", () => {
   it("находит первую незакрашенную тушь", () => {
     const mural = getMural("fuji")!;
-    const empty = Array<Cell>(mural.size * mural.size).fill(0);
+    const empty = Array<Cell>(mural.width * mural.height).fill(0);
     const first = findMuralHintCell(mural, empty);
 
     expect(first).not.toBeNull();
-    const row = Math.floor(first! / mural.size);
-    const col = first! % mural.size;
+    const row = Math.floor(first! / mural.width);
+    const col = first! % mural.width;
     expect(mural.solution[row][col]).toBe("#");
 
     const cells = empty.slice();
@@ -44,15 +44,15 @@ describe("подсказки муралов", () => {
 
   it("в секторе не выходит за его границы", () => {
     const mural = getMural("fuji")!;
-    const empty = Array<Cell>(mural.size * mural.size).fill(0);
+    const empty = Array<Cell>(mural.width * mural.height).fill(0);
     const size = 5;
     const row = 3;
     const col = 4;
     const index = findMuralHintCell(mural, empty, { size, row, col });
 
     expect(index).not.toBeNull();
-    const foundRow = Math.floor(index! / mural.size);
-    const foundCol = index! % mural.size;
+    const foundRow = Math.floor(index! / mural.width);
+    const foundCol = index! % mural.width;
     expect(foundRow).toBeGreaterThanOrEqual(row * size);
     expect(foundRow).toBeLessThan(row * size + size);
     expect(foundCol).toBeGreaterThanOrEqual(col * size);

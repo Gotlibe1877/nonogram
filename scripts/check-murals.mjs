@@ -29,13 +29,14 @@ function crop(rows, size, row, col) {
 }
 
 function checkSectors(mural, size) {
-  const count = mural.size / size;
+  const rowsCount = mural.height / size;
+  const colsCount = mural.width / size;
   const stats = { unique: 0, ambiguous: 0, unsolvable: 0, unknown: 0 };
   const problems = [];
   const difficulties = [];
 
-  for (let row = 0; row < count; row += 1) {
-    for (let col = 0; col < count; col += 1) {
+  for (let row = 0; row < rowsCount; row += 1) {
+    for (let col = 0; col < colsCount; col += 1) {
       const sector = crop(mural.solution, size, row, col);
       if (!sector.some((line) => line.includes("#"))) continue;
 
@@ -74,16 +75,16 @@ let sectorsFailed = false;
 let wholeFailed = false;
 
 for (const mural of generatedMurals) {
-  console.log(`\n${mural.id} — ${mural.size}×${mural.size}`);
+  console.log(`\n${mural.id} — ${mural.width}×${mural.height}`);
 
-  if (!sectorsOnly && mural.size > 50) {
+  if (!sectorsOnly && (mural.width > 50 || mural.height > 50)) {
     console.log("  вся картина: пропущено (полная доска только до 50×50)");
   } else if (!sectorsOnly) {
     const givens = wholeGivens(mural.id);
 
     for (const given of givens) {
-      const row = Math.floor(given.index / mural.size);
-      const col = given.index % mural.size;
+      const row = Math.floor(given.index / mural.width);
+      const col = given.index % mural.width;
       const expected = mural.solution[row][col] === "#" ? 1 : 2;
       if (given.value !== expected) {
         console.log(

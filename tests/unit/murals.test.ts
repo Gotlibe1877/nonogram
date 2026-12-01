@@ -16,7 +16,7 @@ import {
 } from "@/lib/murals";
 
 const mural = getMural("fuji")!;
-const empty = () => Array<Cell>(mural.size * mural.size).fill(0);
+const empty = () => Array<Cell>(mural.width * mural.height).fill(0);
 
 function complete(
   cells: Cell[],
@@ -34,7 +34,8 @@ function complete(
 
 describe("мурал «Фудзи»", () => {
   it("50×50, квадратный и с двумя размерами секторов", () => {
-    expect(mural.size).toBe(50);
+    expect(mural.width).toBe(50);
+    expect(mural.height).toBe(50);
     expect(mural.solution).toHaveLength(50);
     for (const line of mural.solution) expect(line).toHaveLength(50);
     expect(mural.sectorSizes).toEqual([5, 10]);
@@ -135,8 +136,8 @@ describe("прогресс картины", () => {
   it("картина собрана только когда вся тушь на месте", () => {
     const cells = empty();
     for (let index = 0; index < cells.length; index += 1) {
-      const row = Math.floor(index / mural.size);
-      const col = index % mural.size;
+      const row = Math.floor(index / mural.width);
+      const col = index % mural.width;
       if (mural.solution[row][col] === "#") cells[index] = 1;
     }
 
@@ -149,11 +150,12 @@ describe("прогресс картины", () => {
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
-    for (const size of [5, 10]) {
-      const count = mural.size / size;
+    for (const size of mural.sectorSizes) {
+      const rows = mural.height / size;
+      const cols = mural.width / size;
 
-      for (let row = 0; row < count; row += 1) {
-        for (let col = 0; col < count; col += 1) {
+      for (let row = 0; row < rows; row += 1) {
+        for (let col = 0; col < cols; col += 1) {
           const crop = sectorCrop(mural, size, row, col);
           if (!crop.some((line) => line.includes("#"))) continue;
 
@@ -180,8 +182,8 @@ describe("прогресс картины", () => {
     const givens = wholeGivens(mural.id);
 
     for (const given of givens) {
-      const row = Math.floor(given.index / mural.size);
-      const col = given.index % mural.size;
+      const row = Math.floor(given.index / mural.width);
+      const col = given.index % mural.width;
       const expected = mural.solution[row][col] === "#" ? 1 : 2;
       expect(given.value, `${row}-${col}`).toBe(expected);
     }
@@ -207,7 +209,8 @@ describe("мурал «Портрет»", () => {
   it("100×100, квадратный, с двумя размерами секторов", () => {
     const portrait = getMural("portrait")!;
 
-    expect(portrait.size).toBe(100);
+    expect(portrait.width).toBe(100);
+    expect(portrait.height).toBe(100);
     expect(portrait.solution).toHaveLength(100);
     for (const line of portrait.solution) expect(line).toHaveLength(100);
     expect(portrait.sectorSizes).toEqual([5, 10]);
@@ -216,11 +219,12 @@ describe("мурал «Портрет»", () => {
   it("все игровые сектора уникальны с учётом фиксов", () => {
     const portrait = getMural("portrait")!;
 
-    for (const size of [5, 10]) {
-      const count = portrait.size / size;
+    for (const size of portrait.sectorSizes) {
+      const rows = portrait.height / size;
+      const cols = portrait.width / size;
 
-      for (let row = 0; row < count; row += 1) {
-        for (let col = 0; col < count; col += 1) {
+      for (let row = 0; row < rows; row += 1) {
+        for (let col = 0; col < cols; col += 1) {
           const crop = sectorCrop(portrait, size, row, col);
           if (!crop.some((line) => line.includes("#"))) continue;
 
@@ -245,23 +249,25 @@ describe("мурал «Портрет»", () => {
 });
 
 describe("мурал «Спорткар»", () => {
-  it("70×70, квадратный, с двумя размерами секторов", () => {
+  it("595×195, неквадратный, только сектора 5×5", () => {
     const car = getMural("car")!;
 
-    expect(car.size).toBe(70);
-    expect(car.solution).toHaveLength(70);
-    for (const line of car.solution) expect(line).toHaveLength(70);
-    expect(car.sectorSizes).toEqual([5, 10]);
+    expect(car.width).toBe(595);
+    expect(car.height).toBe(195);
+    expect(car.solution).toHaveLength(195);
+    for (const line of car.solution) expect(line).toHaveLength(595);
+    expect(car.sectorSizes).toEqual([5]);
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
     const car = getMural("car")!;
 
-    for (const size of [5, 10]) {
-      const count = car.size / size;
+    for (const size of car.sectorSizes) {
+      const rows = car.height / size;
+      const cols = car.width / size;
 
-      for (let row = 0; row < count; row += 1) {
-        for (let col = 0; col < count; col += 1) {
+      for (let row = 0; row < rows; row += 1) {
+        for (let col = 0; col < cols; col += 1) {
           const crop = sectorCrop(car, size, row, col);
           if (!crop.some((line) => line.includes("#"))) continue;
 

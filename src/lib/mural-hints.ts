@@ -37,16 +37,15 @@ export function findMuralHintCell(
   cells: Cell[],
   sector?: HintSector,
 ): number | null {
-  const size = mural.size;
   const rowStart = sector ? sector.row * sector.size : 0;
-  const rowEnd = sector ? rowStart + sector.size : size;
+  const rowEnd = sector ? rowStart + sector.size : mural.height;
   const colStart = sector ? sector.col * sector.size : 0;
-  const colEnd = sector ? colStart + sector.size : size;
+  const colEnd = sector ? colStart + sector.size : mural.width;
 
   for (let row = rowStart; row < rowEnd; row += 1) {
     for (let col = colStart; col < colEnd; col += 1) {
       if (mural.solution[row][col] !== "#") continue;
-      const index = row * size + col;
+      const index = row * mural.width + col;
       if (cells[index] !== 1) return index;
     }
   }

@@ -26,22 +26,22 @@ export const sectorGivensMap: Record<
   },
   car: {
     5: {
-      "5-6": [{ index: 0, value: 1 }],
-      "5-7": [
-        { index: 2, value: 2 },
-        { index: 10, value: 1 },
-      ],
-      "5-8": [
-        { index: 12, value: 1 },
-        { index: 5, value: 1 },
-      ],
-      "8-3": [{ index: 0, value: 2 }],
-    },
-    10: {
-      "2-4": [
-        { index: 72, value: 1 },
-        { index: 60, value: 1 },
-      ],
+      "2-61": [{ index: 0, value: 1 }],
+      "4-40": [{ index: 0, value: 1 }],
+      "6-33": [{ index: 0, value: 1 }],
+      "8-30": [{ index: 0, value: 2 }],
+      "9-74": [{ index: 0, value: 1 }],
+      "11-54": [{ index: 0, value: 1 }],
+      "12-44": [{ index: 0, value: 1 }],
+      "13-10": [{ index: 0, value: 1 }],
+      "13-82": [{ index: 0, value: 1 }],
+      "16-103": [{ index: 0, value: 2 }],
+      "21-110": [{ index: 0, value: 2 }],
+      "26-20": [{ index: 0, value: 1 }],
+      "27-67": [{ index: 0, value: 1 }],
+      "28-44": [{ index: 0, value: 2 }],
+      "29-87": [{ index: 0, value: 1 }],
+      "30-20": [{ index: 0, value: 2 }],
     },
   },
   portrait: {

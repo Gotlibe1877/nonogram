@@ -17,7 +17,7 @@ const totalSectors = murals.reduce(
   (sum, mural) =>
     sum +
     mural.sectorSizes.reduce((sectorSum, size) => {
-      const cells = Array<Cell>(mural.size * mural.size).fill(0);
+      const cells = Array<Cell>(mural.width * mural.height).fill(0);
       return (
         sectorSum + sectorTotals(mural, buildSectors(mural, size, cells)).total
       );
