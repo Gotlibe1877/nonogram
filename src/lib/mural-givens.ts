@@ -24,26 +24,6 @@ export const sectorGivensMap: Record<
       ],
     },
   },
-  car: {
-    5: {
-      "2-61": [{ index: 0, value: 1 }],
-      "4-40": [{ index: 0, value: 1 }],
-      "6-33": [{ index: 0, value: 1 }],
-      "8-30": [{ index: 0, value: 2 }],
-      "9-74": [{ index: 0, value: 1 }],
-      "11-54": [{ index: 0, value: 1 }],
-      "12-44": [{ index: 0, value: 1 }],
-      "13-10": [{ index: 0, value: 1 }],
-      "13-82": [{ index: 0, value: 1 }],
-      "16-103": [{ index: 0, value: 2 }],
-      "21-110": [{ index: 0, value: 2 }],
-      "26-20": [{ index: 0, value: 1 }],
-      "27-67": [{ index: 0, value: 1 }],
-      "28-44": [{ index: 0, value: 2 }],
-      "29-87": [{ index: 0, value: 1 }],
-      "30-20": [{ index: 0, value: 2 }],
-    },
-  },
   portrait: {
     5: {
       "1-14": [{ index: 0, value: 1 }],
