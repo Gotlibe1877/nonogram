@@ -70,7 +70,10 @@ export function MuralViewer({
             className="mural-viewer__picture"
             role="img"
             aria-label={`${name} — ${mural.width} × ${mural.height}`}
-            style={{ gridTemplateColumns: `repeat(${mural.width}, 1fr)` }}
+            style={{
+              gridTemplateColumns: `repeat(${mural.width}, 1fr)`,
+              aspectRatio: `${mural.width} / ${mural.height}`,
+            }}
           >
             {cells.map((cell, index) => (
               <i key={index} className={cell === 1 ? "on" : undefined} />

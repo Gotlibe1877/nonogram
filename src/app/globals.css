@@ -1057,7 +1057,7 @@
     }
     .mural-card__canvas {
       display: block;
-      width: 100%; height: auto; aspect-ratio: 1;
+      width: 100%; height: auto;
       background: var(--washi-3);
       image-rendering: pixelated;
     }
@@ -1135,7 +1135,7 @@
     .mural-viewer__picture {
       display: grid; gap: 0;
       width: min(100%, 62vh);
-      aspect-ratio: 1;
+      max-height: 62vh;
       background: var(--washi-3);
     }
     .mural-viewer__picture i { display: block; aspect-ratio: 1; }
