@@ -412,3 +412,46 @@ describe("статистика муралов", () => {
     expect(isWholeBoardAvailable(200, 200)).toBe(false);
   });
 });
+
+describe("мурал «Гейша»", () => {
+  it("200×200, квадратный, с двумя размерами секторов", () => {
+    const geisha = getMural("geisha")!;
+
+    expect(geisha.width).toBe(200);
+    expect(geisha.height).toBe(200);
+    expect(geisha.solution).toHaveLength(200);
+    for (const line of geisha.solution) expect(line).toHaveLength(200);
+    expect(geisha.sectorSizes).toEqual([5, 10]);
+  });
+
+  it("все игровые сектора уникальны с учётом фиксов", () => {
+    const geisha = getMural("geisha")!;
+
+    for (const size of geisha.sectorSizes) {
+      const rows = geisha.height / size;
+      const cols = geisha.width / size;
+
+      for (let row = 0; row < rows; row += 1) {
+        for (let col = 0; col < cols; col += 1) {
+          const crop = sectorCrop(geisha, size, row, col);
+          if (!crop.some((line) => line.includes("#"))) continue;
+
+          const givens = sectorGivens(geisha.id, size, row, col);
+          for (const given of givens) {
+            const expected =
+              crop[Math.floor(given.index / size)][given.index % size] === "#"
+                ? 1
+                : 2;
+            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
+          }
+
+          const result = solve(cluesFromRows(crop), {
+            limit: 2,
+            givens,
+          });
+          expect(result.count, `${size} ${row}-${col}`).toBe(1);
+        }
+      }
+    }
+  });
+});
