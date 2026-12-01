@@ -44,6 +44,25 @@ export const sectorGivensMap: Record<
       "1-9": [{ index: 6, value: 1 }],
     },
   },
+  castle: {
+    5: {
+      "16-14": [{ index: 2, value: 2 }],
+      "19-12": [{ index: 0, value: 1 }],
+      "29-20": [{ index: 0, value: 1 }],
+      "33-7": [{ index: 0, value: 1 }],
+      "33-32": [{ index: 0, value: 2 }],
+      "35-3": [{ index: 0, value: 1 }],
+      "35-35": [{ index: 0, value: 2 }],
+      "36-25": [{ index: 0, value: 2 }],
+      "37-6": [{ index: 0, value: 1 }],
+      "37-38": [{ index: 0, value: 2 }],
+    },
+    10: {
+      "10-16": [{ index: 0, value: 2 }],
+      "12-3": [{ index: 30, value: 2 }],
+      "14-10": [{ index: 20, value: 1 }],
+    },
+  },
   portrait: {
     5: {
       "1-14": [{ index: 0, value: 1 }],

@@ -290,3 +290,46 @@ describe("мурал «Спорткар»", () => {
     }
   });
 });
+
+describe("мурал «Замок»", () => {
+  it("200×200, квадратный, с двумя размерами секторов", () => {
+    const castle = getMural("castle")!;
+
+    expect(castle.width).toBe(200);
+    expect(castle.height).toBe(200);
+    expect(castle.solution).toHaveLength(200);
+    for (const line of castle.solution) expect(line).toHaveLength(200);
+    expect(castle.sectorSizes).toEqual([5, 10]);
+  });
+
+  it("все игровые сектора уникальны с учётом фиксов", () => {
+    const castle = getMural("castle")!;
+
+    for (const size of castle.sectorSizes) {
+      const rows = castle.height / size;
+      const cols = castle.width / size;
+
+      for (let row = 0; row < rows; row += 1) {
+        for (let col = 0; col < cols; col += 1) {
+          const crop = sectorCrop(castle, size, row, col);
+          if (!crop.some((line) => line.includes("#"))) continue;
+
+          const givens = sectorGivens(castle.id, size, row, col);
+          for (const given of givens) {
+            const expected =
+              crop[Math.floor(given.index / size)][given.index % size] === "#"
+                ? 1
+                : 2;
+            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
+          }
+
+          const result = solve(cluesFromRows(crop), {
+            limit: 2,
+            givens,
+          });
+          expect(result.count, `${size} ${row}-${col}`).toBe(1);
+        }
+      }
+    }
+  });
+});
