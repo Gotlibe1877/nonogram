@@ -42,6 +42,13 @@ test("иконка в шапке ведёт в кабинет", async ({ page })
 test("кабинет показывает только муралы, без обучающих головоломок", async ({ page }) => {
   const fuji = getMural("fuji")!;
   const cells = gridOf(fuji.solution);
+  const solvedCells = cells as Cell[];
+  const modeTotals = (size: number) =>
+    sectorTotals(fuji, buildSectors(fuji, size, solvedCells));
+  const solvedSectors = fuji.sectorSizes.reduce(
+    (sum, size) => sum + modeTotals(size).solved,
+    0,
+  );
 
   await page.addInitScript(
     ([key, value, hintsKey, hintsValue]) => {
@@ -63,7 +70,9 @@ test("кабинет показывает только муралы, без об
   ).toBeVisible();
 
   const stats = page.locator(".account-stat");
-  await expect(stats.nth(0).locator("strong")).toHaveText(`82/${totalSectors}`);
+  await expect(stats.nth(0).locator("strong")).toHaveText(
+    `${solvedSectors}/${totalSectors}`,
+  );
   await expect(stats.nth(1).locator("strong")).toHaveText(`1/${murals.length}`);
   await expect(stats.nth(2).locator("strong")).toHaveText("2");
   await expect(stats.nth(2)).toContainText("Подсказок муралов");
@@ -73,8 +82,12 @@ test("кабинет показывает только муралы, без об
   });
   await expect(progress).toContainText("Фудзи");
   await expect(progress).toContainText("Собрана");
-  await expect(progress).toContainText("5×5: 59/59");
-  await expect(progress).toContainText("10×10: 23/23");
+  await expect(progress).toContainText(
+    `5×5: ${modeTotals(5).solved}/${modeTotals(5).total}`,
+  );
+  await expect(progress).toContainText(
+    `10×10: ${modeTotals(10).solved}/${modeTotals(10).total}`,
+  );
   await expect(progress).toContainText("Тушь: 100%");
   await expect(progress).not.toContainText("Фонарь");
   await expect(progress).not.toContainText("Головоломки");
@@ -95,6 +108,12 @@ test("кабинет показывает только муралы, без об
 test("экспорт, импорт и сброс прогресса", async ({ page }) => {
   const fuji = getMural("fuji")!;
   const cells = gridOf(fuji.solution);
+  const solvedCells = cells as Cell[];
+  const solvedSectors = fuji.sectorSizes.reduce(
+    (sum, size) =>
+      sum + sectorTotals(fuji, buildSectors(fuji, size, solvedCells)).solved,
+    0,
+  );
 
   await page.goto("/account/");
 
@@ -135,7 +154,9 @@ test("экспорт, импорт и сброс прогресса", async ({ p
   await expect(page.getByText("Прогресс восстановлен.")).toBeVisible();
 
   const stats = page.locator(".account-stat");
-  await expect(stats.nth(0).locator("strong")).toHaveText(`82/${totalSectors}`);
+  await expect(stats.nth(0).locator("strong")).toHaveText(
+    `${solvedSectors}/${totalSectors}`,
+  );
   await expect(stats.nth(1).locator("strong")).toHaveText(`1/${murals.length}`);
   await expect(stats.nth(2).locator("strong")).toHaveText("1");
   await expect(

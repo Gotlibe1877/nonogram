@@ -50,11 +50,11 @@ describe("мурал «Фудзи»", () => {
   });
 
   it("считает локальные подсказки по вырезанному куску", () => {
-    const crop = sectorCrop(mural, 5, 3, 4);
-    expect(crop).toEqual([".....", ".....", ".....", ".....", "..#.."]);
+    const crop = sectorCrop(mural, 5, 9, 3);
+    expect(crop).toEqual([".....", ".....", "....#", "....#", "...##"]);
     expect(cluesFor(crop)).toEqual({
-      rows: [[0], [0], [0], [0], [1]],
-      cols: [[0], [0], [1], [0], [0]],
+      rows: [[0], [0], [1], [1], [2]],
+      cols: [[0], [0], [0], [1], [3]],
     });
   });
 });
@@ -62,29 +62,50 @@ describe("мурал «Фудзи»", () => {
 describe("решённость сектора", () => {
   it("пустой сектор не решён, пока в нём нет туши", () => {
     const cells = empty();
-    expect(isSectorSolved(mural, 5, 3, 4, cells)).toBe(false);
-    cells[globalIndex(mural, 5, 3, 4, 4, 2)] = 1;
-    expect(isSectorSolved(mural, 5, 3, 4, cells)).toBe(true);
+    expect(isSectorSolved(mural, 5, 9, 3, cells)).toBe(false);
+    for (const [row, col] of [
+      [2, 4],
+      [3, 4],
+      [4, 3],
+      [4, 4],
+    ]) {
+      cells[globalIndex(mural, 5, 9, 3, row, col)] = 1;
+    }
+    expect(isSectorSolved(mural, 5, 9, 3, cells)).toBe(true);
   });
 
   it("лишняя тушь или крестик на туши ломают сектор", () => {
     const cells = empty();
-    cells[globalIndex(mural, 5, 3, 4, 4, 2)] = 1;
+    for (const [row, col] of [
+      [2, 4],
+      [3, 4],
+      [4, 3],
+      [4, 4],
+    ]) {
+      cells[globalIndex(mural, 5, 9, 3, row, col)] = 1;
+    }
 
     const extra = cells.slice();
-    extra[globalIndex(mural, 5, 3, 4, 0, 0)] = 1;
-    expect(isSectorSolved(mural, 5, 3, 4, extra)).toBe(false);
+    extra[globalIndex(mural, 5, 9, 3, 0, 0)] = 1;
+    expect(isSectorSolved(mural, 5, 9, 3, extra)).toBe(false);
 
     const crossed = cells.slice();
-    crossed[globalIndex(mural, 5, 3, 4, 4, 2)] = 2;
-    expect(isSectorSolved(mural, 5, 3, 4, crossed)).toBe(false);
+    crossed[globalIndex(mural, 5, 9, 3, 2, 4)] = 2;
+    expect(isSectorSolved(mural, 5, 9, 3, crossed)).toBe(false);
   });
 
   it("крестики на пустых клетках не мешают", () => {
     const cells = empty();
-    cells[globalIndex(mural, 5, 3, 4, 4, 2)] = 1;
-    cells[globalIndex(mural, 5, 3, 4, 0, 0)] = 2;
-    expect(isSectorSolved(mural, 5, 3, 4, cells)).toBe(true);
+    for (const [row, col] of [
+      [2, 4],
+      [3, 4],
+      [4, 3],
+      [4, 4],
+    ]) {
+      cells[globalIndex(mural, 5, 9, 3, row, col)] = 1;
+    }
+    cells[globalIndex(mural, 5, 9, 3, 0, 0)] = 2;
+    expect(isSectorSolved(mural, 5, 9, 3, cells)).toBe(true);
   });
 });
 
@@ -113,12 +134,15 @@ describe("общий прогресс между режимами", () => {
 
   it("прогресс клеток сохраняется при смене нарезки", () => {
     const cells = empty();
-    complete(cells, 5, 3, 4);
+    complete(cells, 5, 8, 2);
+    complete(cells, 5, 8, 3);
+    complete(cells, 5, 9, 2);
+    complete(cells, 5, 9, 3);
 
     const fine = sectorTotals(mural, buildSectors(mural, 5, cells));
     const coarse = sectorTotals(mural, buildSectors(mural, 10, cells));
 
-    expect(fine.solved).toBe(1);
+    expect(fine.solved).toBe(4);
     expect(coarse.solved).toBe(1);
   });
 });
@@ -130,7 +154,7 @@ describe("прогресс картины", () => {
     expect(total).toBeGreaterThan(0);
     expect(inkProgress(mural, cells).done).toBe(0);
 
-    cells[globalIndex(mural, 5, 3, 4, 4, 2)] = 1;
+    cells[globalIndex(mural, 5, 9, 3, 2, 4)] = 1;
     expect(inkProgress(mural, cells).done).toBe(1);
   });
 

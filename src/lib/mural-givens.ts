@@ -15,14 +15,12 @@ export const sectorGivensMap: Record<
 > = {
   fuji: {
     5: {
-      "4-4": [{ index: 0, value: 2 }],
-      "4-5": [{ index: 3, value: 1 }],
+      "4-4": [{ index: 8, value: 2 }, { index: 2, value: 2 }, { index: 7, value: 1 }, { index: 3, value: 1 }],
+      "8-6": [{ index: 15, value: 1 }],
     },
     10: {
-      "2-2": [
-        { index: 0, value: 2 },
-        { index: 8, value: 1 },
-      ],
+      "1-0": [{ index: 0, value: 2 }],
+      "2-2": [{ index: 2, value: 2 }],
     },
   },
   car: {
@@ -614,13 +612,9 @@ export const sectorGivensMap: Record<
  */
 export const wholeGivensMap: Record<string, MuralGiven[]> = {
   fuji: [
-    { index: 1020, value: 2 }, // 20-20, из сектора 5×5
-    { index: 1028, value: 1 }, // 20-28, из сектора 10×10
-    { index: 1021, value: 1 }, // 20-21
-    { index: 970, value: 2 }, // 19-20
-    { index: 1070, value: 2 }, // 21-20
-    { index: 971, value: 2 }, // 19-21
+    { index: 1022, value: 2 }, // 20-22
   ],
+
 };
 
 export function sectorGivens(

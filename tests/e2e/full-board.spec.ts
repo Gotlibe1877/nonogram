@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { getMural } from "../../src/lib/murals";
+import { wholeGivens } from "../../src/lib/mural-givens";
 
-const GIVENS = new Set([1020, 1028, 1021, 970, 1070, 971]);
+const GIVENS = new Set(wholeGivens("fuji").map((given) => given.index));
 
 function solutionCells() {
   const mural = getMural("fuji")!;
@@ -29,17 +30,15 @@ test("на десктопе полная картина открывается �
 test("подсказка мурала общая для сектора и полной картины", async ({ page }) => {
   await page.goto("/mural/fuji/");
   await page.getByRole("button", { name: "5 × 5" }).click();
-  await page.locator('[data-mural-sector="3-4"]').click();
+  await page.locator('[data-mural-sector="9-3"]').click();
 
   const sectorHint = page.getByRole("button", { name: /Подсказка/ });
   await expect(sectorHint).toContainText("3/3");
   await sectorHint.click();
   await expect(sectorHint).toContainText("2/3");
 
-  await page
-    .locator(".sector-done")
-    .getByRole("button", { name: "К картине" })
-    .click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".sector-overlay")).toBeHidden();
 
   await page.reload();
   await page.getByRole("button", { name: "Целиком" }).click();

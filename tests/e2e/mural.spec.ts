@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { generatedMurals } from "../../src/lib/murals.generated";
+import { getMural, sectorCrop } from "../../src/lib/murals";
+import { sectorGivens } from "../../src/lib/mural-givens";
 
 test("мурал виден в разделе «Головоломки»", async ({ page }) => {
   await page.goto("/");
@@ -16,8 +18,9 @@ test("мурал виден в разделе «Головоломки»", async
   await expect(page).toHaveURL(/\/mural\/fuji\/$/);
   await expect(page.locator("h1")).toContainText("富士");
 
+  await page.getByRole("button", { name: "5 × 5" }).click();
   const empty = page.locator(".mural-tile.is-empty");
-  await expect(empty).toHaveCount(2);
+  await expect(empty).toHaveCount(1);
   await expect(empty.first()).toContainText("✓");
   await expect(empty.first()).toHaveAttribute(
     "aria-label",
@@ -35,29 +38,30 @@ test("сектор решается, прогресс переживает см�
 
   await page.getByRole("button", { name: "5 × 5" }).click();
 
-  const tile = page.locator('[data-mural-sector="3-4"]');
+  const tile = page.locator('[data-mural-sector="9-3"]');
   await expect(tile).toBeVisible();
   await tile.click();
 
   await expect(page.locator(".sector-overlay")).toBeVisible();
-  await page.locator('[data-sector-cell="22"]').click();
+  for (const index of [14, 19, 23, 24]) {
+    await page.locator(`[data-sector-cell="${index}"]`).click();
+  }
 
   const done = page.locator(".sector-done");
   await expect(done).toContainText("Сектор решён");
 
   await done.getByRole("button", { name: "К картине" }).click();
   await expect(page.locator(".sector-overlay")).toBeHidden();
-  await expect(page.locator('[data-mural-sector="3-4"]')).toHaveClass(/is-solved/);
+  await expect(page.locator('[data-mural-sector="9-3"]')).toHaveClass(/is-solved/);
 
   await page.reload();
   await page.getByRole("button", { name: "5 × 5" }).click();
-  await expect(page.locator('[data-mural-sector="3-4"]')).toHaveClass(/is-solved/);
+  await expect(page.locator('[data-mural-sector="9-3"]')).toHaveClass(/is-solved/);
 
-  // тот же участок в режиме 10×10: блок собран из одной решённой четвертинки
+  // прогресс переехал в блок 10×10: четыре клетки на своём месте
   await page.getByRole("button", { name: "10 × 10" }).click();
-  const coarse = page.locator('[data-mural-sector="1-2"]');
-  await expect(coarse).toHaveClass(/is-solved/);
-  await expect(coarse.locator(".grid i.on")).toHaveCount(1);
+  const coarse = page.locator('[data-mural-sector="4-1"]');
+  await expect(coarse.locator(".grid i.on")).toHaveCount(4);
 });
 
 test("собранная картина открывается в просмотре", async ({ page }) => {
@@ -91,16 +95,30 @@ test("собранная картина открывается в просмот
 });
 
 test("неоднозначный сектор содержит заблокированный фикс", async ({ page }) => {
+  const fuji = getMural("fuji")!;
+  const crop = sectorCrop(fuji, 5, 4, 4);
+  const givens = sectorGivens("fuji", 5, 4, 4);
+
+  expect(givens.length).toBeGreaterThan(0);
+
   await page.goto("/mural/fuji/");
   await page.getByRole("button", { name: "5 × 5" }).click();
   await page.locator('[data-mural-sector="4-4"]').click();
 
-  const given = page.locator('[data-sector-cell="0"]');
-  await expect(given).toHaveClass(/is-given/);
-  await expect(given).toHaveClass(/is-cross/);
-  await expect(given).toBeDisabled();
+  for (const given of givens) {
+    const cell = page.locator(`[data-sector-cell="${given.index}"]`);
+    await expect(cell).toHaveClass(/is-given/);
+    await expect(cell).toBeDisabled();
+  }
 
-  for (const index of [1, 6, 10]) {
+  const fixed = new Set(givens.map((given) => given.index));
+  const ink = crop
+    .flatMap((line, row) =>
+      [...line].map((cell, col) => (cell === "#" ? row * 5 + col : -1)),
+    )
+    .filter((index) => index >= 0 && !fixed.has(index));
+
+  for (const index of ink) {
     await page.locator(`[data-sector-cell="${index}"]`).click();
   }
 

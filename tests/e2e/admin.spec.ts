@@ -71,16 +71,16 @@ test("проверка картинки считает сектора и нах�
   await page.goto("/admin/");
   await expect(page.locator(".admin-card")).toHaveCount(murals.length);
 
-  await page.locator('input[type="file"]').setInputFiles("murals/fuji/image.png");
+  await page.locator('input[type="file"]').setInputFiles("murals/car/image.png");
 
   const muralSize = page
     .locator(".admin-check__stats > div", { hasText: "Размер мурала" })
     .locator("dd");
 
-  await expect(muralSize).toHaveText("50 × 45");
+  await expect(muralSize).toHaveText("170 × 55");
 
   await page.getByLabel("Обрезать пустые поля по рисунку").uncheck();
-  await expect(muralSize).toHaveText("50 × 50");
+  await expect(muralSize).toHaveText("170 × 60");
 
   await page.getByRole("button", { name: "Проверить сектора" }).click();
   await expect(page.locator(".admin-check__verdict").first()).toContainText(
