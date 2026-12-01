@@ -4,6 +4,7 @@ import {
   wholeGivens,
 } from "../src/lib/mural-givens.ts";
 import { cluesFromRows, solve } from "../src/lib/solver.ts";
+import { sectorDifficulty } from "../src/lib/difficulty.ts";
 
 const strict = process.argv.includes("--strict");
 const strictWhole = process.argv.includes("--strict-whole");
@@ -31,6 +32,7 @@ function checkSectors(mural, size) {
   const count = mural.size / size;
   const stats = { unique: 0, ambiguous: 0, unsolvable: 0, unknown: 0 };
   const problems = [];
+  const difficulties = [];
 
   for (let row = 0; row < count; row += 1) {
     for (let col = 0; col < count; col += 1) {
@@ -56,13 +58,16 @@ function checkSectors(mural, size) {
       });
       const kind = classify(result);
       stats[kind] += 1;
+      if (kind === "unique") {
+        difficulties.push(sectorDifficulty(sector, givens));
+      }
       if (kind !== "unique") {
         problems.push(`${row}-${col} (${kind})`);
       }
     }
   }
 
-  return { stats, problems };
+  return { stats, problems, difficulties };
 }
 
 let sectorsFailed = false;
@@ -100,7 +105,7 @@ for (const mural of generatedMurals) {
   }
 
   for (const size of mural.sectorSizes) {
-    const { stats, problems } = checkSectors(mural, size);
+    const { stats, problems, difficulties } = checkSectors(mural, size);
     const total =
       stats.unique + stats.ambiguous + stats.unsolvable + stats.unknown;
     console.log(
@@ -108,6 +113,17 @@ for (const mural of generatedMurals) {
         `уникальных ${stats.unique}, неоднозначных ${stats.ambiguous}, ` +
         `нерешаемых ${stats.unsolvable}, не проверено ${stats.unknown}`,
     );
+
+    if (difficulties.length > 0) {
+      const sweeps = difficulties.map((item) => item.sweeps);
+      const simple = difficulties.filter((item) => item.solved).length;
+      const average =
+        sweeps.reduce((sum, value) => sum + value, 0) / sweeps.length;
+      console.log(
+        `    сложность: ${Math.min(...sweeps)}–${Math.max(...sweeps)} проходов, ` +
+          `средняя ${average.toFixed(1)}; не решаются проходами: ${difficulties.length - simple}`,
+      );
+    }
 
     if (problems.length > 0) {
       console.log(`    проблемные: ${problems.join(", ")}`);
