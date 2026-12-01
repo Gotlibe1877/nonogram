@@ -8,7 +8,7 @@ function solvedCells() {
   );
 }
 
-test("100×100: название скрыто по-японски и нет полной доски", async ({ page }) => {
+test("200×200: название скрыто по-японски и нет полной доски", async ({ page }) => {
   await page.goto("/mural/portrait/");
 
   await expect(page.locator("h1")).toContainText("エフゲニー・レオーノフ");
@@ -17,7 +17,7 @@ test("100×100: название скрыто по-японски и нет по
   await expect(page.getByRole("button", { name: "5 × 5" })).toBeVisible();
 });
 
-test("100×100: после сборки название переводится", async ({ page }) => {
+test("200×200: после сборки название переводится", async ({ page }) => {
   await page.addInitScript(
     ([key, value]) => {
       localStorage.setItem(
@@ -36,7 +36,7 @@ test("100×100: после сборки название переводится"
   await expect(page.locator("h1")).toContainText("Yevgeny Leonov");
 });
 
-test("100×100: карточка в коллекции тоже раскрывает название", async ({ page }) => {
+test("200×200: карточка в коллекции тоже раскрывает название", async ({ page }) => {
   await page.addInitScript(
     ([key, value]) => {
       localStorage.setItem(
@@ -52,11 +52,11 @@ test("100×100: карточка в коллекции тоже раскрыва
     .locator(".mural-card")
     .filter({ hasText: "Евгений Леонов" });
   await expect(card).toBeVisible();
-  await expect(card).toContainText("100 × 100");
+  await expect(card).toContainText("200 × 200");
 
   const canvas = card.locator("canvas");
-  await expect(canvas).toHaveAttribute("width", "100");
-  await expect(canvas).toHaveAttribute("height", "100");
+  await expect(canvas).toHaveAttribute("width", "200");
+  await expect(canvas).toHaveAttribute("height", "200");
 
   await expect
     .poll(async () =>

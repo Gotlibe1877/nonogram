@@ -390,8 +390,14 @@ export function MuralGame({ mural }: { mural: Mural }) {
       </div>
 
       <div
-        className="mural__map"
-        style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}
+        className={
+          cols >= 32
+            ? "mural__map mural__map--dense mural__map--very-dense"
+            : cols >= 16
+              ? "mural__map mural__map--dense"
+              : "mural__map"
+        }
+        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
       >
         {sectors.flat().map((sector) => {
           const key = `${sector.row}-${sector.col}`;

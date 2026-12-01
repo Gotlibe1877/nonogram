@@ -79,3 +79,20 @@ test("320: кабинет и иконка в шапке влезают", async (
     page.getByRole("heading", { name: "Личный кабинет" }),
   ).toBeVisible();
 });
+
+test("320: плотная карта 200×200 влезает в оба режима", async ({ page }) => {
+  await page.goto("/mural/portrait/");
+  await noOverflow(page);
+
+  await page.getByRole("button", { name: "5 × 5" }).click();
+  await noOverflow(page);
+
+  const mapFits = await page.evaluate(() => {
+    const map = document.querySelector(".mural__map")!.getBoundingClientRect();
+    return (
+      map.left >= 0 &&
+      map.right <= document.documentElement.clientWidth
+    );
+  });
+  expect(mapFits).toBe(true);
+});

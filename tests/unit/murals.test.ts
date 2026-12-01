@@ -207,13 +207,13 @@ describe("прогресс картины", () => {
 });
 
 describe("мурал «Портрет»", () => {
-  it("100×100, квадратный, с двумя размерами секторов", () => {
+  it("200×200, квадратный, с двумя размерами секторов", () => {
     const portrait = getMural("portrait")!;
 
-    expect(portrait.width).toBe(100);
-    expect(portrait.height).toBe(100);
-    expect(portrait.solution).toHaveLength(100);
-    for (const line of portrait.solution) expect(line).toHaveLength(100);
+    expect(portrait.width).toBe(200);
+    expect(portrait.height).toBe(200);
+    expect(portrait.solution).toHaveLength(200);
+    for (const line of portrait.solution) expect(line).toHaveLength(200);
     expect(portrait.sectorSizes).toEqual([5, 10]);
   });
 
