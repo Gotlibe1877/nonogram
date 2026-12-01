@@ -249,13 +249,13 @@ describe("мурал «Портрет»", () => {
 });
 
 describe("мурал «Спорткар»", () => {
-  it("100×40, неквадратный, с двумя размерами секторов", () => {
+  it("850×280, неквадратный, с двумя размерами секторов", () => {
     const car = getMural("car")!;
 
-    expect(car.width).toBe(100);
-    expect(car.height).toBe(40);
-    expect(car.solution).toHaveLength(40);
-    for (const line of car.solution) expect(line).toHaveLength(100);
+    expect(car.width).toBe(850);
+    expect(car.height).toBe(280);
+    expect(car.solution).toHaveLength(280);
+    for (const line of car.solution) expect(line).toHaveLength(850);
     expect(car.sectorSizes).toEqual([5, 10]);
   });
 
