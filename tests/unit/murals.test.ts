@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Cell } from "@/lib/game";
 import { sectorGivens, wholeGivens } from "@/lib/mural-givens";
+import { isWholeBoardAvailable, statsForMural } from "@/lib/mural-stats";
 import { cluesFromRows, solve } from "@/lib/solver";
 import {
   buildSectors,
@@ -374,5 +375,40 @@ describe("мурал «Самурай»", () => {
         }
       }
     }
+  });
+});
+
+describe("статистика муралов", () => {
+  it("есть для каждой картины и сходится по числам", () => {
+    for (const item of murals) {
+      const stats = statsForMural(item.id);
+      expect(stats, item.id).toBeDefined();
+
+      expect(stats!.width).toBe(item.width);
+      expect(stats!.height).toBe(item.height);
+      expect(stats!.modes.map((mode) => mode.size)).toEqual(item.sectorSizes);
+
+      const ink = item.solution.reduce(
+        (sum, line) => sum + [...line].filter((cell) => cell === "#").length,
+        0,
+      );
+      expect(stats!.ink).toBeCloseTo((ink / (item.width * item.height)) * 100, 1);
+
+      for (const mode of stats!.modes) {
+        expect(mode.total).toBe(
+          (item.width / mode.size) * (item.height / mode.size),
+        );
+        expect(mode.empty + mode.playable).toBe(mode.total);
+        expect(mode.unique + mode.ambiguous + mode.unsolvable).toBe(
+          mode.playable,
+        );
+      }
+    }
+  });
+
+  it("режим «Целиком» только для небольших картин", () => {
+    expect(isWholeBoardAvailable(50, 50)).toBe(true);
+    expect(isWholeBoardAvailable(50, 51)).toBe(false);
+    expect(isWholeBoardAvailable(200, 200)).toBe(false);
   });
 });
