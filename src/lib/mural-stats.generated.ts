@@ -4,6 +4,34 @@ import type { MuralStats } from "./mural-stats";
 
 export const generatedMuralStats: MuralStats[] = [
   {
+    id: "bouquet",
+    width: 200,
+    height: 200,
+    ink: 32.3,
+    modes: [
+      {
+        size: 5,
+        total: 1600,
+        empty: 499,
+        playable: 1101,
+        unique: 1101,
+        ambiguous: 0,
+        unsolvable: 0,
+        difficulty: { min: 1, max: 8, average: 2.6, hard: 23 },
+      },
+      {
+        size: 10,
+        total: 400,
+        empty: 77,
+        playable: 323,
+        unique: 323,
+        ambiguous: 0,
+        unsolvable: 0,
+        difficulty: { min: 1, max: 20, average: 4.7, hard: 11 },
+      },
+    ],
+  },
+  {
     id: "car",
     width: 170,
     height: 60,
