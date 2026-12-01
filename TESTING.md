@@ -7,7 +7,7 @@
 
 ## Как добавить мурал
 
-Инструкция — в `MURALS.md`: папка `murals/<id>/`, картинка и `mural.json`, затем `npm run mural`.
+Инструкция — в `MURALS.md`: папка `murals/<id>/`, картинка и `mural.json`, затем `npm run mural`. Проверить файл до коммита можно в скрытой админке `/admin/` — см. `ADMIN.md`.
 
 ## Команды
 

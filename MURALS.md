@@ -117,7 +117,7 @@ npm run givens -- fuji --size 10
 
 Скрытая страница `/admin/` открывается по паролю и показывает все картины решёнными, с метриками секторов. Там же можно проверить новый файл до коммита: перетащить PNG/JPEG, при необходимости отключить обрезку полей, посмотреть размер, тушь, число секторов и список неоднозначных мест, скачать готовый PNG для `murals/<id>/image.png`.
 
-Статистику для админки пишет `scripts/make-stats.mjs` в `src/lib/mural-stats.generated.ts`; пересчёт — `npm run stats`, и он же входит в `npm run mural`. После добавления фиксов в `mural-givens.ts` запустите `npm run stats` ещё раз.
+Статистику для админки пишет `scripts/make-stats.mjs` в `src/lib/mural-stats.generated.ts`; пересчёт — `npm run stats`, и он же входит в `npm run mural`. После добавления фиксов в `mural-givens.ts` запустите `npm run stats` ещё раз. Подробная инструкция — `ADMIN.md`.
 
 ## Проверка
 
