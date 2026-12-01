@@ -335,13 +335,13 @@ describe("мурал «Замок»", () => {
 });
 
 describe("мурал «Самурай»", () => {
-  it("380×380, квадратный, с двумя размерами секторов", () => {
+  it("190×190, квадратный, с двумя размерами секторов", () => {
     const samurai = getMural("samurai")!;
 
-    expect(samurai.width).toBe(380);
-    expect(samurai.height).toBe(380);
-    expect(samurai.solution).toHaveLength(380);
-    for (const line of samurai.solution) expect(line).toHaveLength(380);
+    expect(samurai.width).toBe(190);
+    expect(samurai.height).toBe(190);
+    expect(samurai.solution).toHaveLength(190);
+    for (const line of samurai.solution) expect(line).toHaveLength(190);
     expect(samurai.sectorSizes).toEqual([5, 10]);
   });
 
