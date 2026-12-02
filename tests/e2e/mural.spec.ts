@@ -9,7 +9,7 @@ test("мурал виден в разделе «Головоломки»", async
   await expect(page.locator("#puzzles h2")).toHaveText("Головоломки");
   await expect(page.locator("#training-panel .mural-card")).toHaveCount(0);
 
-  const card = page.locator(".mural-card").filter({ hasText: "富士" });
+  const card = page.locator('.mural-card[href="/mural/fuji/"]');
   await expect(card).toBeVisible();
   await expect(card).toContainText("50 × 50");
   await expect(card).toContainText("50 × 50");

@@ -99,7 +99,7 @@ test("кабинет показывает только муралы, без об
 
   const hints = page
     .locator(".account-item")
-    .filter({ hasText: "Фудзи" })
+    .filter({ hasText: /^Фудзи/ })
     .last();
   await expect(hints).toContainText("Осталось: 1 / 3");
   await expect(hints).toContainText(/Следующая через: (09:5\d|10:00)/);
@@ -160,7 +160,7 @@ test("экспорт, импорт и сброс прогресса", async ({ p
   await expect(stats.nth(1).locator("strong")).toHaveText(`1/${murals.length}`);
   await expect(stats.nth(2).locator("strong")).toHaveText("1");
   await expect(
-    page.locator(".account-item").filter({ hasText: "Фудзи" }).first(),
+    page.locator(".account-item").filter({ hasText: /^Фудзи/ }).first(),
   ).toContainText("Собрана");
 
   await page.getByRole("button", { name: "Сбросить", exact: true }).click();
@@ -189,7 +189,7 @@ test("кабинет показывает подсказки муралов", as
 
   const hints = page
     .locator(".account-item")
-    .filter({ hasText: "Фудзи" })
+    .filter({ hasText: /^Фудзи/ })
     .last();
   await expect(hints).toContainText("Истрачено: 1");
   await expect(hints).toContainText("Осталось: 2 / 3");

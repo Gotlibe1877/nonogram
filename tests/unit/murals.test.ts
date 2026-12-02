@@ -522,3 +522,46 @@ describe("мурал «Букет»", () => {
     }
   });
 });
+
+describe("мурал «Сакура у Фудзи»", () => {
+  it("130×130, квадратный, с двумя размерами секторов", () => {
+    const sakura = getMural("sakura-fuji")!;
+
+    expect(sakura.width).toBe(130);
+    expect(sakura.height).toBe(130);
+    expect(sakura.solution).toHaveLength(130);
+    for (const line of sakura.solution) expect(line).toHaveLength(130);
+    expect(sakura.sectorSizes).toEqual([5, 10]);
+  });
+
+  it("все игровые сектора уникальны с учётом фиксов", () => {
+    const sakura = getMural("sakura-fuji")!;
+
+    for (const size of sakura.sectorSizes) {
+      const rows = sakura.height / size;
+      const cols = sakura.width / size;
+
+      for (let row = 0; row < rows; row += 1) {
+        for (let col = 0; col < cols; col += 1) {
+          const crop = sectorCrop(sakura, size, row, col);
+          if (!crop.some((line) => line.includes("#"))) continue;
+
+          const givens = sectorGivens(sakura.id, size, row, col);
+          for (const given of givens) {
+            const expected =
+              crop[Math.floor(given.index / size)][given.index % size] === "#"
+                ? 1
+                : 2;
+            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
+          }
+
+          const result = solve(cluesFromRows(crop), {
+            limit: 2,
+            givens,
+          });
+          expect(result.count, `${size} ${row}-${col}`).toBe(1);
+        }
+      }
+    }
+  });
+});
