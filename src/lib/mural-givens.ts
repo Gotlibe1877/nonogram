@@ -337,6 +337,28 @@ export const sectorGivensMap: Record<
       "12-16": [{ index: 0, value: 2 }],
     },
   },
+  dog: {
+    5: {
+      "0-11": [{ index: 5, value: 1 }],
+      "1-4": [{ index: 15, value: 2 }],
+      "3-16": [{ index: 11, value: 1 }],
+      "6-0": [{ index: 0, value: 1 }],
+      "11-7": [{ index: 10, value: 1 }],
+      "11-12": [{ index: 12, value: 1 }, { index: 5, value: 2 }, { index: 15, value: 2 }, { index: 7, value: 2 }],
+      "12-5": [{ index: 0, value: 2 }],
+      "14-3": [{ index: 0, value: 2 }],
+      "14-15": [{ index: 0, value: 1 }],
+      "15-14": [{ index: 0, value: 1 }],
+      "16-14": [{ index: 1, value: 1 }],
+      "17-14": [{ index: 2, value: 1 }],
+    },
+    10: {
+      "1-8": [{ index: 71, value: 1 }],
+      "4-3": [{ index: 2, value: 2 }],
+      "5-3": [{ index: 75, value: 1 }, { index: 63, value: 1 }, { index: 0, value: 2 }, { index: 6, value: 2 }],
+      "5-6": [{ index: 72, value: 1 }, { index: 60, value: 2 }, { index: 80, value: 2 }, { index: 62, value: 2 }],
+    },
+  },
   portrait: {
     5: {
       "2-9": [{ index: 0, value: 1 }],

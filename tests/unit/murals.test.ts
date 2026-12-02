@@ -480,3 +480,46 @@ describe("мурал «Букет»", () => {
     }
   });
 });
+
+describe("мурал «Собака»", () => {
+  it("100×100, квадратный, с двумя размерами секторов", () => {
+    const dog = getMural("dog")!;
+
+    expect(dog.width).toBe(100);
+    expect(dog.height).toBe(100);
+    expect(dog.solution).toHaveLength(100);
+    for (const line of dog.solution) expect(line).toHaveLength(100);
+    expect(dog.sectorSizes).toEqual([5, 10]);
+  });
+
+  it("все игровые сектора уникальны с учётом фиксов", () => {
+    const dog = getMural("dog")!;
+
+    for (const size of dog.sectorSizes) {
+      const rows = dog.height / size;
+      const cols = dog.width / size;
+
+      for (let row = 0; row < rows; row += 1) {
+        for (let col = 0; col < cols; col += 1) {
+          const crop = sectorCrop(dog, size, row, col);
+          if (!crop.some((line) => line.includes("#"))) continue;
+
+          const givens = sectorGivens(dog.id, size, row, col);
+          for (const given of givens) {
+            const expected =
+              crop[Math.floor(given.index / size)][given.index % size] === "#"
+                ? 1
+                : 2;
+            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
+          }
+
+          const result = solve(cluesFromRows(crop), {
+            limit: 2,
+            givens,
+          });
+          expect(result.count, `${size} ${row}-${col}`).toBe(1);
+        }
+      }
+    }
+  });
+});
