@@ -275,13 +275,13 @@ describe("мурал «Спорткар»", () => {
 });
 
 describe("мурал «Замок»", () => {
-  it("200×200, квадратный, с двумя размерами секторов", () => {
+  it("100×100, квадратный, с двумя размерами секторов", () => {
     const castle = getMural("castle")!;
 
-    expect(castle.width).toBe(200);
-    expect(castle.height).toBe(200);
-    expect(castle.solution).toHaveLength(200);
-    for (const line of castle.solution) expect(line).toHaveLength(200);
+    expect(castle.width).toBe(100);
+    expect(castle.height).toBe(100);
+    expect(castle.solution).toHaveLength(100);
+    for (const line of castle.solution) expect(line).toHaveLength(100);
     expect(castle.sectorSizes).toEqual([5, 10]);
   });
 
