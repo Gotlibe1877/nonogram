@@ -13,6 +13,11 @@ import {
 import { muralHintsKey, readMuralHints } from "@/lib/mural-hints";
 import { parseMuralProgress } from "@/lib/mural-progress";
 import {
+  normalizeRating,
+  readRating,
+  saveRating,
+} from "@/lib/ratings";
+import {
   buildSectors,
   inkProgress,
   isMuralSolved,
@@ -55,6 +60,7 @@ export type MuralAccount = {
   assembled: boolean;
   ink: InkProgress;
   hints: HintState;
+  rating: number;
   modes: MuralMode[];
 };
 
@@ -98,6 +104,7 @@ export type AccountExport = {
   avatar: string | null;
   puzzles: Record<string, ExportPuzzle>;
   murals: Record<string, ExportMural>;
+  ratings?: Record<string, number>;
 };
 
 export type ParseExportResult =
@@ -225,6 +232,7 @@ export function readMuralAccount(
     assembled: cells !== null && isMuralSolved(mural, safeCells),
     ink: inkProgress(mural, safeCells),
     hints,
+    rating: readRating(storage, mural.id),
     modes: mural.sectorSizes.map((size) => ({
       size,
       ...sectorTotals(mural, buildSectors(mural, size, safeCells)),
@@ -301,6 +309,11 @@ export function buildExport(
           artVersion: mural.mural.artVersion,
         },
       ]),
+    ),
+    ratings: Object.fromEntries(
+      summary.murals
+        .filter((mural) => mural.rating > 0)
+        .map((mural) => [mural.mural.id, mural.rating]),
     ),
   };
 }
@@ -461,6 +474,20 @@ export function parseExport(text: string): ParseExportResult {
 
   if (count === 0) return { ok: false };
 
+  let exportedRatings: Record<string, number> | undefined;
+  if (parsed.ratings !== undefined) {
+    if (!isRecord(parsed.ratings)) return { ok: false };
+    exportedRatings = {};
+
+    for (const mural of murals) {
+      const raw = parsed.ratings[mural.id];
+      if (raw === undefined) continue;
+      const rating = normalizeRating(raw);
+      if (rating === 0) return { ok: false };
+      exportedRatings[mural.id] = rating;
+    }
+  }
+
   return {
     ok: true,
     data: {
@@ -473,6 +500,7 @@ export function parseExport(text: string): ParseExportResult {
       avatar,
       puzzles: exportedPuzzles,
       murals: exportedMurals,
+      ratings: exportedRatings,
     },
   };
 }
@@ -513,6 +541,12 @@ export function applyExport(storage: StorageLike, data: AccountExport) {
     }
 
     storage.setItem(puzzleHintsKey(id), JSON.stringify(item.hints));
+  }
+
+  if (data.ratings) {
+    for (const mural of murals) {
+      saveRating(storage, mural.id, data.ratings[mural.id] ?? 0);
+    }
   }
 
   for (const [id, item] of Object.entries(data.murals)) {

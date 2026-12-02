@@ -175,6 +175,8 @@ const ru = {
   "puzzle.tip":
     "Тяните мышью или пальцем, чтобы закрасить несколько клеток. Правый клик ставит крестик; с клавиатуры работают стрелки, пробел и X.",
 
+  "rating.label": "Нравится",
+  "rating.none": "Без оценки",
   "mural.eyebrow": "Большая картина",
   "mural.back": "К головоломкам",
   "mural.lead":
@@ -404,6 +406,8 @@ const en: Record<MessageKey, ReactNode> = {
   "puzzle.tip":
     "Drag with the mouse or a finger to fill several cells. Right click marks a cross; the keyboard uses arrows, Space and X.",
 
+  "rating.label": "Like",
+  "rating.none": "Not rated",
   "mural.eyebrow": "Large picture",
   "mural.back": "Back to puzzles",
   "mural.lead":

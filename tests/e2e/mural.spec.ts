@@ -10,7 +10,7 @@ test("мурал виден в разделе «Головоломки»", async
   await expect(page.locator("#puzzles h2")).toHaveText("Головоломки");
   await expect(page.locator("#training-panel .mural-card")).toHaveCount(0);
 
-  const card = page.locator('.mural-card[href="/mural/fuji/"]');
+  const card = page.locator('.mural-card__main[href="/mural/fuji/"]');
   await expect(card).toBeVisible();
   await expect(card).toContainText("130 × 130");
 
@@ -176,4 +176,33 @@ test("старый прогресс после замены картинки н�
   expect(saved?.signature).toBe(bouquet.signature);
   expect(saved?.artVersion).toBe(bouquet.artVersion);
   expect(saved?.cells.every((cell) => cell === 0)).toBe(true);
+});
+
+test("оценка хризантемами ставится, сбрасывается и не открывает картину", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const link = page.locator('.mural-card__main[href="/mural/fuji/"]');
+  const card = link.locator("..");
+  const flowers = card.locator(".mural-rating").getByRole("radio");
+
+  await expect(flowers).toHaveCount(5);
+  await expect(page).toHaveURL(/\/$/);
+
+  await flowers.nth(2).click();
+  await expect(flowers.nth(2)).toHaveAttribute("aria-checked", "true");
+  expect(
+    await page.evaluate(() => localStorage.getItem("nonogram:rating:fuji")),
+  ).toBe("3");
+  await expect(page).toHaveURL(/\/$/);
+
+  await page.reload();
+  await expect(flowers.nth(2)).toHaveAttribute("aria-checked", "true");
+
+  await flowers.nth(2).click();
+  await expect(flowers.nth(0)).toHaveAttribute("aria-checked", "false");
+  expect(
+    await page.evaluate(() => localStorage.getItem("nonogram:rating:fuji")),
+  ).toBeNull();
 });

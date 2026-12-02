@@ -17,6 +17,7 @@ import type { Cell } from "@/lib/game";
 import { HINT_LIMIT } from "@/lib/hints";
 import { getMural } from "@/lib/murals";
 import { getPuzzle } from "@/lib/puzzles";
+import { ratingKey, saveRating } from "@/lib/ratings";
 
 const NOW = 1_800_000_000_000;
 
@@ -336,5 +337,55 @@ describe("личный кабинет: данные", () => {
     expect(storage.has(puzzleHintsKey(puzzle.id))).toBe(false);
     expect(storage.has(muralHintsKey(getMural("fuji")!.id))).toBe(false);
     expect(storage.getItem(AVATAR_KEY)).toBe("avatar-03");
+  });
+});
+
+describe("оценки картин в кабинете", () => {
+  it("экспорт и импорт переносят оценку, сброс прогресса её сохраняет", () => {
+    const fuji = getMural("fuji")!;
+    const source = new MemoryStorage();
+    const target = new MemoryStorage();
+
+    saveRating(source, fuji.id, 4);
+    saveRating(target, fuji.id, 2);
+
+    const exported = buildExport(source, NOW);
+    expect(exported.ratings?.[fuji.id]).toBe(4);
+
+    applyExport(target, exported);
+    expect(
+      collectAccount(target, NOW).murals.find(
+        (item) => item.mural.id === fuji.id,
+      )?.rating,
+    ).toBe(4);
+
+    resetProgress(target);
+    expect(collectAccount(target, NOW).murals.find((item) => item.mural.id === fuji.id)?.rating).toBe(4);
+  });
+
+  it("старый экспорт без оценок не трогает текущую оценку", () => {
+    const fuji = getMural("fuji")!;
+    const storage = new MemoryStorage();
+    saveRating(storage, fuji.id, 3);
+
+    const exported = buildExport(storage, NOW);
+    delete exported.ratings;
+
+    applyExport(storage, exported);
+    expect(storage.getItem(ratingKey(fuji.id))).toBe("3");
+  });
+
+  it("отклоняет оценку вне диапазона", () => {
+    const fuji = getMural("fuji")!;
+    const exported = buildExport(new MemoryStorage(), NOW);
+
+    expect(
+      parseExport(
+        JSON.stringify({
+          ...exported,
+          ratings: { [fuji.id]: 9 },
+        }),
+      ).ok,
+    ).toBe(false);
   });
 });

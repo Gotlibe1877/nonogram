@@ -8,6 +8,7 @@ import {
   type ChangeEvent,
 } from "react";
 import { AvatarPicker } from "@/components/AvatarPicker";
+import { MuralRating } from "@/components/MuralRating";
 import { DocumentTitle } from "@/components/DocumentTitle";
 import { withBase } from "@/lib/basePath";
 import { AVATAR_EVENT, avatarSrc, saveAvatar } from "@/lib/avatars";
@@ -267,6 +268,14 @@ export function AccountView() {
                           <span>
                             {mural.width}×{mural.height}
                           </span>
+                          {item.rating > 0 ? (
+                            <MuralRating
+                              muralId={mural.id}
+                              value={item.rating}
+                              readOnly
+                              compact
+                            />
+                          ) : null}
                         </div>
                         <div className="account-item__meta">
                           <span

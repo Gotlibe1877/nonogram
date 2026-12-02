@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { withBase } from "@/lib/basePath";
 import { MuralPreview } from "@/components/MuralPreview";
+import { MuralRating } from "@/components/MuralRating";
 import { useI18n } from "@/lib/i18n";
 import type { Cell } from "@/lib/game";
 import { parseMuralProgress } from "@/lib/mural-progress";
@@ -92,41 +93,46 @@ export function MuralsSection() {
           const title = assembled ? name : mural.jp;
 
           return (
-            <a
-              key={mural.id}
-              className="mural-card"
-              href={withBase(`/mural/${mural.id}/`)}
-              aria-label={`${title} — ${mural.width} × ${mural.height}, ${percent}%`}
-            >
-              <div className="mural-card__preview">
-                <MuralPreview mural={mural} cells={item?.cells ?? null} />
-              </div>
+            <article key={mural.id} className="mural-card">
+              <a
+                className="mural-card__main"
+                href={withBase(`/mural/${mural.id}/`)}
+                aria-label={`${title} — ${mural.width} × ${mural.height}, ${percent}%`}
+              >
+                <div className="mural-card__preview">
+                  <MuralPreview mural={mural} cells={item?.cells ?? null} />
+                </div>
 
-              <div className="mural-card__body">
-                <span
-                  className={`mural-card__title${assembled ? "" : " kanji"}`}
-                >
-                  {title}
-                  {assembled ? (
-                    <span className="kanji" aria-hidden="true">
-                      {mural.jp}
-                    </span>
-                  ) : null}
-                </span>
-                <span className="mural-card__meta">
-                  {mural.width} × {mural.height} ·{" "}
-                  {mural.sectorSizes.map((value) => `${value}×${value}`).join(" / ")}
-                </span>
-                <span className="mural-card__progress">
-                  {t("mural.progress")} {percent}% · {solved} {t("mural.of")}{" "}
-                  {total}
-                </span>
-              </div>
+                <div className="mural-card__body">
+                  <span
+                    className={`mural-card__title${assembled ? "" : " kanji"}`}
+                  >
+                    {title}
+                    {assembled ? (
+                      <span className="kanji" aria-hidden="true">
+                        {mural.jp}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="mural-card__meta">
+                    {mural.width} × {mural.height} ·{" "}
+                    {mural.sectorSizes.map((value) => `${value}×${value}`).join(" / ")}
+                  </span>
+                  <span className="mural-card__progress">
+                    {t("mural.progress")} {percent}% · {solved} {t("mural.of")}{" "}
+                    {total}
+                  </span>
+                </div>
 
-              <span className="mural-card__cta">
-                {t("mural.catalog.cta")} →
-              </span>
-            </a>
+                <span className="mural-card__cta">
+                  {t("mural.catalog.cta")} →
+                </span>
+              </a>
+
+              <div className="mural-card__rating">
+                <MuralRating muralId={mural.id} />
+              </div>
+            </article>
           );
         })}
 
