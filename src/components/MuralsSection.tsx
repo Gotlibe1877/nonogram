@@ -5,6 +5,7 @@ import { withBase } from "@/lib/basePath";
 import { MuralPreview } from "@/components/MuralPreview";
 import { useI18n } from "@/lib/i18n";
 import type { Cell } from "@/lib/game";
+import { parseMuralProgress } from "@/lib/mural-progress";
 import {
   buildSectors,
   inkProgress,
@@ -33,10 +34,8 @@ export function MuralsSection() {
       try {
         const raw = localStorage.getItem(`nonogram:mural:${mural.id}`);
         if (raw) {
-          const saved = (JSON.parse(raw) as { cells?: unknown }).cells;
-          if (Array.isArray(saved) && saved.length === cells.length) {
-            cells = saved as Cell[];
-          }
+          const parsed = parseMuralProgress(mural, JSON.parse(raw));
+          if (parsed.cells) cells = parsed.cells;
         }
       } catch {
         /* localStorage может быть недоступен */

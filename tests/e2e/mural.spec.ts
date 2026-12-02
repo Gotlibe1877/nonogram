@@ -147,3 +147,33 @@ test("неоднозначный сектор содержит заблокир�
 
   await expect(page.locator(".sector-done")).toBeVisible();
 });
+
+test("старый прогресс после замены картинки не загружается", async ({ page }) => {
+  const bouquet = getMural("bouquet")!;
+  const legacyCells = Array<Cell>(bouquet.width * bouquet.height).fill(1);
+
+  await page.addInitScript(
+    ([key, value]) => {
+      localStorage.setItem(key, JSON.stringify({ cells: value }));
+    },
+    ["nonogram:mural:bouquet", legacyCells] as const,
+  );
+
+  await page.goto("/mural/bouquet/");
+  await expect(page.locator(".mural__progress")).toContainText(/0\s+из/);
+
+  await page.waitForTimeout(700);
+
+  const saved = await page.evaluate(() => {
+    const raw = localStorage.getItem("nonogram:mural:bouquet");
+    return raw ? (JSON.parse(raw) as {
+      cells: number[];
+      signature?: string;
+      artVersion?: number;
+    }) : null;
+  });
+
+  expect(saved?.signature).toBe(bouquet.signature);
+  expect(saved?.artVersion).toBe(bouquet.artVersion);
+  expect(saved?.cells.every((cell) => cell === 0)).toBe(true);
+});

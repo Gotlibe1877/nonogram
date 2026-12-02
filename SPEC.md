@@ -84,7 +84,7 @@ type Sector = {
 
 ```
 murals/<id>/image.png   # ч/б, 1 пиксель = 1 клетка; стороны кратны 5
-murals/<id>/mural.json  # { "ru", "en", "jp", "seal" }
+murals/<id>/mural.json  # { "ru", "en", "jp", "seal", "art"?: number }
 murals/<id>/SOURCE.md   # откуда взята картинка
 npm run mural           # генерация + статистика для админки
 ```
@@ -169,7 +169,7 @@ npm run mural           # генерация + статистика для ад�
 | `nonogram:puzzle:<id>` | `{ grid: (0\|1\|2)[], elapsed, won }` |
 | `nonogram:hints:<id>` | `{ available, nextAt, used }` — запас 0–3, время следующего восстановления, всего использовано |
 | `nonogram:best:<id>` | лучшее время в секундах (строка) |
-| `nonogram:mural:<id>` | `{ cells: (0\|1\|2)[], updatedAt: ISO }` |
+| `nonogram:mural:<id>` | `{ cells: (0\|1\|2)[], updatedAt: ISO, signature: string, artVersion: number }` — старые записи без подписи принимаются только для неизменённых картин (`artVersion` = 1) |
 | `nonogram:mural-hints:<id>` | `{ available, nextAt, used }` — общий запас подсказок мурала для 5×5, 10×10 и «Целиком» |
 | `nonogram:avatar` | id выбранного аватара, например `avatar-01` |
 | `nonogram:admin` | SHA-256 пароля админки; есть — доступ открыт |

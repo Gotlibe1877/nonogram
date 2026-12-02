@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { PNG } from "pngjs";
@@ -114,6 +115,13 @@ for (const id of entries) {
     `${id}: ${width}×${height}${padded}, туши ${((ink / (width * height)) * 100).toFixed(1)}%; ${stats}`,
   );
 
+  const artVersion =
+    Number.isInteger(meta.art) && meta.art > 0 ? meta.art : 1;
+  const signature = createHash("sha256")
+    .update(rows.join("\n"))
+    .digest("hex")
+    .slice(0, 16);
+
   murals.push({
     id,
     ru: requiredString(meta, "ru", id),
@@ -123,6 +131,8 @@ for (const id of entries) {
     width,
     height,
     sectorSizes,
+    signature,
+    artVersion,
     solution: rows,
   });
 }
@@ -139,6 +149,8 @@ const body = murals
     width: ${mural.width},
     height: ${mural.height},
     sectorSizes: [${mural.sectorSizes.join(", ")}],
+    signature: ${JSON.stringify(mural.signature)},
+    artVersion: ${mural.artVersion},
     solution: [
 ${rows}
     ],

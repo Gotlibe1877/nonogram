@@ -33,6 +33,7 @@ import {
   type Mural,
 } from "@/lib/murals";
 import { sectorGivens, wholeGivens } from "@/lib/mural-givens";
+import { muralProgressPayload, parseMuralProgress } from "@/lib/mural-progress";
 
 const storageKey = (id: string) => `nonogram:mural:${id}`;
 
@@ -83,7 +84,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
       try {
         localStorage.setItem(
           storageKey(mural.id),
-          JSON.stringify({ cells: value, updatedAt: new Date().toISOString() }),
+          JSON.stringify(muralProgressPayload(mural, value)),
         );
       } catch {
         /* localStorage может быть недоступен */
@@ -96,15 +97,8 @@ export function MuralGame({ mural }: { mural: Mural }) {
     try {
       const raw = localStorage.getItem(storageKey(mural.id));
       if (raw) {
-        const data = JSON.parse(raw) as { cells?: unknown };
-        const saved = data.cells;
-        if (
-          Array.isArray(saved) &&
-          saved.length === total &&
-          saved.every((cell) => cell === 0 || cell === 1 || cell === 2)
-        ) {
-          setCells(saved as Cell[]);
-        }
+        const parsed = parseMuralProgress(mural, JSON.parse(raw));
+        if (parsed.cells) setCells(parsed.cells);
       }
     } catch {
       /* localStorage может быть недоступен */

@@ -11,6 +11,7 @@ import {
   saveAvatar,
 } from "@/lib/avatars";
 import { muralHintsKey, readMuralHints } from "@/lib/mural-hints";
+import { parseMuralProgress } from "@/lib/mural-progress";
 import {
   buildSectors,
   inkProgress,
@@ -86,6 +87,8 @@ export type ExportMural = {
   cells: Cell[];
   updatedAt: string | null;
   hints: HintState;
+  signature?: string;
+  artVersion?: number;
 };
 
 export type AccountExport = {
@@ -208,13 +211,9 @@ export function readMuralAccount(
   const raw = storage?.getItem(muralProgressKey(mural.id)) ?? null;
   const data = parseJson(raw);
 
-  let cells: Cell[] | null = null;
-  let updatedAt: string | null = null;
-
-  if (isRecord(data)) {
-    if (isCellArray(data.cells, total)) cells = data.cells;
-    if (typeof data.updatedAt === "string") updatedAt = data.updatedAt;
-  }
+  const parsed = parseMuralProgress(mural, data);
+  const cells = parsed.cells;
+  const updatedAt = parsed.updatedAt;
 
   const safeCells = cells ?? (Array(total).fill(0) as Cell[]);
   const hints = readMuralHints(storage, mural.id, now);
@@ -298,6 +297,8 @@ export function buildExport(
             (Array(mural.mural.width * mural.mural.height).fill(0) as Cell[]),
           updatedAt: mural.updatedAt,
           hints: mural.hints,
+          signature: mural.mural.signature,
+          artVersion: mural.mural.artVersion,
         },
       ]),
     ),
@@ -376,10 +377,38 @@ function normalizeExportMural(
       : normalizeExportHints(value.hints);
   if (!hints) return null;
 
+  let signature: string | undefined;
+  if (value.signature !== undefined) {
+    if (typeof value.signature !== "string") return null;
+    signature = value.signature;
+  }
+
+  let artVersion: number | undefined;
+  if (value.artVersion !== undefined) {
+    if (
+      typeof value.artVersion !== "number" ||
+      !Number.isInteger(value.artVersion) ||
+      value.artVersion < 1
+    ) {
+      return null;
+    }
+    artVersion = value.artVersion;
+  }
+
+  if (signature !== undefined) {
+    if (signature !== mural.signature) return null;
+  } else if (artVersion !== undefined) {
+    if (artVersion !== mural.artVersion) return null;
+  } else if (mural.artVersion > 1) {
+    return null;
+  }
+
   return {
     cells: value.cells,
     updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : null,
     hints,
+    signature,
+    artVersion,
   };
 }
 
@@ -487,11 +516,15 @@ export function applyExport(storage: StorageLike, data: AccountExport) {
   }
 
   for (const [id, item] of Object.entries(data.murals)) {
+    const mural = murals.find((entry) => entry.id === id);
     storage.setItem(
       muralProgressKey(id),
       JSON.stringify({
         cells: item.cells,
         updatedAt: item.updatedAt ?? new Date().toISOString(),
+        ...(mural
+          ? { signature: mural.signature, artVersion: mural.artVersion }
+          : {}),
       }),
     );
     storage.setItem(muralHintsKey(id), JSON.stringify(item.hints));

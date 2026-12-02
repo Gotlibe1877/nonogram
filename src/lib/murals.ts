@@ -11,6 +11,10 @@ export type Mural = {
   width: number;
   height: number;
   sectorSizes: number[];
+  /** Хеш решения: прогресс от другой картинки не подходит. */
+  signature: string;
+  /** Версия рисунка для прогресса, сохранённого до появления подписи. */
+  artVersion: number;
   solution: string[];
 };
 
