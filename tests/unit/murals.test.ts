@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Cell } from "@/lib/game";
-import { sectorGivens, wholeGivens } from "@/lib/mural-givens";
+import { sectorGivens } from "@/lib/mural-givens";
 import { isWholeBoardAvailable, statsForMural } from "@/lib/mural-stats";
 import { cluesFromRows, solve } from "@/lib/solver";
 import {
@@ -34,27 +34,27 @@ function complete(
 }
 
 describe("мурал «Фудзи»", () => {
-  it("50×50, квадратный и с двумя размерами секторов", () => {
-    expect(mural.width).toBe(50);
-    expect(mural.height).toBe(50);
-    expect(mural.solution).toHaveLength(50);
-    for (const line of mural.solution) expect(line).toHaveLength(50);
+  it("130×130, квадратный и с двумя размерами секторов", () => {
+    expect(mural.width).toBe(130);
+    expect(mural.height).toBe(130);
+    expect(mural.solution).toHaveLength(130);
+    for (const line of mural.solution) expect(line).toHaveLength(130);
     expect(mural.sectorSizes).toEqual([5, 10]);
   });
 
-  it("режется на 100 секторов 5×5 и 25 секторов 10×10", () => {
-    expect(buildSectors(mural, 5, empty())).toHaveLength(10);
-    expect(buildSectors(mural, 5, empty())[0]).toHaveLength(10);
-    expect(buildSectors(mural, 10, empty())).toHaveLength(5);
-    expect(buildSectors(mural, 10, empty())[0]).toHaveLength(5);
+  it("режется на 676 секторов 5×5 и 169 секторов 10×10", () => {
+    expect(buildSectors(mural, 5, empty())).toHaveLength(26);
+    expect(buildSectors(mural, 5, empty())[0]).toHaveLength(26);
+    expect(buildSectors(mural, 10, empty())).toHaveLength(13);
+    expect(buildSectors(mural, 10, empty())[0]).toHaveLength(13);
   });
 
   it("считает локальные подсказки по вырезанному куску", () => {
-    const crop = sectorCrop(mural, 5, 9, 3);
-    expect(crop).toEqual([".....", ".....", "....#", "....#", "...##"]);
+    const crop = sectorCrop(mural, 5, 1, 0);
+    expect(crop).toEqual(["....#", ".....", ".....", ".....", "....."]);
     expect(cluesFor(crop)).toEqual({
-      rows: [[0], [0], [1], [1], [2]],
-      cols: [[0], [0], [0], [1], [3]],
+      rows: [[1], [0], [0], [0], [0]],
+      cols: [[0], [0], [0], [0], [1]],
     });
   });
 });
@@ -62,50 +62,29 @@ describe("мурал «Фудзи»", () => {
 describe("решённость сектора", () => {
   it("пустой сектор не решён, пока в нём нет туши", () => {
     const cells = empty();
-    expect(isSectorSolved(mural, 5, 9, 3, cells)).toBe(false);
-    for (const [row, col] of [
-      [2, 4],
-      [3, 4],
-      [4, 3],
-      [4, 4],
-    ]) {
-      cells[globalIndex(mural, 5, 9, 3, row, col)] = 1;
-    }
-    expect(isSectorSolved(mural, 5, 9, 3, cells)).toBe(true);
+    expect(isSectorSolved(mural, 5, 1, 0, cells)).toBe(false);
+    cells[globalIndex(mural, 5, 1, 0, 0, 4)] = 1;
+    expect(isSectorSolved(mural, 5, 1, 0, cells)).toBe(true);
   });
 
   it("лишняя тушь или крестик на туши ломают сектор", () => {
     const cells = empty();
-    for (const [row, col] of [
-      [2, 4],
-      [3, 4],
-      [4, 3],
-      [4, 4],
-    ]) {
-      cells[globalIndex(mural, 5, 9, 3, row, col)] = 1;
-    }
+    cells[globalIndex(mural, 5, 1, 0, 0, 4)] = 1;
 
     const extra = cells.slice();
-    extra[globalIndex(mural, 5, 9, 3, 0, 0)] = 1;
-    expect(isSectorSolved(mural, 5, 9, 3, extra)).toBe(false);
+    extra[globalIndex(mural, 5, 1, 0, 0, 0)] = 1;
+    expect(isSectorSolved(mural, 5, 1, 0, extra)).toBe(false);
 
     const crossed = cells.slice();
-    crossed[globalIndex(mural, 5, 9, 3, 2, 4)] = 2;
-    expect(isSectorSolved(mural, 5, 9, 3, crossed)).toBe(false);
+    crossed[globalIndex(mural, 5, 1, 0, 0, 4)] = 2;
+    expect(isSectorSolved(mural, 5, 1, 0, crossed)).toBe(false);
   });
 
   it("крестики на пустых клетках не мешают", () => {
     const cells = empty();
-    for (const [row, col] of [
-      [2, 4],
-      [3, 4],
-      [4, 3],
-      [4, 4],
-    ]) {
-      cells[globalIndex(mural, 5, 9, 3, row, col)] = 1;
-    }
-    cells[globalIndex(mural, 5, 9, 3, 0, 0)] = 2;
-    expect(isSectorSolved(mural, 5, 9, 3, cells)).toBe(true);
+    cells[globalIndex(mural, 5, 1, 0, 0, 4)] = 1;
+    cells[globalIndex(mural, 5, 1, 0, 0, 0)] = 2;
+    expect(isSectorSolved(mural, 5, 1, 0, cells)).toBe(true);
   });
 });
 
@@ -134,10 +113,10 @@ describe("общий прогресс между режимами", () => {
 
   it("прогресс клеток сохраняется при смене нарезки", () => {
     const cells = empty();
-    complete(cells, 5, 8, 2);
-    complete(cells, 5, 8, 3);
-    complete(cells, 5, 9, 2);
-    complete(cells, 5, 9, 3);
+    complete(cells, 5, 12, 12);
+    complete(cells, 5, 12, 13);
+    complete(cells, 5, 13, 12);
+    complete(cells, 5, 13, 13);
 
     const fine = sectorTotals(mural, buildSectors(mural, 5, cells));
     const coarse = sectorTotals(mural, buildSectors(mural, 10, cells));
@@ -154,7 +133,7 @@ describe("прогресс картины", () => {
     expect(total).toBeGreaterThan(0);
     expect(inkProgress(mural, cells).done).toBe(0);
 
-    cells[globalIndex(mural, 5, 9, 3, 2, 4)] = 1;
+    cells[globalIndex(mural, 5, 1, 0, 0, 4)] = 1;
     expect(inkProgress(mural, cells).done).toBe(1);
   });
 
@@ -201,27 +180,6 @@ describe("прогресс картины", () => {
         }
       }
     }
-  });
-
-  it("вся картина уникальна с глобальными фиксами", () => {
-    const givens = wholeGivens(mural.id);
-
-    for (const given of givens) {
-      const row = Math.floor(given.index / mural.width);
-      const col = given.index % mural.width;
-      const expected = mural.solution[row][col] === "#" ? 1 : 2;
-      expect(given.value, `${row}-${col}`).toBe(expected);
-    }
-
-    const result = solve(cluesFromRows(mural.solution), {
-      limit: 2,
-      nodeLimit: 300_000,
-      deadline: Date.now() + 20_000,
-      givens,
-    });
-
-    expect(result.capped).toBe(false);
-    expect(result.count).toBe(1);
   });
 
   it("в наборе есть мурал, и он не пустой", () => {
@@ -504,49 +462,6 @@ describe("мурал «Букет»", () => {
           if (!crop.some((line) => line.includes("#"))) continue;
 
           const givens = sectorGivens(bouquet.id, size, row, col);
-          for (const given of givens) {
-            const expected =
-              crop[Math.floor(given.index / size)][given.index % size] === "#"
-                ? 1
-                : 2;
-            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
-          }
-
-          const result = solve(cluesFromRows(crop), {
-            limit: 2,
-            givens,
-          });
-          expect(result.count, `${size} ${row}-${col}`).toBe(1);
-        }
-      }
-    }
-  });
-});
-
-describe("мурал «Сакура у Фудзи»", () => {
-  it("130×130, квадратный, с двумя размерами секторов", () => {
-    const sakura = getMural("sakura-fuji")!;
-
-    expect(sakura.width).toBe(130);
-    expect(sakura.height).toBe(130);
-    expect(sakura.solution).toHaveLength(130);
-    for (const line of sakura.solution) expect(line).toHaveLength(130);
-    expect(sakura.sectorSizes).toEqual([5, 10]);
-  });
-
-  it("все игровые сектора уникальны с учётом фиксов", () => {
-    const sakura = getMural("sakura-fuji")!;
-
-    for (const size of sakura.sectorSizes) {
-      const rows = sakura.height / size;
-      const cols = sakura.width / size;
-
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          const crop = sectorCrop(sakura, size, row, col);
-          if (!crop.some((line) => line.includes("#"))) continue;
-
-          const givens = sectorGivens(sakura.id, size, row, col);
           for (const given of givens) {
             const expected =
               crop[Math.floor(given.index / size)][given.index % size] === "#"

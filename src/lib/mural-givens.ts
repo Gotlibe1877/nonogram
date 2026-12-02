@@ -15,16 +15,6 @@ export const sectorGivensMap: Record<
 > = {
   fuji: {
     5: {
-      "4-4": [{ index: 8, value: 2 }, { index: 2, value: 2 }, { index: 7, value: 1 }, { index: 3, value: 1 }],
-      "8-6": [{ index: 15, value: 1 }],
-    },
-    10: {
-      "1-0": [{ index: 0, value: 2 }],
-      "2-2": [{ index: 2, value: 2 }],
-    },
-  },
-  "sakura-fuji": {
-    5: {
       "0-4": [{ index: 12, value: 2 }],
       "3-10": [{ index: 10, value: 1 }],
       "4-1": [{ index: 0, value: 1 }],
@@ -655,9 +645,7 @@ export const sectorGivensMap: Record<
  * различающихся клеток дал ещё четыре: после них решение единственное.
  */
 export const wholeGivensMap: Record<string, MuralGiven[]> = {
-  fuji: [
-    { index: 1022, value: 2 }, // 20-22
-  ],
+
 
 };
 

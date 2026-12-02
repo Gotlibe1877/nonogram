@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
+import type { Cell } from "../../src/lib/game";
 import { generatedMurals } from "../../src/lib/murals.generated";
-import { getMural, sectorCrop } from "../../src/lib/murals";
+import { buildSectors, getMural, sectorCrop } from "../../src/lib/murals";
 import { sectorGivens } from "../../src/lib/mural-givens";
 
 test("мурал виден в разделе «Головоломки»", async ({ page }) => {
@@ -11,16 +12,21 @@ test("мурал виден в разделе «Головоломки»", async
 
   const card = page.locator('.mural-card[href="/mural/fuji/"]');
   await expect(card).toBeVisible();
-  await expect(card).toContainText("50 × 50");
-  await expect(card).toContainText("50 × 50");
+  await expect(card).toContainText("130 × 130");
 
   await card.click();
   await expect(page).toHaveURL(/\/mural\/fuji\/$/);
   await expect(page.locator("h1")).toContainText("富士");
 
+  const fuji = getMural("fuji")!;
+  const emptyCells = Array<Cell>(fuji.width * fuji.height).fill(0);
+  const emptyCount = buildSectors(fuji, 5, emptyCells)
+    .flat()
+    .filter((sector) => !sector.hasInk).length;
+
   await page.getByRole("button", { name: "5 × 5" }).click();
   const empty = page.locator(".mural-tile.is-empty");
-  await expect(empty).toHaveCount(1);
+  await expect(empty).toHaveCount(emptyCount);
   await expect(empty.first()).toContainText("✓");
   await expect(empty.first()).toHaveAttribute(
     "aria-label",
@@ -38,30 +44,28 @@ test("сектор решается, прогресс переживает см�
 
   await page.getByRole("button", { name: "5 × 5" }).click();
 
-  const tile = page.locator('[data-mural-sector="9-3"]');
+  const tile = page.locator('[data-mural-sector="1-0"]');
   await expect(tile).toBeVisible();
   await tile.click();
 
   await expect(page.locator(".sector-overlay")).toBeVisible();
-  for (const index of [14, 19, 23, 24]) {
-    await page.locator(`[data-sector-cell="${index}"]`).click();
-  }
+  await page.locator('[data-sector-cell="4"]').click();
 
   const done = page.locator(".sector-done");
   await expect(done).toContainText("Сектор решён");
 
   await done.getByRole("button", { name: "К картине" }).click();
   await expect(page.locator(".sector-overlay")).toBeHidden();
-  await expect(page.locator('[data-mural-sector="9-3"]')).toHaveClass(/is-solved/);
+  await expect(page.locator('[data-mural-sector="1-0"]')).toHaveClass(/is-solved/);
 
   await page.reload();
   await page.getByRole("button", { name: "5 × 5" }).click();
-  await expect(page.locator('[data-mural-sector="9-3"]')).toHaveClass(/is-solved/);
+  await expect(page.locator('[data-mural-sector="1-0"]')).toHaveClass(/is-solved/);
 
-  // прогресс переехал в блок 10×10: четыре клетки на своём месте
+  // прогресс переехал в блок 10×10: одна клетка на своём месте
   await page.getByRole("button", { name: "10 × 10" }).click();
-  const coarse = page.locator('[data-mural-sector="4-1"]');
-  await expect(coarse.locator(".grid i.on")).toHaveCount(4);
+  const coarse = page.locator('[data-mural-sector="0-0"]');
+  await expect(coarse.locator(".grid i.on")).toHaveCount(1);
 });
 
 test("собранная картина открывается в просмотре", async ({ page }) => {
@@ -96,14 +100,33 @@ test("собранная картина открывается в просмот
 
 test("неоднозначный сектор содержит заблокированный фикс", async ({ page }) => {
   const fuji = getMural("fuji")!;
-  const crop = sectorCrop(fuji, 5, 4, 4);
-  const givens = sectorGivens("fuji", 5, 4, 4);
+  let row = -1;
+  let col = -1;
+  let crop: string[] = [];
+  let givens: ReturnType<typeof sectorGivens> = [];
 
-  expect(givens.length).toBeGreaterThan(0);
+  for (let r = 0; r < 26 && row < 0; r += 1) {
+    for (let c = 0; c < 26; c += 1) {
+      const sector = sectorCrop(fuji, 5, r, c);
+      const sectorGivensList = sectorGivens("fuji", 5, r, c);
+      const ink = sector
+        .flatMap((line) => [...line])
+        .filter((cell) => cell === "#").length;
+      if (sectorGivensList.length > 0 && ink <= 8) {
+        row = r;
+        col = c;
+        crop = sector;
+        givens = sectorGivensList;
+        break;
+      }
+    }
+  }
+
+  expect(row).toBeGreaterThanOrEqual(0);
 
   await page.goto("/mural/fuji/");
   await page.getByRole("button", { name: "5 × 5" }).click();
-  await page.locator('[data-mural-sector="4-4"]').click();
+  await page.locator(`[data-mural-sector="${row}-${col}"]`).click();
 
   for (const given of givens) {
     const cell = page.locator(`[data-sector-cell="${given.index}"]`);
