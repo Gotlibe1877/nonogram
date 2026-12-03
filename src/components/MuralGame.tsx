@@ -383,16 +383,23 @@ export function MuralGame({ mural }: { mural: Mural }) {
         </div>
       </div>
 
-      <div
-        className={
-          cols >= 32
-            ? "mural__map mural__map--dense mural__map--very-dense"
-            : cols >= 16
-              ? "mural__map mural__map--dense"
-              : "mural__map"
-        }
-        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
-      >
+      {cols >= 16 ? (
+        <p className="mural__map-hint">{t("mural.scrollHint")}</p>
+      ) : null}
+
+      <div className="mural__map-scroll">
+        <div
+          className={
+            cols >= 32
+              ? "mural__map mural__map--dense mural__map--very-dense"
+              : cols >= 16
+                ? "mural__map mural__map--dense"
+                : "mural__map"
+          }
+          style={{
+            gridTemplateColumns: `repeat(${cols}, minmax(var(--mural-tile-min, 0px), 1fr))`,
+          }}
+        >
         {sectors.flat().map((sector) => {
           const key = `${sector.row}-${sector.col}`;
           const number = numbering.get(key) ?? 0;
@@ -452,7 +459,8 @@ export function MuralGame({ mural }: { mural: Mural }) {
               <span className="mural-tile__num">{number}</span>
             </button>
           );
-        })}
+          })}
+        </div>
       </div>
 
       {done ? (

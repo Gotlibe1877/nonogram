@@ -182,6 +182,7 @@ const ru = {
   "mural.lead":
     "Одна картина, много секторов. Решайте по частям — прогресс общий для всех размеров.",
   "mural.mode": "Размер сектора",
+  "mural.scrollHint": "Карту можно прокручивать вбок",
   "mural.progress": "Собрано",
   "mural.of": "из",
   "mural.sectors": "секторов",
@@ -413,6 +414,7 @@ const en: Record<MessageKey, ReactNode> = {
   "mural.lead":
     "One picture, many sectors. Solve it piece by piece — progress is shared across sizes.",
   "mural.mode": "Sector size",
+  "mural.scrollHint": "Scroll the map sideways",
   "mural.progress": "Assembled",
   "mural.of": "of",
   "mural.sectors": "sectors",

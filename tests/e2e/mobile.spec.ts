@@ -96,3 +96,31 @@ test("320: плотная карта 200×200 влезает в оба режи�
   });
   expect(mapFits).toBe(true);
 });
+
+test("320: плотная карта прокручивается, плитка не мельче 18 px", async ({
+  page,
+}) => {
+  await page.goto("/mural/bouquet/");
+  await noOverflow(page);
+
+  const scroll = page.locator(".mural__map-scroll");
+  const hint = page.locator(".mural__map-hint");
+  const tileWidth = async () =>
+    page
+      .locator(".mural-tile")
+      .first()
+      .evaluate((element) => element.getBoundingClientRect().width);
+
+  await expect(hint).toBeVisible();
+  expect(await tileWidth()).toBeGreaterThanOrEqual(17.5);
+  expect(
+    await scroll.evaluate((element) => element.scrollWidth > element.clientWidth),
+  ).toBe(true);
+
+  await page.getByRole("button", { name: "5 × 5" }).click();
+  await noOverflow(page);
+  expect(await tileWidth()).toBeGreaterThanOrEqual(17.5);
+  expect(
+    await scroll.evaluate((element) => element.scrollWidth > element.clientWidth),
+  ).toBe(true);
+});

@@ -924,10 +924,19 @@
     }
     .mural__count { color: var(--muted); font-size: 12px; letter-spacing: 0.06em; }
 
+    .mural__map-scroll {
+      max-width: 720px; margin: 0 auto;
+      padding: 3px 4px 6px;
+      overflow-x: auto; overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
     .mural__map {
       display: grid; gap: 6px;
-      max-width: 720px; margin: 0 auto;
     }
+    .mural__map-hint { display: none; }
     /* На плотных картах (20+ столбцов) номера не помещаются в плитку. */
     .mural__map--very-dense .mural-tile__num { display: none; }
 
@@ -1124,7 +1133,13 @@
     .mural-soon span { font-size: 12.5px; }
 
     @media (max-width: 720px) {
+      .mural__map { --mural-tile-min: 18px; }
       .mural__map--dense .mural-tile__num { display: none; }
+      .mural__map-hint {
+        display: block;
+        max-width: 720px; margin: 0 auto 6px;
+        color: var(--muted); font-size: 11px; text-align: center;
+      }
       .mural__head { flex-direction: column; align-items: flex-start; gap: 18px; }
       .mural__progress { width: 100%; text-align: left; }
       .mural__map { gap: 4px; }
