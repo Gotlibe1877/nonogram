@@ -1,37 +1,33 @@
 "use client";
 
-import { DONATE_URL } from "@/lib/donate";
+import { useDonate } from "@/components/DonateProvider";
+import { donateEnabled } from "@/lib/donate";
 import { useI18n } from "@/lib/i18n";
 
 type Variant = "header" | "footer" | "about";
 
-type GoatCounter = {
-  count: (data: { path: string; title?: string; event?: boolean }) => void;
-};
-
-function trackDonate() {
-  const counter = (window as Window & { goatcounter?: GoatCounter })
-    .goatcounter;
-  counter?.count({ path: "donate/click", title: "Donate", event: true });
-}
-
-export function DonateLink({
+export function DonateButton({
   variant = "footer",
+  onBeforeOpen,
 }: {
   variant?: Variant;
+  onBeforeOpen?: () => void;
 }) {
   const { t } = useI18n();
+  const { openDonate } = useDonate();
 
-  if (!DONATE_URL) return null;
+  if (!donateEnabled) return null;
 
   return (
-    <a
+    <button
+      type="button"
       className={`donate-link donate-link--${variant}`}
-      href={DONATE_URL}
-      target="_blank"
-      rel="noopener noreferrer"
+      aria-haspopup="dialog"
       aria-label={t("donate.aria") as string}
-      onClick={trackDonate}
+      onClick={() => {
+        onBeforeOpen?.();
+        openDonate();
+      }}
     >
       {variant !== "footer" ? (
         <svg
@@ -50,6 +46,6 @@ export function DonateLink({
         </svg>
       ) : null}
       <span className="donate-link__label">{t("donate.label")}</span>
-    </a>
+    </button>
   );
 }

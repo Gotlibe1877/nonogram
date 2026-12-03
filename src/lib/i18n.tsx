@@ -232,9 +232,24 @@ const ru = {
   "about.signature": "Искренне ваш, Даньшин И. М.",
 
   "donate.label": "Поддержать",
-  "donate.aria": "Поддержать проект (откроется в новой вкладке)",
+  "donate.aria": "Открыть окно поддержки проекта",
   "donate.note":
     "Проект живёт на добровольные разовые донаты. Все картины и режимы остаются бесплатными.",
+  "donate.dialogTitle": "Поддержать проект",
+  "donate.dialogLead":
+    "Выберите удобный способ. Донат разовый, все картины и режимы остаются бесплатными.",
+  "donate.cardTab": "Картой / ЮMoney",
+  "donate.sbpTab": "СБП по QR",
+  "donate.cardLead":
+    "Перевод на визитку ЮMoney. Откроется в новой вкладке.",
+  "donate.cardAction": "Перейти к оплате",
+  "donate.sbpLead":
+    "Откройте приложение банка, выберите СБП и отсканируйте QR. Сумму можно указать любую.",
+  "donate.sbpStep1": "Откройте приложение банка.",
+  "donate.sbpStep2": "Выберите СБП и сканирование QR.",
+  "donate.sbpStep3": "Введите сумму и подтвердите перевод.",
+  "donate.sbpAlt": "QR-код для перевода по СБП",
+  "donate.close": "Закрыть",
 
   "quote": (
     <>
@@ -478,9 +493,24 @@ const en: Record<MessageKey, ReactNode> = {
   "about.signature": "Sincerely yours, I. M. Danshin",
 
   "donate.label": "Support",
-  "donate.aria": "Support the project (opens in a new tab)",
+  "donate.aria": "Open the project support window",
   "donate.note":
     "The project runs on voluntary one-time donations. Every picture and mode stays free.",
+  "donate.dialogTitle": "Support the project",
+  "donate.dialogLead":
+    "Choose a convenient method. Donations are one-time; every picture and mode stays free.",
+  "donate.cardTab": "Card / YooMoney",
+  "donate.sbpTab": "SBP QR",
+  "donate.cardLead":
+    "A transfer to the YooMoney card. It opens in a new tab.",
+  "donate.cardAction": "Go to payment",
+  "donate.sbpLead":
+    "Open your bank app, choose SBP and scan the QR. You can enter any amount.",
+  "donate.sbpStep1": "Open your bank app.",
+  "donate.sbpStep2": "Choose SBP and scan the QR.",
+  "donate.sbpStep3": "Enter the amount and confirm the transfer.",
+  "donate.sbpAlt": "QR code for an SBP transfer",
+  "donate.close": "Close",
 
   "quote": (
     <>

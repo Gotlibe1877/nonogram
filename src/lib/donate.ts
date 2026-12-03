@@ -21,4 +21,8 @@ export const DONATE_URL = sanitizeDonateUrl(
   process.env.NEXT_PUBLIC_DONATE_URL,
 );
 
-export const donateEnabled = DONATE_URL.length > 0;
+/** Статический QR СБП из банка. Лежит в public/donate/sbp-qr.png. */
+export const SBP_QR_IMAGE = "/donate/sbp-qr.png";
+export const sbpEnabled = true;
+
+export const donateEnabled = DONATE_URL.length > 0 || sbpEnabled;

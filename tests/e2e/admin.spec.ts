@@ -17,7 +17,7 @@ test("неверный пароль не открывает галерею", asy
   await page.goto("/admin/");
 
   await page.getByLabel("Пароль").fill("wrong");
-  await page.getByRole("button", { name: "Открыть" }).click();
+  await page.getByRole("button", { name: "Открыть", exact: true }).click();
 
   await expect(page.locator(".admin-gate__error")).toHaveText(
     "Неверный пароль.",

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAbout } from "@/components/AboutProvider";
-import { DonateLink } from "@/components/DonateLink";
+import { DonateButton } from "@/components/DonateButton";
 import { AVATAR_EVENT, avatarSrc, readAvatar } from "@/lib/avatars";
 import { withBase } from "@/lib/basePath";
 import { useI18n, type MessageKey } from "@/lib/i18n";
@@ -113,7 +113,7 @@ export function Header() {
             </svg>
           </button>
 
-          <DonateLink variant="header" />
+          <DonateButton variant="header" />
 
           <a
             className="icon-btn account-link"

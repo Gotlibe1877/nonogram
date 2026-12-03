@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { DonateLink } from "@/components/DonateLink";
+import { DonateButton } from "@/components/DonateButton";
 import { donateEnabled } from "@/lib/donate";
 import { useI18n } from "@/lib/i18n";
 
@@ -81,7 +81,7 @@ export function AboutDialog({
         {donateEnabled ? (
           <>
             <p className="about__donate">{t("donate.note")}</p>
-            <DonateLink variant="about" />
+            <DonateButton variant="about" onBeforeOpen={onClose} />
           </>
         ) : null}
 

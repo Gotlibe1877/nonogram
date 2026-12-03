@@ -1242,6 +1242,49 @@
       max-width: 40ch; margin: 0 auto 12px;
       color: var(--muted); font-size: 13px; line-height: 1.6;
     }
+    .donate__seal { background: var(--shu); }
+    .donate__lead {
+      max-width: 40ch; margin: 0 auto 14px;
+      color: var(--muted); font-size: 13px; line-height: 1.6;
+    }
+    .donate-tabs {
+      display: flex; gap: 4px; justify-content: center;
+      margin: 0 auto 18px; padding: 4px;
+      border: 1px solid var(--line); border-radius: 3px;
+      background: color-mix(in srgb, var(--washi-3) 55%, transparent);
+    }
+    .donate-tabs button {
+      flex: 1; padding: 8px 10px;
+      border: 0; border-radius: 2px;
+      background: transparent; color: var(--muted);
+      font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: background-color .18s ease, color .18s ease;
+    }
+    .donate-tabs button.is-active {
+      background: var(--sumi); color: var(--washi);
+    }
+    .donate-panel {
+      max-width: 40ch; margin: 0 auto;
+      color: var(--muted); font-size: 13px; line-height: 1.6;
+    }
+    .donate-panel p { margin: 0 0 14px; }
+    .donate-pay { display: inline-flex; }
+    .donate-qr {
+      display: block; width: min(240px, 100%); height: auto;
+      margin: 14px auto; padding: 8px;
+      background: #fff; border: 1px solid var(--line-strong);
+      image-rendering: pixelated;
+    }
+    .donate-steps {
+      margin: 0 auto; padding-left: 18px;
+      max-width: 32ch; text-align: left;
+      color: var(--muted); font-size: 12.5px; line-height: 1.6;
+    }
+    .donate-steps li + li { margin-top: 4px; }
+    .donate__note {
+      max-width: 40ch; margin: 18px auto 0;
+      color: var(--muted); font-size: 12px; line-height: 1.55;
+    }
     .about__mail {
       display: inline-block;
       padding: 9px 16px;
@@ -1436,7 +1479,8 @@
 
     .donate-link {
       display: inline-flex; align-items: center; gap: 7px;
-      white-space: nowrap;
+      white-space: nowrap; appearance: none;
+      background: transparent; font: inherit; cursor: pointer;
     }
     .donate-link__icon { flex: none; }
     .donate-link--header {

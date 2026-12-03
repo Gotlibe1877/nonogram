@@ -1,7 +1,7 @@
 "use client";
 
 import { useAbout } from "@/components/AboutProvider";
-import { DonateLink } from "@/components/DonateLink";
+import { DonateButton } from "@/components/DonateButton";
 import { withBase } from "@/lib/basePath";
 import { useI18n } from "@/lib/i18n";
 
@@ -36,7 +36,7 @@ export function Footer() {
           <button type="button" onClick={openAbout}>
             {t("nav.about")}
           </button>
-          <DonateLink variant="footer" />
+          <DonateButton variant="footer" />
           <a href={withBase("/")}>{t("footer.top")}</a>
         </div>
       </div>

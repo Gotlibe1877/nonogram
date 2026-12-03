@@ -2,43 +2,66 @@ import { expect, test } from "@playwright/test";
 
 const DONATE = "https://example.com/donate";
 
-test("донат есть в шапке, подвале и «О проекте»", async ({ page }) => {
+test("окно доната: карта и СБП", async ({ page }) => {
   await page.goto("/");
 
   const header = page.locator(".donate-link--header");
   await expect(header).toBeVisible();
-  await expect(header).toHaveAttribute("href", DONATE);
-  await expect(header).toHaveAttribute("target", "_blank");
-  await expect(header).toHaveAttribute("rel", /noopener/);
+  await expect(header).toHaveAttribute("aria-haspopup", "dialog");
+  await header.click();
 
-  const footer = page.locator(".site-footer .donate-link--footer");
-  await expect(footer).toHaveAttribute("href", DONATE);
+  const dialog = page.locator(".donate-overlay");
+  await expect(dialog).toBeVisible();
 
-  await page.getByRole("button", { name: "О проекте" }).first().click();
-  const about = page.locator(".about-overlay .donate-link--about");
-  await expect(about).toBeVisible();
-  await expect(about).toHaveAttribute("href", DONATE);
-  await expect(page.locator(".about__donate")).toContainText(
-    "добровольные разовые донаты",
+  const cardLink = dialog.getByRole("link", { name: "Перейти к оплате" });
+  await expect(cardLink).toHaveAttribute("href", DONATE);
+  await expect(cardLink).toHaveAttribute("target", "_blank");
+  await expect(cardLink).toHaveAttribute("rel", /noopener/);
+
+  await dialog.getByRole("tab", { name: "СБП по QR" }).click();
+  const qr = dialog.locator(".donate-qr");
+  await expect(qr).toBeVisible();
+  await expect(qr).toHaveAttribute("src", /\/donate\/sbp-qr\.png$/);
+  expect(
+    await qr.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+  ).toBeGreaterThan(0);
+  await expect(dialog.locator(".donate-steps")).toContainText(
+    "Откройте приложение банка",
   );
+
+  await dialog.getByRole("button", { name: "Закрыть" }).click();
+  await expect(dialog).toBeHidden();
 });
 
-test("донат открывается в новой вкладке", async ({ page, context }) => {
+test("донат открывается из подвала и «О проекте»", async ({ page }) => {
+  await page.goto("/");
+
+  await page.locator(".site-footer .donate-link--footer").click();
+  await expect(page.locator(".donate-overlay")).toBeVisible();
+  await page.locator(".donate-overlay").getByRole("button", { name: "Закрыть" }).click();
+
+  await page.getByRole("button", { name: "О проекте" }).first().click();
+  await page.locator(".about-overlay .donate-link--about").click();
+  await expect(page.locator(".donate-overlay")).toBeVisible();
+});
+
+test("карта открывается в новой вкладке", async ({ page, context }) => {
   await context.route("https://example.com/**", (route) =>
     route.fulfill({ status: 200, contentType: "text/html", body: "ok" }),
   );
   await page.goto("/");
+  await page.locator(".donate-link--header").click();
 
   const [popup] = await Promise.all([
     page.waitForEvent("popup"),
-    page.locator(".donate-link--header").click(),
+    page.getByRole("link", { name: "Перейти к оплате" }).click(),
   ]);
 
   await expect(popup).toHaveURL(DONATE);
   await popup.close();
 });
 
-test("320: шапка с донатом помещается", async ({ browser }) => {
+test("320: окно доната и QR помещаются", async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 320, height: 800 },
   });
@@ -54,6 +77,16 @@ test("320: шапка с донатом помещается", async ({ browser 
   await expect(
     page.locator(".donate-link--header .donate-link__label"),
   ).toBeHidden();
+
+  await page.locator(".donate-link--header").click();
+  await page.getByRole("tab", { name: "СБП по QR" }).click();
+  await expect(page.locator(".donate-qr")).toBeVisible();
+  const dialogFits = await page.evaluate(() => {
+    const card = document.querySelector(".donate__card")!;
+    const rect = card.getBoundingClientRect();
+    return rect.left >= 0 && rect.right <= document.documentElement.clientWidth;
+  });
+  expect(dialogFits).toBe(true);
 
   await context.close();
 });
