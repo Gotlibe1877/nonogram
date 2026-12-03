@@ -175,6 +175,10 @@ const ru = {
   "puzzle.tip":
     "Тяните мышью или пальцем, чтобы закрасить несколько клеток. Правый клик ставит крестик; с клавиатуры работают стрелки, пробел и X.",
 
+  "notFound.eyebrow": "Путь не найден",
+  "notFound.title": "Страница не найдена",
+  "notFound.lead": "Такой картины здесь нет. Возможно, она ещё не написана.",
+  "notFound.back": "На главную",
   "rating.label": "Нравится",
   "rating.none": "Без оценки",
   "mural.eyebrow": "Большая картина",
@@ -407,6 +411,10 @@ const en: Record<MessageKey, ReactNode> = {
   "puzzle.tip":
     "Drag with the mouse or a finger to fill several cells. Right click marks a cross; the keyboard uses arrows, Space and X.",
 
+  "notFound.eyebrow": "Path not found",
+  "notFound.title": "Page not found",
+  "notFound.lead": "There is no such picture here. Maybe it has not been painted yet.",
+  "notFound.back": "Back home",
   "rating.label": "Like",
   "rating.none": "Not rated",
   "mural.eyebrow": "Large picture",

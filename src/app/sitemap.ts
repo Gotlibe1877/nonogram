@@ -1,0 +1,31 @@
+import type { MetadataRoute } from "next";
+import { murals } from "@/lib/murals";
+import { puzzles } from "@/lib/puzzles";
+import { absoluteUrl } from "@/lib/seo";
+
+export const dynamic = "force-static";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+
+  return [
+    {
+      url: absoluteUrl("/"),
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    ...murals.map((mural) => ({
+      url: absoluteUrl(`/mural/${mural.id}/`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...puzzles.map((puzzle) => ({
+      url: absoluteUrl(`/puzzle/${puzzle.id}/`),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ];
+}

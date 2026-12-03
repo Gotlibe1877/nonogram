@@ -81,6 +81,13 @@ npm run build
 
 Для Pages используется префикс `/nonogram` (`NEXT_PUBLIC_BASE_PATH`): сайт живёт по адресу `https://gotlibe1877.github.io/nonogram/`. Локально префикс пустой, поэтому `npm run dev` открывается в корне `localhost:3000`.
 
+## SEO и аналитика
+
+- `sitemap.xml` собирается из главной, муралов и обучающих головоломок; `robots.txt` ссылается на него и закрывает `/admin/` и `/account/`.
+- У главной и страниц есть canonical, Open Graph и Twitter-карточка; `public/og.jpg` — картинка 1200×630.
+- Ошибки отдают кастомную `404.html` с возвратом на главную.
+- Аналитика — GoatCounter, без куки. Она включается переменной `NEXT_PUBLIC_GOATCOUNTER_CODE` (поддомен сайта в GoatCounter): в GitHub → Settings → Secrets and variables → Actions → Variables, либо в локальном `.env.local`. Без переменной скрипт не загружается.
+
 ## Тесты
 
 ```bash

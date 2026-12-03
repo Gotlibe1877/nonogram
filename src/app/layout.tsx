@@ -2,23 +2,45 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/Providers";
 import { withBase } from "@/lib/basePath";
+import { absoluteUrl, SITE_URL } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
+import { Analytics } from "@/components/Analytics";
 import "./fonts.css";
 import "./globals.css";
 
+const title = "Нонограм — тушь, клетка и тишина";
+const description =
+  "Японские кроссворды в эстетике средневековой Японии: рисовая бумага, тушь и картина, которая проступает шаг за шагом.";
+
 export const metadata: Metadata = {
-  title: "Нонограм — тушь, клетка и тишина",
-  description:
-    "Японские кроссворды в эстетике средневековой Японии: рисовая бумага, тушь и картина, которая проступает шаг за шагом.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  alternates: { canonical: absoluteUrl("/") },
   icons: { icon: withBase("/favicon.svg") },
   openGraph: {
-    title: "Нонограм — тушь, клетка и тишина",
-    description:
-      "Японские кроссворды в эстетике средневековой Японии: рисовая бумага, тушь и картина, которая проступает шаг за шагом.",
+    title,
+    description,
+    url: absoluteUrl("/"),
+    siteName: "Нонограм",
     type: "website",
     locale: "ru_RU",
+    images: [
+      {
+        url: absoluteUrl("/og.jpg"),
+        width: 1200,
+        height: 630,
+        alt: "Нонограм — японские кроссворды: гейша и самурай на фоне пагоды и сакуры.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [absoluteUrl("/og.jpg")],
   },
 };
 
@@ -45,6 +67,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="top">{children}</main>
           <Footer />
           <RevealObserver />
+          <Analytics />
         </Providers>
       </body>
     </html>
