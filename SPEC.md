@@ -68,8 +68,11 @@
 type Mural = {
   id: string;
   ru: string; en: string; jp: string; seal: string;
-  size: number;              // сторона квадрата
+  width: number; height: number;
   sectorSizes: number[];     // [5, 10] или [5]
+  portrait: boolean;
+  signature: string;         // подпись решения для прогресса
+  artVersion: number;
   solution: string[];        // строки из "#" и "."
 };
 
@@ -78,9 +81,12 @@ type Sector = {
   crop: string[];
   clues: { rows: number[][]; cols: number[][] };
   hasInk: boolean;
-  solved: boolean;
+  solved: boolean;           // по подсказкам, не по эталону
+  givens: MuralGiven[];      // пусто, пока фиксы отключены
 };
 ```
+
+Фиксы живут в `src/lib/mural-givens.ts`. Флаг `MURAL_GIVENS_ENABLED` сейчас `false`: игра использует `gameSectorGivens` / `gameWholeGivens`, которые возвращают пустой список. Исходные `sectorGivens` / `wholeGivens` остаются для диагностики и резерва.
 
 ### Добавление картины
 
