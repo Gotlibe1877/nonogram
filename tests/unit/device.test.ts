@@ -66,14 +66,15 @@ describe("определение устройства", () => {
     expect(classifyDevice(desktop)).toBe("desktop");
   });
 
-  it("ноутбук с тачскрином и точным указателем — компьютер", () => {
+  it("ноутбук с тачскрином — компьютер даже при coarse-указателе", () => {
     expect(
       classifyDevice({
         ...desktop,
         userAgent:
           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
         maxTouchPoints: 10,
-        coarsePointer: false,
+        coarsePointer: true,
+        viewportWidth: 900,
       }),
     ).toBe("desktop");
   });
@@ -82,6 +83,8 @@ describe("определение устройства", () => {
     expect(
       classifyDevice({
         ...desktop,
+        userAgent:
+          "Mozilla/5.0 (Unknown; Touch) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
         maxTouchPoints: 5,
         screenWidth: 600,
         screenHeight: 900,

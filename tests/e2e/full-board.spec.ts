@@ -66,3 +66,19 @@ test("планшет 1024: «Целиком» есть", async ({ browser }) => 
   await expect(page.locator("[data-full-cell]")).toHaveCount(2500);
   await context.close();
 });
+
+test("компьютер с тачскрином: «Целиком» есть в окне 900", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 900, height: 900 },
+    userAgent:
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    hasTouch: true,
+  });
+  const page = await context.newPage();
+
+  await page.goto("/mural/wave/");
+  await expect(page.getByRole("button", { name: "Целиком" })).toBeVisible();
+  await context.close();
+});

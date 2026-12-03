@@ -38,7 +38,7 @@ npm run stats         # статистика для админки (входит
   Если Chrome нет — `npx playwright install chromium` и заменить `channel` на `chromium` в `playwright.config.ts`.
 - E2E поднимает собственную статическую сборку на `127.0.0.1:4176`, твой сервер на 4174 не затрагивается.
 
-Сейчас: 128 юнит-тестов и 44 e2e-сценария; `check:murals --strict` и `check:art` в pre-push/CI.
+Сейчас: 128 юнит-тестов и 45 e2e-сценариев; `check:murals --strict` и `check:art` в pre-push/CI.
 
 ## Чего пока нет
 

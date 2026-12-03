@@ -32,13 +32,15 @@ export function classifyDevice(input: DeviceInput): DeviceClass {
     (android && !/Mobile/i.test(ua));
 
   const smallScreen = Math.min(input.screenWidth, input.screenHeight) < 768;
+  const desktopOs = /Windows|Macintosh|Linux|CrOS/i.test(ua);
 
-  if (!tabletUa && (mobileUa || (touch && input.coarsePointer && smallScreen))) {
+  if (mobileUa) return "phone";
+  if (tabletUa) return "tablet";
+
+  // Тачскрин на Windows/Mac/Linux — это компьютер, даже если указатель
+  // определяется как coarse: иначе ноутбук с тачем теряет «Целиком».
+  if (touch && input.coarsePointer && smallScreen && !desktopOs) {
     return "phone";
-  }
-
-  if (tabletUa || (touch && input.coarsePointer)) {
-    return "tablet";
   }
 
   return "desktop";
