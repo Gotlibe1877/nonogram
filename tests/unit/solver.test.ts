@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { getMural, sectorCrop } from "@/lib/murals";
 import { cluesFromRows, solve } from "@/lib/solver";
 
 describe("решатель нонограмм", () => {
@@ -57,8 +56,7 @@ describe("решатель нонограмм", () => {
   });
 
   it("считает локальные подсказки сектора", () => {
-    const mural = getMural("fuji")!;
-    const crop = sectorCrop(mural, 5, 1, 0);
+    const crop = ["....#", ".....", ".....", ".....", "....."];
 
     expect(cluesFromRows(crop)).toEqual({
       rows: [[1], [0], [0], [0], [0]],
@@ -66,9 +64,9 @@ describe("решатель нонограмм", () => {
     });
   });
 
-  it("реальный сектор решается однозначно", () => {
-    const mural = getMural("fuji")!;
-    const result = solve(cluesFromRows(sectorCrop(mural, 5, 1, 0)));
+  it("сектор с одной клеткой решается однозначно", () => {
+    const crop = ["....#", ".....", ".....", ".....", "....."];
+    const result = solve(cluesFromRows(crop));
 
     expect(result.count).toBe(1);
     expect(result.solution?.[0][4]).toBe(1);

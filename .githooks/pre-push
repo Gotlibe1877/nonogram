@@ -23,6 +23,9 @@ npm run typecheck || exit 1
 echo "pre-push: юнит-тесты..."
 npm test || exit 1
 
+echo "pre-push: качество картинок..."
+npm run check:art || exit 1
+
 echo "pre-push: ок."
 echo "После пуша проверьте Deploy to GitHub Pages:"
 echo "https://github.com/Gotlibe1877/nonogram/actions"

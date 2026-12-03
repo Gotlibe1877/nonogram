@@ -11,6 +11,8 @@ export type Mural = {
   width: number;
   height: number;
   sectorSizes: number[];
+  /** Портрет: для него допускается тушь до 60%. */
+  portrait: boolean;
   /** Хеш решения: прогресс от другой картинки не подходит. */
   signature: string;
   /** Версия рисунка для прогресса, сохранённого до появления подписи. */

@@ -115,6 +115,7 @@ for (const id of entries) {
     `${id}: ${width}×${height}${padded}, туши ${((ink / (width * height)) * 100).toFixed(1)}%; ${stats}`,
   );
 
+  const portrait = meta.portrait === true;
   const artVersion =
     Number.isInteger(meta.art) && meta.art > 0 ? meta.art : 1;
   const signature = createHash("sha256")
@@ -131,6 +132,7 @@ for (const id of entries) {
     width,
     height,
     sectorSizes,
+    portrait,
     signature,
     artVersion,
     solution: rows,
@@ -149,6 +151,7 @@ const body = murals
     width: ${mural.width},
     height: ${mural.height},
     sectorSizes: [${mural.sectorSizes.join(", ")}],
+    portrait: ${mural.portrait},
     signature: ${JSON.stringify(mural.signature)},
     artVersion: ${mural.artVersion},
     solution: [

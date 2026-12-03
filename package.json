@@ -16,6 +16,7 @@
     "stats": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/make-stats.mjs",
     "variants": "python3 scripts/make-variants.py",
     "check:murals": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-murals.mjs",
+    "check:art": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-art.mjs",
     "givens": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/find-givens.mjs",
     "hooks": "git config core.hooksPath .githooks"
   },

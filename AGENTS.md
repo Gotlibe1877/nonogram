@@ -13,7 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Актуальный план работ — `ROADMAP.md`: при закрытии пункта отмечать его там.
 - Любое изменение вносится и локально, и в Git: правка → проверка → коммит → пуш в `main`.
 - Незакоммиченных изменений в конце задачи не остаётся.
-- Перед коммитом: `npm run typecheck` и `npm test`; для интерфейсных правок — `npm run test:e2e`.
+- Перед коммитом: `npm run typecheck`, `npm test` и `npm run check:art`; для интерфейсных правок — `npm run test:e2e`.
 - Пуш в `main` автоматически публикует сайт на GitHub Pages. После пуша проверить зелёный workflow `Deploy to GitHub Pages`.
 - Не коммитить: `.env*`, `.vercel`, `out/`, `.next/`, `node_modules/`.
 - Не делать force-push в `main`.
