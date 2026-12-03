@@ -1238,6 +1238,10 @@
       color: var(--sumi-soft);
       font-family: var(--serif); font-style: italic; font-size: 14px;
     }
+    .about__donate {
+      max-width: 40ch; margin: 0 auto 12px;
+      color: var(--muted); font-size: 13px; line-height: 1.6;
+    }
     .about__mail {
       display: inline-block;
       padding: 9px 16px;
@@ -1429,9 +1433,47 @@
     }
     .account-link__label { line-height: 1; }
     .account-link:hover { border-color: var(--line-strong); color: var(--sumi); }
+
+    .donate-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      white-space: nowrap;
+    }
+    .donate-link__icon { flex: none; }
+    .donate-link--header {
+      height: 38px; padding: 0 13px 0 11px;
+      border: 1px solid color-mix(in srgb, var(--shu) 38%, var(--line));
+      border-radius: 999px;
+      color: var(--shu); font-size: 12.5px; font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: border-color .18s ease, background-color .18s ease,
+        transform .18s ease;
+    }
+    .donate-link--header:hover {
+      border-color: var(--shu);
+      background: color-mix(in srgb, var(--shu) 6%, transparent);
+      transform: translateY(-1px);
+    }
+    .donate-link--footer { justify-content: flex-start; }
+    .donate-link--about {
+      display: inline-flex; padding: 9px 16px;
+      border: 1px solid var(--line-strong); border-radius: 2px;
+      color: var(--shu); font-size: 13px; letter-spacing: 0.04em;
+      transition: border-color .18s ease, background-color .18s ease;
+    }
+    .donate-link--about:hover {
+      border-color: var(--shu);
+      background: color-mix(in srgb, var(--shu) 6%, transparent);
+    }
     @media (max-width: 720px) {
+      .site-header__inner { gap: 8px; }
+      .header-actions { gap: 4px; }
       .account-link { width: 38px; padding: 0; border-radius: 50%; }
       .account-link__label { display: none; }
+      .donate-link--header {
+        width: 38px; padding: 0; border-radius: 50%;
+        justify-content: center;
+      }
+      .donate-link--header .donate-link__label { display: none; }
     }
 
     @media (max-width: 900px) {
@@ -1455,9 +1497,14 @@
       .brand__name { font-size: 16px; }
       .icon-btn { width: 34px; height: 34px; }
       .account-link { width: 34px; padding: 0; }
+      .donate-link--header { width: 34px; height: 34px; }
       .header-actions { gap: 4px; }
       .lang button { padding: 5px 6px; }
       .mural-card__title { font-size: 16px; }
+    }
+    @media (max-width: 340px) {
+      .brand__text { display: none; }
+      .site-header__inner { gap: 6px; }
     }
 
     /* ---------------- full mural board ---------------- */

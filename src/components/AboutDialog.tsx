@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { DonateLink } from "@/components/DonateLink";
+import { donateEnabled } from "@/lib/donate";
 import { useI18n } from "@/lib/i18n";
 
 const EMAIL = "japcross@mail.ru";
@@ -75,6 +77,13 @@ export function AboutDialog({
 
         <p className="about__text">{t("about.text")}</p>
         <p className="about__signature">{t("about.signature")}</p>
+
+        {donateEnabled ? (
+          <>
+            <p className="about__donate">{t("donate.note")}</p>
+            <DonateLink variant="about" />
+          </>
+        ) : null}
 
         <a className="about__mail" href={`mailto:${EMAIL}`}>
           {EMAIL}

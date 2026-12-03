@@ -231,6 +231,11 @@ const ru = {
     "Меня зовут Даньшин Илья. Я люблю японские кроссворды (нонограммы) и в этом проекте хочу объединить любителей этого хобби.",
   "about.signature": "Искренне ваш, Даньшин И. М.",
 
+  "donate.label": "Поддержать",
+  "donate.aria": "Поддержать проект (откроется в новой вкладке)",
+  "donate.note":
+    "Проект живёт на добровольные разовые донаты. Все картины и режимы остаются бесплатными.",
+
   "quote": (
     <>
       Пустая клетка — <span>тоже часть картины.</span>
@@ -471,6 +476,11 @@ const en: Record<MessageKey, ReactNode> = {
   "about.text":
     "My name is Ilya Danshin. I love Japanese crosswords (nonograms), and in this project I want to bring together fans of this hobby.",
   "about.signature": "Sincerely yours, I. M. Danshin",
+
+  "donate.label": "Support",
+  "donate.aria": "Support the project (opens in a new tab)",
+  "donate.note":
+    "The project runs on voluntary one-time donations. Every picture and mode stays free.",
 
   "quote": (
     <>

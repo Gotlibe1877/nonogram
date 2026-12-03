@@ -1,0 +1,24 @@
+/**
+ * Ссылка на разовый донат. Платёжную страницу обслуживает ЮMoney или Т-Банк:
+ * сайт только открывает её, карты и платёжные данные не проходят через нас.
+ *
+ * Пустая или невалидная ссылка скрывает кнопки донатов.
+ */
+export function sanitizeDonateUrl(value: string | undefined): string {
+  const raw = value?.trim() ?? "";
+  if (!raw) return "";
+
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+    return url.toString();
+  } catch {
+    return "";
+  }
+}
+
+export const DONATE_URL = sanitizeDonateUrl(
+  process.env.NEXT_PUBLIC_DONATE_URL,
+);
+
+export const donateEnabled = DONATE_URL.length > 0;

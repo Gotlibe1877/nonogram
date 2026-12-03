@@ -8,11 +8,11 @@ function solvedCells() {
   );
 }
 
-test("200×200: название скрыто по-японски и нет полной доски", async ({ page }) => {
+test("200×200: название скрыто по-японски и есть полная доска", async ({ page }) => {
   await page.goto("/mural/portrait/");
 
   await expect(page.locator("h1")).toContainText("エフゲニー・レオーノフ");
-  await expect(page.getByRole("button", { name: "Целиком" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Целиком" })).toBeVisible();
   await expect(page.getByRole("button", { name: "10 × 10" })).toBeVisible();
   await expect(page.getByRole("button", { name: "5 × 5" })).toBeVisible();
 });
