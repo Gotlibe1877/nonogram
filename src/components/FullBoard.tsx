@@ -11,7 +11,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { HintTimer } from "@/components/HintTimer";
-import { isLineDone, wrongCells, type Cell } from "@/lib/game";
+import { isLineDone, type Cell } from "@/lib/game";
 import { HINT_LIMIT, type HintState } from "@/lib/hints";
 import { useI18n } from "@/lib/i18n";
 import { findMuralHintCell } from "@/lib/mural-hints";
@@ -45,7 +45,6 @@ export function FullBoard({
   const height = mural.height;
 
   const [tool, setTool] = useState<Tool>("fill");
-  const [showMistakes, setShowMistakes] = useState(false);
   const [historySize, setHistorySize] = useState(0);
 
   const history = useRef<Array<Array<{ index: number; prev: Cell }>>>([]);
@@ -64,10 +63,6 @@ export function FullBoard({
 
   const solved = isMuralSolved(mural, cells);
   const full = cells.every((cell) => cell !== 0);
-  const mistakes = useMemo(
-    () => (showMistakes ? wrongCells(cells, mural.solution) : []),
-    [showMistakes, cells, mural.solution],
-  );
 
   const doneRows = useMemo(
     () =>
@@ -433,9 +428,6 @@ export function FullBoard({
                   if (value === 1) classes.push("is-on");
                   if (value === 2) classes.push("is-cross");
                   if (given !== undefined) classes.push("is-given");
-                  if (showMistakes && mistakes.includes(index)) {
-                    classes.push("is-wrong");
-                  }
                   if (col === 0) classes.push("is-first-col");
                   if (row === 0) classes.push("is-first-row");
                   if ((col + 1) % 5 === 0 && col < width - 1) {
@@ -487,18 +479,7 @@ export function FullBoard({
 
         {!solved && full ? (
           <div className="puzzle__error" role="status">
-            <span>
-              {showMistakes ? t("puzzle.error.hint") : t("mural.fullError")}
-            </span>
-            {showMistakes ? null : (
-              <button
-                type="button"
-                className="tool-btn"
-                onClick={() => setShowMistakes(true)}
-              >
-                {t("puzzle.error.show")}
-              </button>
-            )}
+            <span>{t("mural.fullError")}</span>
           </div>
         ) : null}
       </div>

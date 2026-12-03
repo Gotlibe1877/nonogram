@@ -44,16 +44,15 @@ function findSimpleSector(): SimpleSector {
   throw new Error("нет простого сектора 5×5");
 }
 
-/** Первый 5×5 с фиксами — для проверки золотых клеток. */
-function findFixedSector() {
+/** Первый 5×5 с фиксами в резерве — для проверки, что в игре их нет. */
+function findAmbiguousSector() {
   for (const mural of murals) {
     for (let row = 0; row < mural.height / 5; row += 1) {
       for (let col = 0; col < mural.width / 5; col += 1) {
-        const givens = sectorGivens(mural.id, 5, row, col);
-        if (givens.length === 0) continue;
+        if (sectorGivens(mural.id, 5, row, col).length === 0) continue;
 
         const crop = sectorCrop(mural, 5, row, col);
-        if (inkCount(crop) <= 8) return { mural, row, col, crop, givens };
+        if (inkCount(crop) <= 8) return { mural, row, col, crop };
       }
     }
   }
@@ -179,28 +178,25 @@ test("собранная картина открывается в просмот
   await expect(viewer).toBeHidden();
 });
 
-test("неоднозначный сектор содержит заблокированный фикс", async ({ page }) => {
-  const { mural, row, col, crop, givens } = findFixedSector();
+test("неоднозначный сектор не показывает фиксы и решается по подсказкам", async ({
+  page,
+}) => {
+  const { mural, row, col, crop } = findAmbiguousSector();
 
   await page.goto(`/mural/${mural.id}/`);
   await page.getByRole("button", { name: "5 × 5" }).click();
   await page.locator(`[data-mural-sector="${row}-${col}"]`).click();
 
-  for (const given of givens) {
-    const cell = page.locator(`[data-sector-cell="${given.index}"]`);
-    await expect(cell).toHaveClass(/is-given/);
-    await expect(cell).toBeDisabled();
-  }
+  await expect(page.locator(".is-given")).toHaveCount(0);
 
-  const fixed = new Set(givens.map((given) => given.index));
-  const ink = crop
-    .flatMap((line, y) =>
-      [...line].map((cell, x) => (cell === "#" ? y * 5 + x : -1)),
-    )
-    .filter((index) => index >= 0 && !fixed.has(index));
+  const ink = crop.flatMap((line, y) =>
+    [...line].map((cell, x) => (cell === "#" ? y * 5 + x : -1)),
+  );
 
   for (const index of ink) {
-    await page.locator(`[data-sector-cell="${index}"]`).click();
+    if (index >= 0) {
+      await page.locator(`[data-sector-cell="${index}"]`).click();
+    }
   }
 
   await expect(page.locator(".sector-done")).toBeVisible();

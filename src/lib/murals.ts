@@ -1,6 +1,6 @@
 import { isLineDone, runsOf, type Cell } from "@/lib/game";
 import { generatedMurals } from "@/lib/murals.generated";
-import { sectorGivens, type MuralGiven } from "@/lib/mural-givens";
+import { gameSectorGivens, type MuralGiven } from "@/lib/mural-givens";
 
 export type Mural = {
   id: string;
@@ -72,14 +72,15 @@ export function buildSectors(
   return Array.from({ length: rowsCount }, (_, row) =>
     Array.from({ length: colsCount }, (_, col) => {
       const crop = sectorCrop(mural, sectorSize, row, col);
+      const clues = cluesFor(crop);
       return {
         row,
         col,
         crop,
-        clues: cluesFor(crop),
+        clues,
         hasInk: crop.some((line) => line.includes("#")),
-        solved: isSectorSolved(mural, sectorSize, row, col, cells),
-        givens: sectorGivens(mural.id, sectorSize, row, col),
+        solved: isSectorSolved(mural, sectorSize, row, col, cells, clues),
+        givens: gameSectorGivens(mural.id, sectorSize, row, col),
       };
     }),
   );
@@ -91,36 +92,47 @@ export function isSectorSolved(
   row: number,
   col: number,
   cells: Cell[],
+  sectorClues?: { rows: number[][]; cols: number[][] },
 ): boolean {
   const top = row * sectorSize;
   const left = col * sectorSize;
+  const clues = sectorClues ?? cluesFor(sectorCrop(mural, sectorSize, row, col));
 
   for (let r = 0; r < sectorSize; r += 1) {
-    for (let c = 0; c < sectorSize; c += 1) {
-      const needInk = mural.solution[top + r][left + c] === "#";
-      const cell = cells[(top + r) * mural.width + left + c];
-      if (needInk && cell !== 1) return false;
-      if (!needInk && cell === 1) return false;
-    }
+    const filled = Array.from(
+      { length: sectorSize },
+      (_, c) => cells[(top + r) * mural.width + left + c] === 1,
+    );
+    if (!isLineDone(filled, clues.rows[r])) return false;
+  }
+
+  for (let c = 0; c < sectorSize; c += 1) {
+    const filled = Array.from(
+      { length: sectorSize },
+      (_, r) => cells[(top + r) * mural.width + left + c] === 1,
+    );
+    if (!isLineDone(filled, clues.cols[c])) return false;
   }
 
   return true;
 }
 
+/** Победа в мурале — по подсказкам, а не по одной эталонной картине. */
 export function isMuralSolved(mural: Mural, cells: Cell[]): boolean {
-  for (let index = 0; index < cells.length; index += 1) {
-    const row = Math.floor(index / mural.width);
-    const col = index % mural.width;
-    const needInk = mural.solution[row][col] === "#";
-    if (needInk && cells[index] !== 1) return false;
-    if (!needInk && cells[index] === 1) return false;
-  }
-  return true;
+  return isWholeCluesSolved(mural, cells);
 }
+
+const wholeCluesCache = new WeakMap<
+  Mural,
+  { rows: number[][]; cols: number[][] }
+>();
 
 /** Подсказки всей картины; картина может быть прямоугольной. */
 export function wholeClues(mural: Mural) {
-  return {
+  const cached = wholeCluesCache.get(mural);
+  if (cached) return cached;
+
+  const clues = {
     rows: mural.solution.map((line) =>
       runsOf([...line].map((cell) => cell === "#")),
     ),
@@ -128,6 +140,8 @@ export function wholeClues(mural: Mural) {
       runsOf(mural.solution.map((line) => line[col] === "#")),
     ),
   };
+  wholeCluesCache.set(mural, clues);
+  return clues;
 }
 
 /**

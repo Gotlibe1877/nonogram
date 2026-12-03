@@ -33,7 +33,7 @@ import {
   sectorTotals,
   type Mural,
 } from "@/lib/murals";
-import { sectorGivens, wholeGivens } from "@/lib/mural-givens";
+import { gameSectorGivens, gameWholeGivens } from "@/lib/mural-givens";
 import { muralProgressPayload, parseMuralProgress } from "@/lib/mural-progress";
 import {
   canUseFullBoard,
@@ -227,7 +227,11 @@ export function MuralGame({ mural }: { mural: Mural }) {
   const name = locale === "ru" ? mural.ru : mural.en;
   const title = done ? name : mural.jp;
   const ink = useMemo(() => inkProgress(mural, cells), [mural, cells]);
-  const percent = ink.total === 0 ? 0 : (ink.done / ink.total) * 100;
+  const percent = done
+    ? 100
+    : ink.total === 0
+      ? 0
+      : (ink.done / ink.total) * 100;
   const percentLabel =
     percent > 0 && percent < 10
       ? percent.toFixed(1)
@@ -246,7 +250,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
   }, [active, viewerOpen]);
 
   const openFull = () => {
-    const givens = wholeGivens(mural.id);
+    const givens = gameWholeGivens(mural.id);
 
     if (givens.length > 0) {
       setCells((prev) => {
@@ -269,7 +273,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
   };
 
   const openSector = (row: number, col: number) => {
-    const givens = sectorGivens(mural.id, sectorSize, row, col);
+    const givens = gameSectorGivens(mural.id, sectorSize, row, col);
     setFullOpen(false);
 
     if (givens.length > 0) {
@@ -531,7 +535,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
               <CanvasFullBoard
                 mural={mural}
                 cells={cells}
-                givens={wholeGivens(mural.id)}
+                givens={gameWholeGivens(mural.id)}
                 hints={hintState}
                 onSet={setCell}
                 onUseHint={useMuralHint}
@@ -550,7 +554,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
               <FullBoard
                 mural={mural}
                 cells={cells}
-                givens={wholeGivens(mural.id)}
+                givens={gameWholeGivens(mural.id)}
                 hints={hintState}
                 onSet={setCell}
                 onUseHint={useMuralHint}

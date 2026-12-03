@@ -2,7 +2,10 @@ import { readFile } from "node:fs/promises";
 import { PNG } from "pngjs";
 import { generatedMurals } from "../src/lib/murals.generated.ts";
 import { generatedMuralStats } from "../src/lib/mural-stats.generated.ts";
-import { sectorGivensMap } from "../src/lib/mural-givens.ts";
+import {
+  MURAL_GIVENS_ENABLED,
+  sectorGivensMap,
+} from "../src/lib/mural-givens.ts";
 
 const INK_MIN = 45;
 const INK_MAX = 55;
@@ -88,28 +91,31 @@ for (const mural of generatedMurals) {
     add("size-step", `размер ${mural.width}×${mural.height} не кратен 5`);
   }
 
-  for (const size of mural.sectorSizes) {
-    const mode = stats.modes.find((item) => item.size === size);
-    const sectorMap = sectorGivensMap[mural.id]?.[size] ?? {};
-    const entries = Object.values(sectorMap);
-    const max = entries.reduce((value, list) => Math.max(value, list.length), 0);
-    const share = mode.playable > 0 ? (entries.length / mode.playable) * 100 : 0;
+  if (MURAL_GIVENS_ENABLED) {
+    for (const size of mural.sectorSizes) {
+      const mode = stats.modes.find((item) => item.size === size);
+      const sectorMap = sectorGivensMap[mural.id]?.[size] ?? {};
+      const entries = Object.values(sectorMap);
+      const max = entries.reduce((value, list) => Math.max(value, list.length), 0);
+      const share =
+        mode.playable > 0 ? (entries.length / mode.playable) * 100 : 0;
 
-    if (max > FIX_MAX[size]) {
-      add(
-        `fixes-${size}`,
-        `${size}×${size}: ${max} фиксов в секторе — больше ${FIX_MAX[size]}`,
+      if (max > FIX_MAX[size]) {
+        add(
+          `fixes-${size}`,
+          `${size}×${size}: ${max} фиксов в секторе — больше ${FIX_MAX[size]}`,
+        );
+      }
+      const allowedFixed = Math.max(
+        Math.ceil(mode.playable * (FIX_SHARE_MAX / 100)),
+        mode.playable < 30 ? 3 : 0,
       );
-    }
-    const allowedFixed = Math.max(
-      Math.ceil(mode.playable * (FIX_SHARE_MAX / 100)),
-      mode.playable < 30 ? 3 : 0,
-    );
-    if (entries.length > allowedFixed) {
-      add(
-        `fix-share-${size}`,
-        `${size}×${size}: ${share.toFixed(1)}% секторов с фиксами — больше ${FIX_SHARE_MAX}% (или 3 для малых режимов)`,
-      );
+      if (entries.length > allowedFixed) {
+        add(
+          `fix-share-${size}`,
+          `${size}×${size}: ${share.toFixed(1)}% секторов с фиксами — больше ${FIX_SHARE_MAX}% (или 3 для малых режимов)`,
+        );
+      }
     }
   }
 

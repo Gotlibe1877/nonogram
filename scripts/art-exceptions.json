@@ -1,37 +1,37 @@
 {
   "bouquet": {
     "signature": "45b48863d7dde89d",
-    "allow": ["ink-low"],
+    "allow": [
+      "ink-low"
+    ],
     "reason": "Линейная графика; 35,9% туши ниже нормы, пересборка отложена."
   },
   "car": {
     "signature": "4b1d3f9f9175e39f",
-    "allow": ["ink-low"],
+    "allow": [
+      "ink-low"
+    ],
     "reason": "44,4% — на границе, оставлено как исключение."
   },
   "castle": {
     "signature": "9d6a9669ad5c84ad",
-    "allow": ["ink-low"],
+    "allow": [
+      "ink-low"
+    ],
     "reason": "42,1% — светлая линейная графика, пересборка отложена."
   },
   "dog": {
     "signature": "2f153c96212b68db",
-    "allow": ["ink-low", "fixes-5"],
-    "reason": "44,9% туши и до 4 фиксов в секторе 5×5."
+    "allow": [
+      "ink-low"
+    ],
+    "reason": "44,9% туши ниже нормы; фиксы отключены в игре."
   },
   "geisha": {
     "signature": "9982001821d4a5ca",
-    "allow": ["fixes-5", "fixes-10", "fix-share-10", "noise-mid"],
-    "reason": "До 28 фиксов в 10×10 и 4,5% полутонов; картинка ждёт упрощения."
-  },
-  "portrait": {
-    "signature": "4d57013afb3d73f3",
-    "allow": ["fixes-5"],
-    "reason": "Портрет: до 3 фиксов в секторе 5×5."
-  },
-  "samurai": {
-    "signature": "7a7d6043108d3e49",
-    "allow": ["fixes-5", "fixes-10"],
-    "reason": "До 14 фиксов в секторе 10×10; картинка ждёт упрощения."
+    "allow": [
+      "noise-mid"
+    ],
+    "reason": "4,5% полутонов; картинка ждёт упрощения."
   }
 }

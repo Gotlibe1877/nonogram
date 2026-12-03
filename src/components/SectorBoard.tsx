@@ -12,7 +12,7 @@ import {
 } from "react";
 import { HintTimer } from "@/components/HintTimer";
 import { useI18n } from "@/lib/i18n";
-import { isLineDone, wrongCells, type Cell } from "@/lib/game";
+import { isLineDone, type Cell } from "@/lib/game";
 import { HINT_LIMIT, type HintState } from "@/lib/hints";
 import { findMuralHintCell } from "@/lib/mural-hints";
 import {
@@ -46,11 +46,10 @@ export function SectorBoard({
   onClose: () => void;
 }) {
   const { t } = useI18n();
-  const { crop, clues } = sector;
+  const { clues } = sector;
   const total = sectorSize * sectorSize;
 
   const [tool, setTool] = useState<Tool>("fill");
-  const [showMistakes, setShowMistakes] = useState(false);
   const [historySize, setHistorySize] = useState(0);
 
   const history = useRef<Array<Array<{ index: number; prev: Cell }>>>([]);
@@ -87,12 +86,9 @@ export function SectorBoard({
     sector.row,
     sector.col,
     cells,
+    clues,
   );
   const full = localGrid.every((cell) => cell !== 0);
-  const mistakes = useMemo(
-    () => (showMistakes ? wrongCells(localGrid, crop) : []),
-    [showMistakes, localGrid, crop],
-  );
 
   const givenMap = useMemo(
     () => new Map(sector.givens.map((given) => [given.index, given.value])),
@@ -450,9 +446,6 @@ export function SectorBoard({
                   if (value === 1) classes.push("is-on");
                   if (value === 2) classes.push("is-cross");
                   if (given !== undefined) classes.push("is-given");
-                  if (showMistakes && mistakes.includes(local)) {
-                    classes.push("is-wrong");
-                  }
                   if (col === 0) classes.push("is-first-col");
                   if (row === 0) classes.push("is-first-row");
                   if ((col + 1) % 5 === 0 && col < sectorSize - 1) {
@@ -499,18 +492,7 @@ export function SectorBoard({
 
         {!solved && full ? (
           <div className="puzzle__error" role="status">
-            <span>
-              {showMistakes ? t("puzzle.error.hint") : t("mural.error")}
-            </span>
-            {showMistakes ? null : (
-              <button
-                type="button"
-                className="tool-btn"
-                onClick={() => setShowMistakes(true)}
-              >
-                {t("puzzle.error.show")}
-              </button>
-            )}
+            <span>{t("mural.error")}</span>
           </div>
         ) : null}
       </div>

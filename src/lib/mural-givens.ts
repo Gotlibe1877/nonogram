@@ -3,6 +3,13 @@ export type MuralGiven = {
   value: 1 | 2;
 };
 
+/**
+ * Фиксы в игре отключены (решение 03.12.2026, вариант A).
+ * Данные ниже остаются резервом: при включении фиксы снова
+ * блокируют клетки и обводятся золотом.
+ */
+export const MURAL_GIVENS_ENABLED = false;
+
 
 /**
  * Фиксированные клетки для неоднозначных секторов.
@@ -515,4 +522,21 @@ export function sectorGivens(
 
 export function wholeGivens(muralId: string): MuralGiven[] {
   return wholeGivensMap[muralId] ?? [];
+}
+
+/** Фиксы для игры: пусто, пока фиксы отключены. */
+export function gameSectorGivens(
+  muralId: string,
+  sectorSize: number,
+  row: number,
+  col: number,
+): MuralGiven[] {
+  return MURAL_GIVENS_ENABLED
+    ? sectorGivens(muralId, sectorSize, row, col)
+    : [];
+}
+
+/** Глобальные фиксы для игры: пусто, пока фиксы отключены. */
+export function gameWholeGivens(muralId: string): MuralGiven[] {
+  return MURAL_GIVENS_ENABLED ? wholeGivens(muralId) : [];
 }

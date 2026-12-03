@@ -45,14 +45,16 @@ export function MuralsSection() {
       const size = mural.sectorSizes.includes(10) ? 10 : mural.sectorSizes[0];
       const sectors = buildSectors(mural, size, cells);
       const ink = inkProgress(mural, cells);
+      const assembled = isMuralSolved(mural, cells);
 
       next[mural.id] = {
         ...sectorTotals(mural, sectors),
-        percent:
-          ink.total === 0
+        percent: assembled
+          ? 100
+          : ink.total === 0
             ? 0
             : Number(((ink.done / ink.total) * 100).toFixed(1)),
-        assembled: isMuralSolved(mural, cells),
+        assembled,
         cells,
       };
     }

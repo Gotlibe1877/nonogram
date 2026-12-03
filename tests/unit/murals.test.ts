@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { Cell } from "@/lib/game";
 import {
+  MURAL_GIVENS_ENABLED,
   acceptsAnyWholeSolution,
+  gameSectorGivens,
+  gameWholeGivens,
   sectorGivens,
   wholeGivens,
 } from "@/lib/mural-givens";
@@ -618,6 +621,58 @@ describe("мурал «Волна»", () => {
         }
       }
     }
+  });
+
+  it("в игре фиксы отключены, данные остаются резервом", () => {
+    expect(MURAL_GIVENS_ENABLED).toBe(false);
+    expect(gameWholeGivens("wave")).toEqual([]);
+    expect(gameSectorGivens("wave", 5, 0, 3)).toEqual([]);
+    expect(wholeGivens("wave").length).toBeGreaterThan(0);
+    expect(sectorGivens("wave", 5, 0, 3).length).toBeGreaterThan(0);
+  });
+
+  it("неоднозначный сектор принимает альтернативное решение", () => {
+    let found: { row: number; col: number; result: ReturnType<typeof solve> } | null = null;
+
+    for (let row = 0; row < wave.height / 5 && !found; row += 1) {
+      for (let col = 0; col < wave.width / 5; col += 1) {
+        if (sectorGivens("wave", 5, row, col).length === 0) continue;
+        const result = solve(cluesFromRows(sectorCrop(wave, 5, row, col)), {
+          limit: 2,
+        });
+        if (result.solutions.length === 2) {
+          found = { row, col, result };
+          break;
+        }
+      }
+    }
+
+    expect(found).not.toBeNull();
+    const { row, col, result } = found!;
+    const cells = Array<Cell>(wave.width * wave.height).fill(0);
+    result.solutions[1].forEach((line, r) =>
+      line.forEach((value, c) => {
+        if (value === 1) {
+          cells[globalIndex(wave, 5, row, col, r, c)] = 1;
+        }
+      }),
+    );
+
+    expect(isSectorSolved(wave, 5, row, col, cells)).toBe(true);
+  });
+
+  it("вся картина принимает альтернативное решение", () => {
+    const result = solve(cluesFromRows(wave.solution), { limit: 2 });
+    expect(result.solutions).toHaveLength(2);
+
+    const cells = Array<Cell>(wave.width * wave.height).fill(0);
+    result.solutions[1].forEach((line, row) =>
+      line.forEach((value, col) => {
+        if (value === 1) cells[row * wave.width + col] = 1;
+      }),
+    );
+
+    expect(isMuralSolved(wave, cells)).toBe(true);
   });
 
   it("вся картина уникальна с глобальными фиксами", () => {

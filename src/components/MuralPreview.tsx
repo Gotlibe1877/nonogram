@@ -47,10 +47,7 @@ export function MuralPreview({
     context.fillStyle = "#1b1916";
     for (let row = 0; row < height; row += 1) {
       for (let col = 0; col < width; col += 1) {
-        if (
-          cells[row * width + col] === 1 &&
-          mural.solution[row][col] === "#"
-        ) {
+        if (cells[row * width + col] === 1) {
           context.fillRect(col, row, 1, 1);
         }
       }
