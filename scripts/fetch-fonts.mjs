@@ -30,7 +30,7 @@ function parseFaces(css) {
   while ((match = pattern.exec(css)) !== null) {
     const subset = match[1] ?? "jp";
     const body = match[2];
-    const weight = /font-weight:\s*(\d+)/.exec(body)?.[1] ?? "400";
+    const weight = /font-weight:\s*([\d ]+)/.exec(body)?.[1]?.trim() ?? "400";
     const url = /src:\s*url\(([^)]+)\)/.exec(body)?.[1]?.replace(/['"]/g, "");
     const range = /unicode-range:\s*([^;]+);/.exec(body)?.[1]?.trim();
     if (url) faces.push({ subset, weight, url, range });
@@ -93,22 +93,22 @@ async function main() {
 
   const encoded = encodeURIComponent(JP_TEXT);
   const jpCss = await fetchCss(
-    `https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap&text=${encoded}`,
+    `https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400..600&display=swap&text=${encoded}`,
   );
-  const jpFaces = parseFaces(jpCss);
+  const jpFace = parseFaces(jpCss)[0];
 
-  for (const face of jpFaces) {
-    const file = `noto-serif-jp-${face.weight}.woff2`;
-    total += await download(face.url, join(OUT_DIR, file));
-    rules.push(
-      faceRule({
-        family: "Noto Serif JP",
-        weight: face.weight,
-        file,
-        range: face.range,
-      }),
-    );
-  }
+  if (!jpFace) throw new Error("JP font face not found");
+
+  const jpFile = "noto-serif-jp.woff2";
+  total += await download(jpFace.url, join(OUT_DIR, jpFile));
+  rules.push(
+    faceRule({
+      family: "Noto Serif JP",
+      weight: "400 600",
+      file: jpFile,
+      range: jpFace.range,
+    }),
+  );
 
   const banner = [
     "/* Сгенерировано scripts/fetch-fonts.mjs — не править вручную. */",
@@ -117,7 +117,7 @@ async function main() {
   ].join("\n");
 
   await writeFile(CSS_OUT, banner + rules.join("\n"));
-  console.log(`fonts: ${serifFaces.length + jpFaces.length} files, ${(total / 1024).toFixed(1)} KB`);
+  console.log(`fonts: ${serifFaces.length + 1} files, ${(total / 1024).toFixed(1)} KB`);
 }
 
 main().catch((error) => {

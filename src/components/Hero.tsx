@@ -8,7 +8,7 @@ export function Hero() {
 
   return (
     <section className="hero wrap">
-      <div className="hero__copy reveal">
+      <div className="hero__copy">
         <p className="eyebrow">
           <span className="eyebrow__rule" aria-hidden="true"></span>
           <span>{t("hero.eyebrow")}</span>
@@ -64,20 +64,31 @@ export function Hero() {
         </dl>
       </div>
 
-      <div className="hero__art reveal">
+      <div className="hero__art">
         <figure className="painting">
           <div className="painting__rod" aria-hidden="true"></div>
           <div className="painting__body">
             <picture>
               <source
-                media="(max-width: 720px)"
-                srcSet={withBase("/images/hero-japan-sm.jpg")}
+                type="image/webp"
+                srcSet={[
+                  `${withBase("/images/hero-japan-480.webp")} 480w`,
+                  `${withBase("/images/hero-japan-768.webp")} 768w`,
+                  `${withBase("/images/hero-japan-960.webp")} 960w`,
+                  `${withBase("/images/hero-japan-1152.webp")} 1152w`,
+                ].join(", ")}
+                sizes="(max-width: 720px) 92vw, 46vw"
               />
               <img
                 src={withBase("/images/hero-japan.jpg")}
+                srcSet={`${withBase("/images/hero-japan-sm.jpg")} 900w, ${withBase("/images/hero-japan.jpg")} 1536w`}
+                sizes="(max-width: 720px) 92vw, 46vw"
                 width="1536"
                 height="1536"
                 alt={t("painting.alt") as string}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
               />
             </picture>
             <figcaption className="painting__caption">
