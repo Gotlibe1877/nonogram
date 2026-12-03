@@ -1,5 +1,6 @@
 import { generatedMurals } from "../src/lib/murals.generated.ts";
 import {
+  acceptsAnyWholeSolution,
   sectorGivens,
   wholeGivens,
 } from "../src/lib/mural-givens.ts";
@@ -77,9 +78,7 @@ let wholeFailed = false;
 for (const mural of generatedMurals) {
   console.log(`\n${mural.id} — ${mural.width}×${mural.height}`);
 
-  if (!sectorsOnly && (mural.width > 50 || mural.height > 50)) {
-    console.log("  вся картина: пропущено (полная доска только до 50×50)");
-  } else if (!sectorsOnly) {
+  if (!sectorsOnly) {
     const givens = wholeGivens(mural.id);
 
     for (const given of givens) {
@@ -94,15 +93,21 @@ for (const mural of generatedMurals) {
       }
     }
 
-    const result = solve(cluesFromRows(mural.solution), {
-      limit: 2,
-      nodeLimit: WHOLE_NODE_LIMIT,
-      deadline: Date.now() + WHOLE_DEADLINE,
-      givens,
-    });
-    const kind = classify(result);
-    console.log(`  вся картина: ${kind} (фиксов ${givens.length})`);
-    if (kind !== "unique") wholeFailed = true;
+    if (acceptsAnyWholeSolution(mural.id)) {
+      console.log(
+        `  вся картина: допускается несколько решений (фиксов ${givens.length})`,
+      );
+    } else {
+      const result = solve(cluesFromRows(mural.solution), {
+        limit: 2,
+        nodeLimit: WHOLE_NODE_LIMIT,
+        deadline: Date.now() + WHOLE_DEADLINE,
+        givens,
+      });
+      const kind = classify(result);
+      console.log(`  вся картина: ${kind} (фиксов ${givens.length})`);
+      if (kind !== "unique") wholeFailed = true;
+    }
   }
 
   for (const size of mural.sectorSizes) {

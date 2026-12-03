@@ -65,16 +65,13 @@ export function detectDeviceClass(): DeviceClass {
 }
 
 /**
- * «Целиком» только для картин до 50×50:
+ * «Целиком» для картин любого размера:
  * компьютер — всегда, телефон — никогда, планшет — от 1024 px.
  */
 export function canUseFullBoard(
   device: DeviceClass,
   viewportWidth: number,
-  width: number,
-  height: number,
 ) {
-  if (width > 50 || height > 50) return false;
   if (device === "phone") return false;
   if (device === "tablet") return viewportWidth >= 1024;
   return true;

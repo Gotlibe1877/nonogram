@@ -40,8 +40,3 @@ export function statsForMural(id: string) {
 export function modeStats(stats: MuralStats, size: number) {
   return stats.modes.find((mode) => mode.size === size);
 }
-
-/** Режим «Целиком» доступен только для небольших квадратов. */
-export function isWholeBoardAvailable(width: number, height: number) {
-  return width <= 50 && height <= 50;
-}

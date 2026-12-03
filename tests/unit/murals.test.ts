@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { Cell } from "@/lib/game";
-import { sectorGivens, wholeGivens } from "@/lib/mural-givens";
-import { isWholeBoardAvailable, statsForMural } from "@/lib/mural-stats";
+import {
+  acceptsAnyWholeSolution,
+  sectorGivens,
+  wholeGivens,
+} from "@/lib/mural-givens";
+import { statsForMural } from "@/lib/mural-stats";
 import { cluesFromRows, solve } from "@/lib/solver";
 import {
   buildSectors,
@@ -11,6 +15,7 @@ import {
   inkProgress,
   isMuralSolved,
   isSectorSolved,
+  isWholeCluesSolved,
   murals,
   sectorCrop,
   sectorTotals,
@@ -401,11 +406,6 @@ describe("статистика муралов", () => {
     }
   });
 
-  it("режим «Целиком» только для небольших картин", () => {
-    expect(isWholeBoardAvailable(50, 50)).toBe(true);
-    expect(isWholeBoardAvailable(50, 51)).toBe(false);
-    expect(isWholeBoardAvailable(200, 200)).toBe(false);
-  });
 });
 
 describe("мурал «Гейша»", () => {
@@ -639,5 +639,48 @@ describe("мурал «Волна»", () => {
 
     expect(result.capped).toBe(false);
     expect(result.count).toBe(1);
+  });
+
+  it("победа по подсказкам принимает любое корректное заполнение", () => {
+    const cells = wave.solution.flatMap((line) =>
+      [...line].map((cell) => (cell === "#" ? 1 : 2) as Cell),
+    );
+
+    expect(isWholeCluesSolved(wave, cells)).toBe(true);
+    expect(isMuralSolved(wave, cells)).toBe(true);
+
+    const broken = cells.slice();
+    const ink = broken.findIndex((cell) => cell === 1);
+    broken[ink] = 2;
+    expect(isWholeCluesSolved(wave, broken)).toBe(false);
+  });
+
+  it("глобальные фиксы совпадают с картинами", () => {
+    for (const mural of murals) {
+      for (const given of wholeGivens(mural.id)) {
+        const row = Math.floor(given.index / mural.width);
+        const col = given.index % mural.width;
+        const expected = mural.solution[row][col] === "#" ? 1 : 2;
+        expect(given.value, `${mural.id}: ${row}-${col}`).toBe(expected);
+      }
+    }
+  });
+
+  it("неединственные полные картины помечены явно", () => {
+    expect(acceptsAnyWholeSolution("fuji")).toBe(true);
+    expect(acceptsAnyWholeSolution("portrait")).toBe(true);
+    expect(acceptsAnyWholeSolution("geisha")).toBe(true);
+    expect(acceptsAnyWholeSolution("bouquet")).toBe(true);
+    expect(acceptsAnyWholeSolution("samurai")).toBe(true);
+    expect(acceptsAnyWholeSolution("wave")).toBe(false);
+    expect(acceptsAnyWholeSolution("castle")).toBe(false);
+  });
+
+  it("для победы не нужно отмечать пустые клетки", () => {
+    const cells = wave.solution.flatMap((line) =>
+      [...line].map((cell) => (cell === "#" ? 1 : 0) as Cell),
+    );
+
+    expect(isWholeCluesSolved(wave, cells)).toBe(true);
   });
 });

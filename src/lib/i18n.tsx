@@ -204,6 +204,11 @@ const ru = {
   "mural.fullLead":
     "Вся картина на одном поле. Подсказки общие для всех режимов.",
   "mural.fullError": "В картине есть ошибка.",
+  "mural.zoomIn": "Приблизить",
+  "mural.zoomOut": "Отдалить",
+  "mural.fit": "Вписать",
+  "mural.canvasHint":
+    "Колесо мыши — масштаб, перетаскивание полос — панорама. На пустых клетках крестик, на закрашенных — повторный клик.",
   "mural.hints": "Подсказки",
   "mural.catalog.cta": "Собрать картину",
 
@@ -440,6 +445,11 @@ const en: Record<MessageKey, ReactNode> = {
   "mural.fullLead":
     "The whole picture on one board. Hints are shared across every mode.",
   "mural.fullError": "There is a mistake in the picture.",
+  "mural.zoomIn": "Zoom in",
+  "mural.zoomOut": "Zoom out",
+  "mural.fit": "Fit",
+  "mural.canvasHint":
+    "Mouse wheel zooms, scrollbars pan. Right-click or the cross tool marks empty cells.",
   "mural.hints": "Hints",
   "mural.catalog.cta": "Assemble the picture",
 

@@ -21,7 +21,6 @@ import {
 import { sectorDifficulty } from "@/lib/difficulty";
 import type { Cell } from "@/lib/game";
 import {
-  isWholeBoardAvailable,
   muralStats,
   type MuralModeStats,
 } from "@/lib/mural-stats";
@@ -265,10 +264,7 @@ function AdminMuralCard({ mural }: { mural: Mural }) {
         ) : null}
 
         <p className="admin-card__note">
-          Целиком:{" "}
-          {isWholeBoardAvailable(mural.width, mural.height)
-            ? "доступно"
-            : "только сектора"}
+          Целиком: компьютер — всегда, планшет — от 1024 px, телефон — нет.
         </p>
 
         <div className="admin-card__links">

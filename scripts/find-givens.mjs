@@ -49,7 +49,8 @@ function crop(rows, size, row, col) {
 }
 
 function findExtra(picture, clues, givens) {
-  const size = picture.length;
+  const height = picture.length;
+  const width = picture[0]?.length ?? 0;
   const added = [];
 
   for (let step = 0; step < MAX_GIVENS; step += 1) {
@@ -69,9 +70,9 @@ function findExtra(picture, clues, givens) {
     const taken = new Set([...givens, ...added].map((given) => given.index));
     let index = -1;
 
-    for (let row = 0; row < size && index < 0; row += 1) {
-      for (let col = 0; col < size; col += 1) {
-        const flat = row * size + col;
+    for (let row = 0; row < height && index < 0; row += 1) {
+      for (let col = 0; col < width; col += 1) {
+        const flat = row * width + col;
         if (!taken.has(flat) && first[row][col] !== second[row][col]) {
           index = flat;
           break;
@@ -81,8 +82,8 @@ function findExtra(picture, clues, givens) {
 
     if (index < 0) return { added, kind: "не проверено" };
 
-    const row = Math.floor(index / size);
-    const col = index % size;
+    const row = Math.floor(index / width);
+    const col = index % width;
     added.push({
       index,
       value: picture[row][col] === "#" ? 1 : 2,
@@ -93,12 +94,12 @@ function findExtra(picture, clues, givens) {
 }
 
 function checkSite(label, picture, clues, givens, totals) {
-  const size = picture.length;
+  const width = picture[0]?.length ?? 0;
   totals.checked += 1;
 
   for (const given of givens) {
-    const row = Math.floor(given.index / size);
-    const col = given.index % size;
+    const row = Math.floor(given.index / width);
+    const col = given.index % width;
     const expected = picture[row][col] === "#" ? 1 : 2;
 
     if (given.value !== expected) {
@@ -118,8 +119,8 @@ function checkSite(label, picture, clues, givens, totals) {
     totals.added += added.length;
     console.log(`  ${label}: нужно фиксов ${added.length}`);
     for (const given of added) {
-      const row = Math.floor(given.index / size);
-      const col = given.index % size;
+      const row = Math.floor(given.index / width);
+      const col = given.index % width;
       console.log(
         `    { index: ${given.index}, value: ${given.value} }, // ${row}-${col}`,
       );

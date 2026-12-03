@@ -82,3 +82,32 @@ test("компьютер с тачскрином: «Целиком» есть в
   await expect(page.getByRole("button", { name: "Целиком" })).toBeVisible();
   await context.close();
 });
+
+test("компьютер: «Целиком» на картине 100×100", async ({ page }) => {
+  await page.goto("/mural/castle/");
+  const full = page.getByRole("button", { name: "Целиком" });
+  await expect(full).toBeVisible();
+  await full.click();
+
+  await expect(page.locator(".full-overlay")).toBeVisible();
+  await expect(page.locator(".full-canvas")).toBeVisible();
+  await expect(page.locator(".canvas-clue--row")).toHaveCount(100);
+  await expect(page.locator(".canvas-clue--col")).toHaveCount(100);
+
+  await page.getByRole("button", { name: "Приблизить" }).click();
+  await page.getByRole("button", { name: "Вписать" }).click();
+
+  await page.locator(".full-card .win__close").click();
+  await expect(page.locator(".full-overlay")).toBeHidden();
+});
+
+test("компьютер: «Целиком» на картине 200×200", async ({ page }) => {
+  await page.goto("/mural/portrait/");
+  const full = page.getByRole("button", { name: "Целиком" });
+  await expect(full).toBeVisible();
+  await full.click();
+
+  await expect(page.locator(".full-canvas")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(".canvas-clue--row")).toHaveCount(200);
+  await expect(page.locator(".canvas-clue--col")).toHaveCount(200);
+});

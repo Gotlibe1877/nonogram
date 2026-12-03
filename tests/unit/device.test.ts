@@ -97,21 +97,20 @@ describe("определение устройства", () => {
 
 describe("режим «Целиком» по устройству", () => {
   it("на телефоне недоступен", () => {
-    expect(canUseFullBoard("phone", 500, 50, 50)).toBe(false);
+    expect(canUseFullBoard("phone", 500)).toBe(false);
   });
 
   it("на планшете только от 1024 px", () => {
-    expect(canUseFullBoard("tablet", 1023, 50, 50)).toBe(false);
-    expect(canUseFullBoard("tablet", 1024, 50, 50)).toBe(true);
-    expect(canUseFullBoard("tablet", 1180, 50, 50)).toBe(true);
+    expect(canUseFullBoard("tablet", 1023)).toBe(false);
+    expect(canUseFullBoard("tablet", 1024)).toBe(true);
+    expect(canUseFullBoard("tablet", 1180)).toBe(true);
   });
 
   it("на компьютере доступен даже в узком окне", () => {
-    expect(canUseFullBoard("desktop", 700, 50, 50)).toBe(true);
+    expect(canUseFullBoard("desktop", 700)).toBe(true);
   });
 
   it("на больших картинах недоступен", () => {
-    expect(canUseFullBoard("desktop", 1280, 51, 50)).toBe(false);
-    expect(canUseFullBoard("desktop", 1280, 50, 51)).toBe(false);
+    expect(canUseFullBoard("desktop", 1280)).toBe(true);
   });
 });

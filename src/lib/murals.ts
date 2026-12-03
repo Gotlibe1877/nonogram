@@ -1,4 +1,4 @@
-import { runsOf, type Cell } from "@/lib/game";
+import { isLineDone, runsOf, type Cell } from "@/lib/game";
 import { generatedMurals } from "@/lib/murals.generated";
 import { sectorGivens, type MuralGiven } from "@/lib/mural-givens";
 
@@ -117,6 +117,48 @@ export function isMuralSolved(mural: Mural, cells: Cell[]): boolean {
   }
   return true;
 }
+
+/** Подсказки всей картины; картина может быть прямоугольной. */
+export function wholeClues(mural: Mural) {
+  return {
+    rows: mural.solution.map((line) =>
+      runsOf([...line].map((cell) => cell === "#")),
+    ),
+    cols: Array.from({ length: mural.width }, (_, col) =>
+      runsOf(mural.solution.map((line) => line[col] === "#")),
+    ),
+  };
+}
+
+/**
+ * Собрана ли картина по подсказкам, а не по одной «эталонной» картинке.
+ * Для больших муралов решение может быть неединственным: подходит любое
+ * корректное заполнение, поэтому победа считается по линиям.
+ */
+export function isWholeCluesSolved(
+  mural: Mural,
+  cells: Cell[],
+  clues = wholeClues(mural),
+): boolean {
+  for (let row = 0; row < mural.height; row += 1) {
+    const filled = Array.from(
+      { length: mural.width },
+      (_, col) => cells[row * mural.width + col] === 1,
+    );
+    if (!isLineDone(filled, clues.rows[row])) return false;
+  }
+
+  for (let col = 0; col < mural.width; col += 1) {
+    const filled = Array.from(
+      { length: mural.height },
+      (_, row) => cells[row * mural.width + col] === 1,
+    );
+    if (!isLineDone(filled, clues.cols[col])) return false;
+  }
+
+  return true;
+}
+
 
 export function inkProgress(mural: Mural, cells: Cell[]) {
   let total = 0;

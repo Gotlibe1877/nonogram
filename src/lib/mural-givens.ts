@@ -466,10 +466,43 @@ export const wholeGivensMap: Record<string, MuralGiven[]> = {
     { index: 150, value: 2 }, // 3-0
     { index: 157, value: 2 }, // 3-7
   ],
-
-
-
+  car: [
+    { index: 1109, value: 1 }, // 6-89
+  ],
+  cat: [
+    { index: 6761, value: 2 }, // 67-61
+    { index: 6763, value: 2 }, // 67-63
+    { index: 6961, value: 1 }, // 69-61
+    { index: 6727, value: 2 }, // 67-27
+    { index: 6729, value: 2 }, // 67-29
+    { index: 6936, value: 2 }, // 69-36
+    { index: 6734, value: 1 }, // 67-34
+  ],
+  dog: [
+    { index: 5862, value: 1 }, // 58-62
+    { index: 5735, value: 1 }, // 57-35
+    { index: 5660, value: 2 }, // 56-60
+    { index: 5633, value: 1 }, // 56-33
+  ],
 };
+
+/**
+ * Полная доска этих картин может иметь несколько решений: перебор всей
+ * картины 130–200 упирается в лимит решателя, а фиксы потребовали бы
+ * открыть слишком много клеток. Для них победа считается по подсказкам —
+ * подходит любое корректное заполнение, а не только исходный рисунок.
+ */
+export const wholeAnySolutionMap: Record<string, true> = {
+  bouquet: true,
+  fuji: true,
+  geisha: true,
+  portrait: true,
+  samurai: true,
+};
+
+export function acceptsAnyWholeSolution(muralId: string): boolean {
+  return wholeAnySolutionMap[muralId] === true;
+}
 
 export function sectorGivens(
   muralId: string,

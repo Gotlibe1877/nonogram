@@ -1509,6 +1509,29 @@
     .full-board .board__clue { font-size: 10.5px; }
     .full-board .board__clue--row { gap: 3px; padding-right: 5px; }
     .full-board .board__clue--col { padding-bottom: 4px; }
+    .full-canvas-hint {
+      margin: 0 0 8px; color: var(--muted); font-size: 11.5px;
+    }
+    .full-board--canvas {
+      justify-content: flex-start; max-height: min(72vh, 900px);
+    }
+    .canvas-board { position: relative; flex: none; }
+    .canvas-clue {
+      position: absolute; overflow: hidden; box-sizing: border-box;
+      line-height: 1;
+    }
+    .canvas-clue--row {
+      justify-content: flex-end; align-items: center;
+      gap: 3px; padding-right: 5px;
+    }
+    .canvas-clue--col {
+      flex-direction: column; justify-content: flex-end; align-items: center;
+      gap: 1px; padding-bottom: 4px;
+    }
+    .full-canvas {
+      position: absolute; display: block;
+      touch-action: none; cursor: crosshair;
+    }
     .full-done { flex-wrap: wrap; }
     .full-done__actions {
       display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto;

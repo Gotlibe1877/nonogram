@@ -64,6 +64,18 @@ describe("решатель нонограмм", () => {
     });
   });
 
+  it("понимает прямоугольную картину", () => {
+    const clues = cluesFromRows(["#..", "##."]);
+
+    expect(clues.cols).toHaveLength(3);
+    const result = solve(clues);
+    expect(result.count).toBe(1);
+    expect(result.solution).toEqual([
+      [1, 0, 0],
+      [1, 1, 0],
+    ]);
+  });
+
   it("сектор с одной клеткой решается однозначно", () => {
     const crop = ["....#", ".....", ".....", ".....", "....."];
     const result = solve(cluesFromRows(crop));

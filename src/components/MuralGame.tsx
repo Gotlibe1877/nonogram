@@ -11,6 +11,7 @@ import {
 import { DocumentTitle } from "@/components/DocumentTitle";
 import { withBase } from "@/lib/basePath";
 import { FullBoard } from "@/components/FullBoard";
+import { CanvasFullBoard } from "@/components/CanvasFullBoard";
 import { HintTimer } from "@/components/HintTimer";
 import { MuralViewer } from "@/components/MuralViewer";
 import { SectorBoard } from "@/components/SectorBoard";
@@ -81,7 +82,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
   } | null>(null);
   const [hintState, setHintState] = useState<HintState>(initialHints);
   const canFull = device
-    ? canUseFullBoard(device.class, device.width, mural.width, mural.height)
+    ? canUseFullBoard(device.class, device.width)
     : false;
 
   const cellsRef = useRef(cells);
@@ -524,25 +525,47 @@ export function MuralGame({ mural }: { mural: Mural }) {
         />
       ) : null}
 
-      {fullOpen && canFull ? (
-        <FullBoard
-          mural={mural}
-          cells={cells}
-          givens={wholeGivens(mural.id)}
-          hints={hintState}
-          onSet={setCell}
-          onUseHint={useMuralHint}
-          onClose={() => {
-            save(cellsRef.current);
-            setFullOpen(false);
-          }}
-          onView={() => {
-            save(cellsRef.current);
-            setFullOpen(false);
-            setViewerOpen(true);
-          }}
-        />
-      ) : null}
+      {fullOpen && canFull
+        ? mural.width > 50 || mural.height > 50
+          ? (
+              <CanvasFullBoard
+                mural={mural}
+                cells={cells}
+                givens={wholeGivens(mural.id)}
+                hints={hintState}
+                onSet={setCell}
+                onUseHint={useMuralHint}
+                onClose={() => {
+                  save(cellsRef.current);
+                  setFullOpen(false);
+                }}
+                onView={() => {
+                  save(cellsRef.current);
+                  setFullOpen(false);
+                  setViewerOpen(true);
+                }}
+              />
+            )
+          : (
+              <FullBoard
+                mural={mural}
+                cells={cells}
+                givens={wholeGivens(mural.id)}
+                hints={hintState}
+                onSet={setCell}
+                onUseHint={useMuralHint}
+                onClose={() => {
+                  save(cellsRef.current);
+                  setFullOpen(false);
+                }}
+                onView={() => {
+                  save(cellsRef.current);
+                  setFullOpen(false);
+                  setViewerOpen(true);
+                }}
+              />
+            )
+        : null}
     </section>
   );
 }

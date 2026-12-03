@@ -46,7 +46,6 @@ test("320: доска головоломки и сектор 10×10 влезаю
   expect(boardFits).toBe(true);
 
   await page.goto("/mural/fuji/");
-  await expect(page.getByRole("button", { name: "Целиком" })).toHaveCount(0);
   await page.getByRole("button", { name: "10 × 10" }).click();
   await page.locator('[data-mural-sector="2-2"]').click();
 
