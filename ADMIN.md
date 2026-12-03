@@ -110,23 +110,21 @@ npm run mural   # сгенерировать муралы и сразу пере
 ## Порядок работы с новой картиной
 
 ```bash
-# 1. 10 ч/б вариантов в murals/<id>/variants/ — глазами, папка не коммитится
-# 2. выбранный файл положить как murals/<id>/image.png
-# 3. проверить в /admin/: размер, тушь, сектора, неоднозначные места
-# 4. добавить murals/<id>/mural.json и SOURCE.md
+# 1. источник только CC0/public domain; автор, лицензия и ссылка — в SOURCE.md
+# 2. 10 ч/б вариантов в murals/<id>/variants/; папка не коммитится
+# 3. владелец утверждает финальный вариант
+# 4. выбранный файл положить как murals/<id>/image.png
+# 5. размер — под сюжет, стороны кратны 10; проверить в /admin/
+# 6. добавить murals/<id>/mural.json и SOURCE.md
 npm run mural
-npm run check:murals -- --strict
+npm run check:murals -- --strict --strict-whole
 npm run stats
 npm run typecheck
 npm test
 npm run test:e2e
-
-# только если фиксы включены обратно:
-# npm run givens -- <id>
-# вставить фиксы в src/lib/mural-givens.ts
-# npm run check:murals -- --strict
-# npm run stats
 ```
+
+Фиксы по умолчанию не добавляются. Если их когда-нибудь включат обратно, понадобится отдельный `npm run givens -- <id>` и обновление `mural-givens.ts`.
 
 ## Оценки картин
 
