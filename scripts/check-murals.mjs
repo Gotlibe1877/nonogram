@@ -1,5 +1,6 @@
 import { generatedMurals } from "../src/lib/murals.generated.ts";
 import {
+  MURAL_GIVENS_ENABLED,
   acceptsAnyWholeSolution,
   sectorGivens,
   wholeGivens,
@@ -10,6 +11,9 @@ import { sectorDifficulty } from "../src/lib/difficulty.ts";
 const strict = process.argv.includes("--strict");
 const strictWhole = process.argv.includes("--strict-whole");
 const sectorsOnly = process.argv.includes("--sectors-only");
+const unique = process.argv.includes("--unique");
+/** Фиксы выключены: неоднозначность — норма, ошибка только нерешаемость. */
+const requireUnique = unique || MURAL_GIVENS_ENABLED;
 
 const SECTOR_NODE_LIMIT = 100_000;
 const SECTOR_DEADLINE = 3_000;
@@ -63,7 +67,7 @@ function checkSectors(mural, size) {
       if (kind === "unique") {
         difficulties.push(sectorDifficulty(sector, givens));
       }
-      if (kind !== "unique") {
+      if (kind !== "unique" && (kind !== "ambiguous" || requireUnique)) {
         problems.push(`${row}-${col} (${kind})`);
       }
     }
@@ -93,7 +97,7 @@ for (const mural of generatedMurals) {
       }
     }
 
-    if (acceptsAnyWholeSolution(mural.id)) {
+    if (!requireUnique && acceptsAnyWholeSolution(mural.id)) {
       console.log(
         `  вся картина: допускается несколько решений (фиксов ${givens.length})`,
       );
@@ -106,7 +110,9 @@ for (const mural of generatedMurals) {
       });
       const kind = classify(result);
       console.log(`  вся картина: ${kind} (фиксов ${givens.length})`);
-      if (kind !== "unique") wholeFailed = true;
+      if (kind !== "unique" && (kind !== "ambiguous" || requireUnique)) {
+        wholeFailed = true;
+      }
     }
   }
 

@@ -727,6 +727,7 @@ describe("мурал «Волна»", () => {
     expect(acceptsAnyWholeSolution("geisha")).toBe(true);
     expect(acceptsAnyWholeSolution("bouquet")).toBe(true);
     expect(acceptsAnyWholeSolution("samurai")).toBe(true);
+    expect(acceptsAnyWholeSolution("torii")).toBe(true);
     expect(acceptsAnyWholeSolution("wave")).toBe(false);
     expect(acceptsAnyWholeSolution("castle")).toBe(false);
   });

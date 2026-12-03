@@ -505,6 +505,7 @@ export const wholeAnySolutionMap: Record<string, true> = {
   geisha: true,
   portrait: true,
   samurai: true,
+  torii: true,
 };
 
 export function acceptsAnyWholeSolution(muralId: string): boolean {

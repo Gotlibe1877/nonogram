@@ -27,7 +27,7 @@ npm test              # юнит-тесты
 npm run test:watch    # юнит в режиме наблюдения
 npm run test:e2e      # e2e: собирает проект и поднимает out на 4176
 npm run test:all      # сначала юнит, потом e2e
-npm run check:murals  # единственность всей картины и секторов
+npm run check:murals  # диагностика секторов и картины; --unique — единственность
 npm run check:art     # качество картин: тушь, шум, кратность 5 (фиксы — когда включены)
 npm run perf -- URL   # LCP/CLS и вес на 4G/4×CPU (см. PERFORMANCE.md)
 npm run stats         # статистика для админки (входит в npm run mural)
@@ -41,7 +41,7 @@ npm run stats         # статистика для админки (входит
   Если Chrome нет — `npx playwright install chromium` и заменить `channel` на `chromium` в `playwright.config.ts`.
 - E2E поднимает собственную статическую сборку на `127.0.0.1:4176`, твой сервер на 4174 не затрагивается.
 
-Сейчас: 135 юнит-тестов и 47 e2e-сценариев; `check:murals --strict --strict-whole` и `check:art` в pre-push/CI.
+Сейчас: 135 юнит-тестов и 47 e2e-сценариев; `check:art` в pre-push/CI, `check:murals` — отдельная диагностика (неоднозначность допустима, `--unique` — режим резерва).
 
 ## Чего пока нет
 
