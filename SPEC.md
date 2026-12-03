@@ -84,9 +84,11 @@ type Sector = {
 
 ```
 murals/<id>/image.png   # ч/б, 1 пиксель = 1 клетка; стороны кратны 5
-murals/<id>/mural.json  # { "ru", "en", "jp", "seal", "art"?: number }
+murals/<id>/mural.json  # { "ru", "en", "jp", "seal", "portrait"?: boolean, "art"?: number }
 murals/<id>/SOURCE.md   # откуда взята картинка
 npm run mural           # генерация + статистика для админки
+npm run check:murals -- --strict
+npm run check:art
 ```
 
 Проверить файл до коммита можно в скрытой админке `/admin/`: размер, тушь, сектора и неоднозначные места.
