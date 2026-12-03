@@ -26,7 +26,7 @@ npm run test:e2e      # e2e: собирает проект и поднимает
 npm run test:all      # сначала юнит, потом e2e
 npm run check:murals  # единственность всей картины и секторов
 npm run check:art     # качество картин: тушь, фиксы, шум, кратность 5
-npm run perf -- URL   # LCP/CLS и вес на 4G/4×CPU
+npm run perf -- URL   # LCP/CLS и вес на 4G/4×CPU (см. PERFORMANCE.md)
 npm run stats         # статистика для админки (входит в npm run mural)
 ```
 
