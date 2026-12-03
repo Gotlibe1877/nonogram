@@ -14,6 +14,7 @@
     "test:all": "npm run test && npm run test:e2e",
     "mural": "node scripts/make-mural.mjs && npm run stats",
     "stats": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/make-stats.mjs",
+    "perf": "node scripts/perf.mjs",
     "variants": "python3 scripts/make-variants.py",
     "check:murals": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-murals.mjs",
     "check:art": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-art.mjs",
