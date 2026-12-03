@@ -1,0 +1,68 @@
+import { expect, test } from "@playwright/test";
+
+const IPHONE =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
+const IPAD =
+  "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
+
+test("компьютер: «Целиком» есть даже в узком окне", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 800, height: 900 },
+  });
+  const page = await context.newPage();
+
+  await page.goto("/mural/wave/");
+  const full = page.getByRole("button", { name: "Целиком" });
+  await expect(full).toBeVisible();
+  await full.click();
+
+  await expect(page.locator(".full-overlay")).toBeVisible();
+  await expect(page.locator("[data-full-cell]")).toHaveCount(2500);
+
+  await page.locator(".full-card .win__close").click();
+  await expect(page.locator(".full-overlay")).toBeHidden();
+  await context.close();
+});
+
+test("телефон: «Целиком» нет", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    userAgent: IPHONE,
+    hasTouch: true,
+    isMobile: true,
+  });
+  const page = await context.newPage();
+
+  await page.goto("/mural/wave/");
+  await expect(page.getByRole("button", { name: "Целиком" })).toHaveCount(0);
+  await context.close();
+});
+
+test("планшет 820: «Целиком» нет", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 820, height: 1180 },
+    userAgent: IPAD,
+    hasTouch: true,
+  });
+  const page = await context.newPage();
+
+  await page.goto("/mural/wave/");
+  await expect(page.getByRole("button", { name: "Целиком" })).toHaveCount(0);
+  await context.close();
+});
+
+test("планшет 1024: «Целиком» есть", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 1024, height: 768 },
+    userAgent: IPAD,
+    hasTouch: true,
+  });
+  const page = await context.newPage();
+
+  await page.goto("/mural/wave/");
+  const full = page.getByRole("button", { name: "Целиком" });
+  await expect(full).toBeVisible();
+  await full.click();
+  await expect(page.locator("[data-full-cell]")).toHaveCount(2500);
+  await context.close();
+});

@@ -255,4 +255,32 @@ export const generatedMuralStats: MuralStats[] = [
       },
     ],
   },
+  {
+    id: "wave",
+    width: 50,
+    height: 50,
+    ink: 45.1,
+    modes: [
+      {
+        size: 5,
+        total: 100,
+        empty: 16,
+        playable: 84,
+        unique: 84,
+        ambiguous: 0,
+        unsolvable: 0,
+        difficulty: { min: 1, max: 6, average: 2.5, hard: 3 },
+      },
+      {
+        size: 10,
+        total: 25,
+        empty: 2,
+        playable: 23,
+        unique: 23,
+        ambiguous: 0,
+        unsolvable: 0,
+        difficulty: { min: 1, max: 12, average: 4.6, hard: 2 },
+      },
+    ],
+  },
 ];

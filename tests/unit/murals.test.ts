@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Cell } from "@/lib/game";
-import { sectorGivens } from "@/lib/mural-givens";
+import { sectorGivens, wholeGivens } from "@/lib/mural-givens";
 import { isWholeBoardAvailable, statsForMural } from "@/lib/mural-stats";
 import { cluesFromRows, solve } from "@/lib/solver";
 import {
@@ -577,5 +577,67 @@ describe("мурал «Кошка»", () => {
         }
       }
     }
+  });
+});
+
+describe("мурал «Волна»", () => {
+  const wave = getMural("wave")!;
+
+  it("50×50 и два размера секторов", () => {
+    expect(wave.width).toBe(50);
+    expect(wave.height).toBe(50);
+    expect(wave.solution).toHaveLength(50);
+    for (const line of wave.solution) expect(line).toHaveLength(50);
+    expect(wave.sectorSizes).toEqual([5, 10]);
+  });
+
+  it("все игровые сектора уникальны с учётом фиксов", () => {
+    for (const size of wave.sectorSizes) {
+      const rows = wave.height / size;
+      const cols = wave.width / size;
+
+      for (let row = 0; row < rows; row += 1) {
+        for (let col = 0; col < cols; col += 1) {
+          const crop = sectorCrop(wave, size, row, col);
+          if (!crop.some((line) => line.includes("#"))) continue;
+
+          const givens = sectorGivens(wave.id, size, row, col);
+          for (const given of givens) {
+            const expected =
+              crop[Math.floor(given.index / size)][given.index % size] === "#"
+                ? 1
+                : 2;
+            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
+          }
+
+          const result = solve(cluesFromRows(crop), {
+            limit: 2,
+            givens,
+          });
+          expect(result.count, `${size} ${row}-${col}`).toBe(1);
+        }
+      }
+    }
+  });
+
+  it("вся картина уникальна с глобальными фиксами", () => {
+    const givens = wholeGivens("wave");
+
+    for (const given of givens) {
+      const row = Math.floor(given.index / wave.width);
+      const col = given.index % wave.width;
+      const expected = wave.solution[row][col] === "#" ? 1 : 2;
+      expect(given.value, `${row}-${col}`).toBe(expected);
+    }
+
+    const result = solve(cluesFromRows(wave.solution), {
+      limit: 2,
+      nodeLimit: 300_000,
+      deadline: Date.now() + 20_000,
+      givens,
+    });
+
+    expect(result.capped).toBe(false);
+    expect(result.count).toBe(1);
   });
 });

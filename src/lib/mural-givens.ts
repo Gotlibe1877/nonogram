@@ -57,6 +57,21 @@ export const sectorGivensMap: Record<
       "6-11": [{ index: 0, value: 2 }],
     },
   },
+  wave: {
+    5: {
+      "0-3": [{ index: 10, value: 1 }],
+      "0-5": [{ index: 11, value: 1 }],
+      "1-0": [{ index: 12, value: 2 }],
+      "1-1": [{ index: 0, value: 2 }],
+      "2-0": [{ index: 0, value: 2 }],
+      "7-2": [{ index: 17, value: 2 }],
+    },
+    10: {
+      "0-0": [{ index: 45, value: 2 }, { index: 32, value: 2 }, { index: 34, value: 2 }, { index: 37, value: 2 }],
+      "0-2": [{ index: 26, value: 1 }],
+      "1-0": [{ index: 0, value: 2 }],
+    },
+  },
   car: {
     5: {
       "1-18": [{ index: 5, value: 1 }],
@@ -443,6 +458,15 @@ export const sectorGivensMap: Record<
  * различающихся клеток дал ещё четыре: после них решение единственное.
  */
 export const wholeGivensMap: Record<string, MuralGiven[]> = {
+  wave: [
+    { index: 300, value: 2 }, // 6-0
+    { index: 301, value: 2 }, // 6-1
+    { index: 400, value: 2 }, // 8-0
+    { index: 107, value: 2 }, // 2-7
+    { index: 150, value: 2 }, // 3-0
+    { index: 157, value: 2 }, // 3-7
+  ],
+
 
 
 };

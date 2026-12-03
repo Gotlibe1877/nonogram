@@ -34,6 +34,11 @@ import {
 } from "@/lib/murals";
 import { sectorGivens, wholeGivens } from "@/lib/mural-givens";
 import { muralProgressPayload, parseMuralProgress } from "@/lib/mural-progress";
+import {
+  canUseFullBoard,
+  detectDeviceClass,
+  type DeviceClass,
+} from "@/lib/device";
 
 const storageKey = (id: string) => `nonogram:mural:${id}`;
 
@@ -70,9 +75,14 @@ export function MuralGame({ mural }: { mural: Mural }) {
   const [loaded, setLoaded] = useState(false);
   const [viewerOpen, setViewerOpen] = useState(false);
   const [fullOpen, setFullOpen] = useState(false);
-  const [desktop, setDesktop] = useState(false);
+  const [device, setDevice] = useState<{
+    class: DeviceClass;
+    width: number;
+  } | null>(null);
   const [hintState, setHintState] = useState<HintState>(initialHints);
-  const canFull = desktop && mural.width <= 50 && mural.height <= 50;
+  const canFull = device
+    ? canUseFullBoard(device.class, device.width, mural.width, mural.height)
+    : false;
 
   const cellsRef = useRef(cells);
   cellsRef.current = cells;
@@ -113,11 +123,18 @@ export function MuralGame({ mural }: { mural: Mural }) {
   }, [cells, loaded, save]);
 
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
-    const update = () => setDesktop(query.matches);
+    const update = () =>
+      setDevice({
+        class: detectDeviceClass(),
+        width: window.innerWidth,
+      });
     update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
+    window.addEventListener("resize", update);
+    window.addEventListener("orientationchange", update);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.removeEventListener("orientationchange", update);
+    };
   }, []);
 
   useEffect(() => {

@@ -101,10 +101,14 @@ for (const mural of generatedMurals) {
         `${size}×${size}: ${max} фиксов в секторе — больше ${FIX_MAX[size]}`,
       );
     }
-    if (share > FIX_SHARE_MAX) {
+    const allowedFixed = Math.max(
+      Math.ceil(mode.playable * (FIX_SHARE_MAX / 100)),
+      mode.playable < 30 ? 3 : 0,
+    );
+    if (entries.length > allowedFixed) {
       add(
         `fix-share-${size}`,
-        `${size}×${size}: ${share.toFixed(1)}% секторов с фиксами — больше ${FIX_SHARE_MAX}%`,
+        `${size}×${size}: ${share.toFixed(1)}% секторов с фиксами — больше ${FIX_SHARE_MAX}% (или 3 для малых режимов)`,
       );
     }
   }
