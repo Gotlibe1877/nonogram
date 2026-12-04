@@ -48,6 +48,10 @@ test("200×200: карточка в коллекции тоже раскрыва
   );
 
   await page.goto("/");
+  const month = page.locator('[data-month="2026-11"] .mural-month__head');
+  if ((await month.getAttribute("aria-expanded")) === "false") {
+    await month.click();
+  }
   const card = page
     .locator(".mural-card")
     .filter({ hasText: "Евгений Леонов" });

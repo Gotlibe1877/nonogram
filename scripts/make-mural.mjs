@@ -42,6 +42,16 @@ function requiredString(meta, key, id) {
   return value;
 }
 
+function requiredRelease(meta, id) {
+  const value = meta.release;
+  if (typeof value !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(value)) {
+    throw new Error(
+      `murals/${id}/mural.json: поле "release" должно быть в формате YYYY-MM`,
+    );
+  }
+  return value;
+}
+
 const entries = (await readdir(MURALS_DIR, { withFileTypes: true }))
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
@@ -133,6 +143,7 @@ for (const id of entries) {
     height,
     sectorSizes,
     portrait,
+    release: requiredRelease(meta, id),
     signature,
     artVersion,
     solution: rows,
@@ -152,6 +163,7 @@ const body = murals
     height: ${mural.height},
     sectorSizes: [${mural.sectorSizes.join(", ")}],
     portrait: ${mural.portrait},
+    release: ${JSON.stringify(mural.release)},
     signature: ${JSON.stringify(mural.signature)},
     artVersion: ${mural.artVersion},
     solution: [

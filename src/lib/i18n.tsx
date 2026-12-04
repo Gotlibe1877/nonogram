@@ -220,6 +220,8 @@ const ru = {
   "collection.eyebrow": "Собрание картин",
   "collection.title": "Головоломки",
   "collection.lead": "Большие картины. Коллекция пополняется со временем.",
+  "collection.pictures": "Картин",
+  "collection.solved": "Собрано",
   "collection.soon": "Скоро",
   "collection.soonText": "Новые картины появятся позже",
 
@@ -485,6 +487,8 @@ const en: Record<MessageKey, ReactNode> = {
   "collection.eyebrow": "The collection",
   "collection.title": "Puzzles",
   "collection.lead": "Large pictures. The collection grows over time.",
+  "collection.pictures": "Pictures",
+  "collection.solved": "Solved",
   "collection.soon": "Soon",
   "collection.soonText": "New pictures are on their way",
 

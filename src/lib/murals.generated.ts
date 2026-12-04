@@ -11,6 +11,7 @@ export const generatedMurals = [
     height: 200,
     sectorSizes: [5, 10],
     portrait: false,
+    release: "2026-12",
     signature: "45b48863d7dde89d",
     artVersion: 2,
     solution: [
@@ -226,6 +227,7 @@ export const generatedMurals = [
     height: 60,
     sectorSizes: [5, 10],
     portrait: false,
+    release: "2026-12",
     signature: "4b1d3f9f9175e39f",
     artVersion: 1,
     solution: [
@@ -301,6 +303,7 @@ export const generatedMurals = [
     height: 100,
     sectorSizes: [5, 10],
     portrait: false,
+    release: "2026-12",
     signature: "9d6a9669ad5c84ad",
     artVersion: 1,
     solution: [
@@ -416,6 +419,7 @@ export const generatedMurals = [
     height: 100,
     sectorSizes: [5, 10],
     portrait: true,
+    release: "2026-12",
     signature: "84b937396acb307d",
     artVersion: 1,
     solution: [
@@ -531,6 +535,7 @@ export const generatedMurals = [
     height: 100,
     sectorSizes: [5, 10],
     portrait: false,
+    release: "2026-12",
     signature: "2f153c96212b68db",
     artVersion: 1,
     solution: [
@@ -646,6 +651,7 @@ export const generatedMurals = [
     height: 130,
     sectorSizes: [5, 10],
     portrait: false,
+    release: "2026-11",
     signature: "78f23829ff4d5aea",
     artVersion: 1,
     solution: [
@@ -791,6 +797,7 @@ export const generatedMurals = [
     height: 200,
     sectorSizes: [5, 10],
     portrait: false,
+    release: "2026-12",
     signature: "9982001821d4a5ca",
     artVersion: 1,
     solution: [
@@ -1006,6 +1013,7 @@ export const generatedMurals = [
     height: 200,
     sectorSizes: [5, 10],
     portrait: true,
+    release: "2026-11",
     signature: "4d57013afb3d73f3",
     artVersion: 1,
     solution: [
@@ -1221,6 +1229,7 @@ export const generatedMurals = [
     height: 190,
     sectorSizes: [5, 10],
     portrait: false,
+    release: "2026-12",
     signature: "7a7d6043108d3e49",
     artVersion: 1,
     solution: [
@@ -1426,6 +1435,7 @@ export const generatedMurals = [
     height: 100,
     sectorSizes: [5, 10],
     portrait: false,
+    release: "2026-12",
     signature: "4a25b8846a58a72d",
     artVersion: 1,
     solution: [
@@ -1541,6 +1551,7 @@ export const generatedMurals = [
     height: 50,
     sectorSizes: [5, 10],
     portrait: false,
+    release: "2026-12",
     signature: "18dc926c4493b1c1",
     artVersion: 1,
     solution: [

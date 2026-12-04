@@ -115,7 +115,7 @@ npm run mural   # сгенерировать муралы и сразу пере
 # 3. владелец утверждает финальный вариант
 # 4. выбранный файл положить как murals/<id>/image.png
 # 5. размер — под сюжет, стороны кратны 10; проверить в /admin/
-# 6. добавить murals/<id>/mural.json и SOURCE.md
+# 6. добавить murals/<id>/mural.json (с release: YYYY-MM) и SOURCE.md
 npm run mural
 npm run check:murals -- --strict --strict-whole
 npm run stats

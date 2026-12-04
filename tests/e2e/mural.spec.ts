@@ -77,6 +77,13 @@ test("мурал виден в разделе «Головоломки»", async
   await expect(page.locator("#puzzles h2")).toHaveText("Головоломки");
   await expect(page.locator("#training-panel .mural-card")).toHaveCount(0);
 
+  const month = page.locator(
+    `[data-month="${mural.release}"] .mural-month__head`,
+  );
+  if ((await month.getAttribute("aria-expanded")) === "false") {
+    await month.click();
+  }
+
   const card = page.locator(
     `.mural-card__main[href$="/mural/${mural.id}/"]`,
   );

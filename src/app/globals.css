@@ -1047,6 +1047,34 @@
     .sector-done .btn { margin-left: auto; padding: 9px 14px; font-size: 12px; }
 
     /* ---------------- mural card in catalog ---------------- */
+    .mural-months { display: flex; flex-direction: column; }
+    .mural-month { border-top: 1px solid var(--line); }
+    .mural-month:first-child { border-top: 0; }
+    .mural-month__head {
+      display: flex; align-items: baseline; flex-wrap: wrap;
+      gap: 4px 14px; width: 100%;
+      padding: 14px 0;
+      border: 0; background: transparent;
+      color: inherit; font: inherit; text-align: left; cursor: pointer;
+    }
+    .mural-month__title {
+      font-family: var(--serif); font-size: 22px; font-weight: 600;
+    }
+    .mural-month__meta { color: var(--muted); font-size: 12.5px; }
+    .mural-month__chevron {
+      margin-left: auto; color: var(--muted); font-size: 18px;
+      line-height: 1; transition: transform .2s ease;
+    }
+    .mural-month__head[aria-expanded="true"] .mural-month__chevron {
+      transform: rotate(180deg);
+    }
+    .mural-month__grid { padding-bottom: 18px; }
+    .mural-month__grid[hidden] { display: none; }
+    @media (max-width: 720px) {
+      .mural-month__title { font-size: 18px; }
+      .mural-month__meta { flex-basis: 100%; }
+    }
+
     .mural-grid { display: grid; gap: 16px; }
 
     .mural-card {

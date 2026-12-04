@@ -26,6 +26,7 @@ export function makeFixtureMural(): Mural {
     height: size,
     sectorSizes: [5, 10],
     portrait: false,
+    release: "2026-11",
     signature: "fixture-signature",
     artVersion: 1,
     solution: grid.map((row) => row.join("")),
