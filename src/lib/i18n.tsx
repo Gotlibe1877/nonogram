@@ -249,7 +249,10 @@ const ru = {
   "donate.sbpStep2": "Выберите СБП и сканирование QR.",
   "donate.sbpStep3": "Введите сумму и подтвердите перевод.",
   "donate.sbpAlt": "QR-код для перевода по СБП",
-  "donate.sbpOpen": "Открыть в СберБанк Онлайн",
+  "donate.bank.sber": "СберБанк",
+  "donate.bank.ozon": "Ozon Банк",
+  "donate.openSber": "Открыть в СберБанк Онлайн",
+  "donate.openOzon": "Открыть в Ozon Банк",
   "donate.close": "Закрыть",
 
   "quote": (
@@ -511,7 +514,10 @@ const en: Record<MessageKey, ReactNode> = {
   "donate.sbpStep2": "Choose SBP and scan the QR.",
   "donate.sbpStep3": "Enter the amount and confirm the transfer.",
   "donate.sbpAlt": "QR code for an SBP transfer",
-  "donate.sbpOpen": "Open in SberBank",
+  "donate.bank.sber": "SberBank",
+  "donate.bank.ozon": "Ozon Bank",
+  "donate.openSber": "Open in SberBank",
+  "donate.openOzon": "Open in Ozon Bank",
   "donate.close": "Close",
 
   "quote": (

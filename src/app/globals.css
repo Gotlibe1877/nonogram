@@ -1263,6 +1263,22 @@
     .donate-tabs button.is-active {
       background: var(--sumi); color: var(--washi);
     }
+    .donate-banks {
+      display: flex; gap: 4px; justify-content: center;
+      max-width: 320px; margin: 0 auto 10px;
+    }
+    .donate-banks button {
+      flex: 1; padding: 6px 8px;
+      border: 1px solid var(--line); border-radius: 2px;
+      background: transparent; color: var(--muted);
+      font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
+      transition: border-color .18s ease, color .18s ease,
+        background-color .18s ease;
+    }
+    .donate-banks button.is-active {
+      border-color: var(--shu); color: var(--shu);
+      background: color-mix(in srgb, var(--shu) 6%, transparent);
+    }
     .donate-panel {
       max-width: 40ch; margin: 0 auto;
       color: var(--muted); font-size: 13px; line-height: 1.6;

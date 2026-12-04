@@ -4,11 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { withBase } from "@/lib/basePath";
 import {
   DONATE_URL,
-  SBP_APP_URL,
-  SBP_QR_IMAGE,
+  SBP_PROVIDERS,
   sbpEnabled,
 } from "@/lib/donate";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type MessageKey } from "@/lib/i18n";
 
 type Tab = "card" | "sbp";
 
@@ -32,6 +31,9 @@ export function DonateDialog({
   const { t } = useI18n();
   const initial: Tab = DONATE_URL ? "card" : "sbp";
   const [tab, setTab] = useState<Tab>(initial);
+  const [provider, setProvider] = useState(SBP_PROVIDERS[0]?.id ?? "sber");
+  const current =
+    SBP_PROVIDERS.find((item) => item.id === provider) ?? SBP_PROVIDERS[0];
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
@@ -39,6 +41,7 @@ export function DonateDialog({
     if (!open) return;
 
     setTab(initial);
+    setProvider(SBP_PROVIDERS[0]?.id ?? "sber");
     triggerRef.current =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
@@ -147,7 +150,7 @@ export function DonateDialog({
           </div>
         ) : null}
 
-        {tab === "sbp" && sbpEnabled ? (
+        {tab === "sbp" && sbpEnabled && current ? (
           <div
             className="donate-panel donate-panel--sbp"
             role="tabpanel"
@@ -155,10 +158,32 @@ export function DonateDialog({
             aria-labelledby="donate-tab-sbp"
           >
             <p>{t("donate.sbpLead")}</p>
+            {SBP_PROVIDERS.length > 1 ? (
+              <div
+                className="donate-banks"
+                role="group"
+                aria-label={t("donate.sbpTab") as string}
+              >
+                {SBP_PROVIDERS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={item.id === current.id ? "is-active" : undefined}
+                    aria-pressed={item.id === current.id}
+                    onClick={() => {
+                      setProvider(item.id);
+                      trackDonate(`donate/sbp/${item.id}`);
+                    }}
+                  >
+                    {t(item.bankKey as MessageKey)}
+                  </button>
+                ))}
+              </div>
+            ) : null}
             <img
               className="donate-qr"
-              src={withBase(SBP_QR_IMAGE)}
-              alt={t("donate.sbpAlt") as string}
+              src={withBase(current.qr)}
+              alt={`${t("donate.sbpAlt")} — ${t(current.bankKey as MessageKey)}`}
               width={240}
               height={240}
             />
@@ -169,12 +194,12 @@ export function DonateDialog({
             </ol>
             <a
               className="btn btn--ghost donate-sbp-open"
-              href={SBP_APP_URL}
+              href={current.appUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackDonate("donate/sber")}
+              onClick={() => trackDonate(`donate/sbp/${current.id}`)}
             >
-              {t("donate.sbpOpen")}
+              {t(current.openKey as MessageKey)}
             </a>
           </div>
         ) : null}

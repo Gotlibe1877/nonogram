@@ -34,6 +34,15 @@ test("окно доната: карта и СБП", async ({ page }) => {
   await expect(sber).toHaveAttribute("href", /sberbank\.ru/);
   await expect(sber).toHaveAttribute("target", "_blank");
 
+  await dialog.getByRole("button", { name: "Ozon Банк" }).click();
+  const ozonQr = dialog.locator(".donate-qr");
+  await expect(ozonQr).toHaveAttribute("src", /\/donate\/ozon-qr\.png$/);
+  expect(
+    await ozonQr.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+  ).toBe(600);
+  const ozon = dialog.getByRole("link", { name: "Открыть в Ozon Банк" });
+  await expect(ozon).toHaveAttribute("href", /finance\.ozon\.ru/);
+
   await dialog.getByRole("button", { name: "Закрыть" }).click();
   await expect(dialog).toBeHidden();
 });
