@@ -23,6 +23,7 @@ import {
   type InkProgress,
 } from "@/lib/account";
 import { formatTime } from "@/lib/game";
+import { muralTitle } from "@/lib/murals";
 import { HINT_LIMIT } from "@/lib/hints";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
@@ -259,12 +260,14 @@ export function AccountView() {
                 <ul className="account-list">
                   {summary.murals.map((item) => {
                     const mural = item.mural;
-                    const name = locale === "ru" ? mural.ru : mural.en;
+                    const name = muralTitle(mural, item.assembled, locale);
 
                     return (
                       <li className="account-item" key={mural.id}>
                         <div className="account-item__main">
-                          <strong>{name}</strong>
+                          <strong className={item.assembled ? undefined : "kanji"}>
+                            {name}
+                          </strong>
                           <span>
                             {mural.width}×{mural.height}
                           </span>
@@ -368,7 +371,7 @@ export function AccountView() {
                 <ul className="account-list">
                   {summary.murals.map((item) => {
                     const mural = item.mural;
-                    const name = locale === "ru" ? mural.ru : mural.en;
+                    const name = muralTitle(mural, item.assembled, locale);
                     const timer = hintTimer(
                       item.hints.nextAt,
                       item.hints.available,
@@ -377,7 +380,9 @@ export function AccountView() {
                     return (
                       <li className="account-item" key={mural.id}>
                         <div className="account-item__main">
-                          <strong>{name}</strong>
+                          <strong className={item.assembled ? undefined : "kanji"}>
+                            {name}
+                          </strong>
                           <span>
                             {t("account.hints.used")}: {item.hints.used}
                           </span>

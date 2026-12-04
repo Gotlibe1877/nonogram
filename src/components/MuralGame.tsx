@@ -30,6 +30,7 @@ import {
   globalIndex,
   inkProgress,
   isMuralSolved,
+  muralTitle,
   sectorTotals,
   type Mural,
 } from "@/lib/murals";
@@ -224,8 +225,7 @@ export function MuralGame({ mural }: { mural: Mural }) {
   const cols = mural.width / sectorSize;
   const totals = useMemo(() => sectorTotals(mural, sectors), [mural, sectors]);
   const done = isMuralSolved(mural, cells);
-  const name = locale === "ru" ? mural.ru : mural.en;
-  const title = done ? name : mural.jp;
+  const title = muralTitle(mural, done, locale);
   const ink = useMemo(() => inkProgress(mural, cells), [mural, cells]);
   const percent = done
     ? 100

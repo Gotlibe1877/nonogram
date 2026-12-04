@@ -124,6 +124,16 @@ export function isMuralSolved(mural: Mural, cells: Cell[]): boolean {
   return isWholeCluesSolved(mural, cells);
 }
 
+/** До сборки — японское имя, после — русское или английское. */
+export function muralTitle(
+  mural: Mural,
+  assembled: boolean,
+  locale: "ru" | "en",
+): string {
+  if (!assembled) return mural.jp;
+  return locale === "ru" ? mural.ru : mural.en;
+}
+
 const wholeCluesCache = new WeakMap<
   Mural,
   { rows: number[][]; cols: number[][] }

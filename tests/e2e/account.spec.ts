@@ -105,6 +105,23 @@ test("кабинет показывает только муралы, без об
   await expect(hints).toContainText(/Следующая через: (09:5\d|10:00)/);
 });
 
+test("кабинет показывает японские имена нерешённых картин", async ({ page }) => {
+  const bouquet = getMural("bouquet")!;
+  await page.goto("/account/");
+
+  const progress = page.locator(".account-card").filter({
+    has: page.getByRole("heading", { name: "Прогресс" }),
+  });
+  await expect(progress).toContainText(bouquet.jp);
+  await expect(progress).not.toContainText(bouquet.ru);
+
+  const hints = page.locator(".account-card").filter({
+    has: page.getByRole("heading", { name: "Подсказки" }),
+  });
+  await expect(hints).toContainText(bouquet.jp);
+  await expect(hints).not.toContainText(bouquet.ru);
+});
+
 test("экспорт, импорт и сброс прогресса", async ({ page }) => {
   const fuji = getMural("fuji")!;
   const cells = gridOf(fuji.solution);
@@ -174,6 +191,8 @@ test("экспорт, импорт и сброс прогресса", async ({ p
 });
 
 test("кабинет показывает подсказки муралов", async ({ page }) => {
+  const fuji = getMural("fuji")!;
+
   await page.addInitScript(([key, value]) => {
     localStorage.setItem(key, value as string);
   }, [
@@ -189,7 +208,7 @@ test("кабинет показывает подсказки муралов", as
 
   const hints = page
     .locator(".account-item")
-    .filter({ hasText: /^Фудзи/ })
+    .filter({ hasText: new RegExp(`^${fuji.jp}`) })
     .last();
   await expect(hints).toContainText("Истрачено: 1");
   await expect(hints).toContainText("Осталось: 2 / 3");

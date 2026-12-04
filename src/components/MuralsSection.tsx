@@ -12,6 +12,7 @@ import {
   buildSectors,
   inkProgress,
   isMuralSolved,
+  muralTitle,
   murals,
   sectorTotals,
   type Mural,
@@ -120,7 +121,6 @@ export function MuralsSection() {
   };
 
   const renderMural = (mural: Mural) => {
-    const name = locale === "ru" ? mural.ru : mural.en;
     const item = progress[mural.id];
     const size = mural.sectorSizes.includes(10) ? 10 : mural.sectorSizes[0];
     const empty = Array<Cell>(mural.width * mural.height).fill(0);
@@ -132,7 +132,7 @@ export function MuralsSection() {
     const total = item?.total ?? fallbackTotal;
     const percent = item?.percent ?? 0;
     const assembled = item?.assembled ?? false;
-    const title = assembled ? name : mural.jp;
+    const title = muralTitle(mural, assembled, locale);
 
     return (
       <article key={mural.id} className="mural-card">

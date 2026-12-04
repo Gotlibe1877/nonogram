@@ -19,6 +19,7 @@ import {
   isMuralSolved,
   isSectorSolved,
   isWholeCluesSolved,
+  muralTitle,
   murals,
   sectorCrop,
   sectorTotals,
@@ -201,6 +202,13 @@ describe("прогресс картины", () => {
     const firstInk = missing.findIndex((cell) => cell === 1);
     missing[firstInk] = 0;
     expect(isMuralSolved(fixture, missing)).toBe(false);
+  });
+
+  it("до сборки показывает японское имя, после — язык интерфейса", () => {
+    expect(muralTitle(fixture, false, "ru")).toBe(fixture.jp);
+    expect(muralTitle(fixture, false, "en")).toBe(fixture.jp);
+    expect(muralTitle(fixture, true, "ru")).toBe(fixture.ru);
+    expect(muralTitle(fixture, true, "en")).toBe(fixture.en);
   });
 
   it("в наборе есть мурал, и он не пустой", () => {
