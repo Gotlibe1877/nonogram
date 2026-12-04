@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { withBase } from "@/lib/basePath";
 import {
   DONATE_URL,
+  SBP_APP_URL,
   SBP_QR_IMAGE,
   sbpEnabled,
 } from "@/lib/donate";
@@ -166,6 +167,15 @@ export function DonateDialog({
               <li>{t("donate.sbpStep2")}</li>
               <li>{t("donate.sbpStep3")}</li>
             </ol>
+            <a
+              className="btn btn--ghost donate-sbp-open"
+              href={SBP_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackDonate("donate/sber")}
+            >
+              {t("donate.sbpOpen")}
+            </a>
           </div>
         ) : null}
 

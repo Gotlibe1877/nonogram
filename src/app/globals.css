@@ -1281,6 +1281,7 @@
       color: var(--muted); font-size: 12.5px; line-height: 1.6;
     }
     .donate-steps li + li { margin-top: 4px; }
+    .donate-sbp-open { margin-top: 14px; }
     .donate__note {
       max-width: 40ch; margin: 18px auto 0;
       color: var(--muted); font-size: 12px; line-height: 1.55;

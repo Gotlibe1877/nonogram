@@ -25,4 +25,8 @@ export const DONATE_URL = sanitizeDonateUrl(
 export const SBP_QR_IMAGE = "/donate/sbp-qr.png";
 export const sbpEnabled = true;
 
+/** Ссылка из QR: открывает получателя в СберБанк Онлайн. */
+export const SBP_APP_URL =
+  "https://www.sberbank.ru/ru/choise_bank?requisiteNumber=79277380320&bankCode=100000000111";
+
 export const donateEnabled = DONATE_URL.length > 0 || sbpEnabled;

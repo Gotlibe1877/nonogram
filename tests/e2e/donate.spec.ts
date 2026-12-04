@@ -28,6 +28,11 @@ test("окно доната: карта и СБП", async ({ page }) => {
   await expect(dialog.locator(".donate-steps")).toContainText(
     "Откройте приложение банка",
   );
+  const sber = dialog.getByRole("link", {
+    name: "Открыть в СберБанк Онлайн",
+  });
+  await expect(sber).toHaveAttribute("href", /sberbank\.ru/);
+  await expect(sber).toHaveAttribute("target", "_blank");
 
   await dialog.getByRole("button", { name: "Закрыть" }).click();
   await expect(dialog).toBeHidden();
