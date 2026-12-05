@@ -54,14 +54,10 @@ systemctl status caddy
 https://api.nonogramka.ru/_/
 ```
 
-Создайте администратора.
+Создайте администратора. Коллекции `users` и `progress` уже создаются миграцией
+`pb_migrations/1765000000_create_progress.js` при старте сервиса — вручную их создавать не нужно.
 
-Коллекции:
-
-- `users` — встроенная auth-коллекция;
-- `progress` — поля `user` (relation → users) и `data` (json).
-
-Правила `progress`:
+Правила `progress` задаются в миграции и выглядят так:
 
 ```text
 list:   @request.auth.id != "" && user = @request.auth.id

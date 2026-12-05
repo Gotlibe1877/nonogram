@@ -73,6 +73,7 @@ ssh -i ~/.ssh/nonogramka_deploy root@195.19.12.141
 | `/opt/nonogram` | клон репозитория |
 | `/var/www/nonogram` | собранный статический фронтенд |
 | `/var/lib/pocketbase` | данные PocketBase и SQLite |
+| `/opt/nonogram/pb_migrations` | миграции схемы PocketBase |
 | `/opt/pocketbase/pocketbase` | бинарник PocketBase |
 | `/var/backups/nonogram` | бэкапы базы |
 | `caddy` | HTTPS, статика и reverse proxy |
@@ -80,16 +81,30 @@ ssh -i ~/.ssh/nonogramka_deploy root@195.19.12.141
 | `api.nonogramka.ru` | PocketBase |
 | `nonogramka.ru` | фронтенд |
 
+## Что уже работает на сервере
+
+| Компонент | Версия / состояние |
+|---|---|
+| Caddy | 2.11.9, слушает 80/443, конфиг `/etc/caddy/Caddyfile` |
+| PocketBase | 0.40.6, слушает `127.0.0.1:8090` |
+| Схема БД | миграция `pb_migrations/1765000000_create_progress.js` |
+| Коллекции | `users`, `progress` (уникальный индекс по `user`) |
+| Фронтенд | собран с `NEXT_PUBLIC_API_URL`, лежит в `/var/www/nonogram` |
+| Firewall | UFW: 22, 80, 443 |
+
 ## Текущий статус
 
 - [x] домен куплен;
 - [x] VPS создан и активен;
 - [x] SSH-ключ добавлен в аккаунт Рег.облака;
-- [ ] SSH-ключ добавлен на сервер через консоль;
-- [ ] DNS переключён на VPS;
-- [ ] Caddy и PocketBase установлены;
-- [ ] коллекции и SMTP настроены;
-- [ ] фронтенд собран с `NEXT_PUBLIC_API_URL`;
+- [x] SSH-ключ добавлен на сервер, вход по ключу работает;
+- [ ] DNS переключён на VPS (зона `nonogramka.ru` ещё не отдаётся из `.ru`);
+- [x] Caddy и PocketBase установлены и запущены;
+- [x] коллекции созданы миграцией;
+- [ ] первый администратор PocketBase создан;
+- [ ] SMTP настроен;
+- [x] фронтенд собран с `NEXT_PUBLIC_API_URL` и залит на сервер;
+- [ ] HTTPS-сертификаты выданы;
 - [ ] аккаунты и синхронизация проверены.
 
 ## Команды развёртывания
