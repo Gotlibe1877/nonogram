@@ -269,6 +269,7 @@ const ru = {
     "Спокойные японские кроссворды. Без таймеров на виду, без рекламы и без спешки.",
   "footer.play": "Играть",
   "footer.more": "Ещё",
+  "footer.privacy": "Конфиденциальность",
   "footer.top": "Наверх",
   "footer.copy": "© 2026 Нонограм · сделано неспешно",
 
@@ -536,6 +537,7 @@ const en: Record<MessageKey, ReactNode> = {
     "Quiet Japanese puzzles. No timers in sight, no ads, no rush.",
   "footer.play": "Play",
   "footer.more": "More",
+  "footer.privacy": "Privacy",
   "footer.top": "Back to top",
   "footer.copy": "© 2026 Nonogram · made unhurriedly",
 

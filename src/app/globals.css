@@ -524,6 +524,27 @@
     }
     .quote__seal { flex: none; width: 46px; height: 46px; font-size: 24px; }
 
+    /* ---------------- privacy ---------------- */
+    .privacy { max-width: 900px; }
+    .privacy .section__title,
+    .privacy .section__lead { overflow-wrap: anywhere; }
+    .privacy__body {
+      display: flex; flex-direction: column; gap: 22px;
+      margin-top: 28px; max-width: 68ch;
+      color: var(--sumi-soft); font-size: 14px; line-height: 1.75;
+    }
+    .privacy__body h2 {
+      margin: 0 0 6px;
+      color: var(--sumi);
+      font-family: var(--serif); font-size: 22px; font-weight: 600;
+    }
+    .privacy__body p { margin: 0 0 8px; }
+    .privacy__body ul { margin: 8px 0; padding-left: 20px; }
+    .privacy__body li + li { margin-top: 4px; }
+    .privacy__body a { color: var(--shu); text-decoration: underline; }
+    .privacy__links { margin-top: 6px !important; }
+    .privacy__meta { color: var(--muted); font-size: 12px; }
+
     /* ---------------- footer ---------------- */
     .site-footer {
       position: relative; z-index: 1;
