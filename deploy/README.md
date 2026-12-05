@@ -1,5 +1,7 @@
 # VPS: Nonogram
 
+Текущие параметры сервера и домена — `INFRASTRUCTURE.md`.
+
 Пошаговый запуск фронтенда, PocketBase и HTTPS на одном VPS.
 
 ## 1. VPS

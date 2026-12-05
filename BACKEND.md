@@ -48,6 +48,10 @@ delete: @request.auth.id != "" && user = @request.auth.id
 
 Один пользователь — одна запись `progress`. При желании добавьте уникальный индекс по `user`.
 
+## Сервер
+
+Текущий домен, IP и параметры VPS — `INFRASTRUCTURE.md`.
+
 ## Готовые файлы
 
 - `deploy/setup.sh` — первичная настройка VPS.
