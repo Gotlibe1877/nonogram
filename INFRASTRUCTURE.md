@@ -239,7 +239,8 @@ systemctl status caddy
 - скрипт срезает префикс `/nonogram` и сохраняет путь, query и hash:
   `/nonogram/privacy/?x=1#top` → `https://nonogramka.ru/privacy/?x=1#top`;
 - без JavaScript работает запасной `meta refresh` на корень домена;
-- страница помечена `noindex, nofollow`, canonical указывает на домен.
+- страница помечена `noindex, nofollow`, canonical указывает на домен;
+- глубокие ссылки Pages отдаёт со статусом 404 и тем же редиректом: для поисковика это не дубль, а браузер всё равно переходит на домен.
 
 Зачем так:
 
