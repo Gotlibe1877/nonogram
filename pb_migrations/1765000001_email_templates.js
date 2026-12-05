@@ -25,7 +25,7 @@ migrate(
     users.verificationTemplate.subject = "Подтверждение email — Нонограм";
     users.verificationTemplate.body = [
       "<p>Здравствуйте!</p>",
-      "<p>Подтвердите адрес {EMAIL} для аккаунта в «Нонограм».</p>",
+      "<p>Подтвердите адрес электронной почты для аккаунта в «Нонограм».</p>",
       '<p><a href="{APP_URL}/verify-email/?token={TOKEN}">Подтвердить email</a></p>',
       "<p>Если кнопка не открывается, скопируйте ссылку:</p>",
       "<p>{APP_URL}/verify-email/?token={TOKEN}</p>",
@@ -36,7 +36,7 @@ migrate(
     users.confirmEmailChangeTemplate.subject = "Новый email — Нонограм";
     users.confirmEmailChangeTemplate.body = [
       "<p>Здравствуйте!</p>",
-      "<p>Подтвердите смену адреса на {EMAIL}.</p>",
+      "<p>Подтвердите смену адреса электронной почты.</p>",
       "<p>{APP_URL}/_/#/auth/confirm-email-change/{TOKEN}</p>",
       "<p>— Нонограм</p>",
     ].join("\n");

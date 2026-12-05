@@ -50,6 +50,8 @@ const ru = {
   "account.cloud.resetSent":
     "Если такой email зарегистрирован, письмо отправлено. Проверьте почту и папку «Спам».",
   "account.cloud.resetError": "Не удалось отправить письмо. Попробуйте позже.",
+  "account.cloud.verifySent":
+    "Аккаунт создан. Проверьте почту и подтвердите адрес — так его не сможет занять кто-то другой.",
   "account.cloud.backToLogin": "Вернуться ко входу",
 
   "reset.eyebrow": "Восстановление",
@@ -366,6 +368,8 @@ const en: Record<MessageKey, ReactNode> = {
   "account.cloud.resetSent":
     "If this email is registered, the message is on its way. Check your inbox and spam folder.",
   "account.cloud.resetError": "Could not send the email. Try again later.",
+  "account.cloud.verifySent":
+    "Account created. Check your inbox and verify the address so nobody else can claim it.",
   "account.cloud.backToLogin": "Back to sign in",
 
   "reset.eyebrow": "Recovery",

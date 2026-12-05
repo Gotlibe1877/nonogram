@@ -7,6 +7,7 @@ import {
   login,
   readCloudAuth,
   register,
+  requestEmailVerification,
   requestPasswordReset,
   saveCloudAuth,
   type CloudAuth,
@@ -97,7 +98,17 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
       autoSynced.current = true;
       setAuth(current);
       setPassword("");
+
+      if (mode === "register") {
+        // PocketBase сам письмо не отправляет: просим подтверждение явно.
+        await requestEmailVerification(normalized).catch(() => {});
+      }
+
       await sync(current);
+
+      if (mode === "register") {
+        setMessage(t("account.cloud.verifySent") as string);
+      }
     } catch {
       setError(t("account.cloud.authError") as string);
       setBusy(false);

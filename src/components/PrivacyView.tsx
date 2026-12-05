@@ -36,18 +36,18 @@ const content = {
       },
       {
         title: "Хостинг",
-        text: "Сайт размещён на GitHub Pages. GitHub может обрабатывать технические данные запроса — IP-адрес и user-agent — для выдачи страниц, по своей политике конфиденциальности.",
+        text: "Сайт и серверная часть размещены на сервере в России (Рег.облако). Сервер обрабатывает технические данные запроса — IP-адрес и user-agent — чтобы выдать страницу и обеспечить вход в аккаунт. Старый адрес на GitHub Pages теперь только перенаправляет на основной домен.",
       },
       {
         title: "Аккаунты и облако",
-        text: "Если включена облачная синхронизация, при регистрации на сервере хранятся email, хеш пароля, прогресс, подсказки, оценки и настройки. Эти данные нужны только для входа и синхронизации; мы не продаём их и не используем для рекламы.",
+        text: "Аккаунт создаётся по желанию. На сервере хранятся email, хеш пароля, прогресс, подсказки, оценки и настройки — только для входа и синхронизации между устройствами. Мы не продаём эти данные и не используем их для рекламы. Служебные письма (подтверждение адреса и сброс пароля) отправляются через почтовый сервис с адреса noreply@nonogramka.ru.",
       },
       {
         title: "Чего на сайте нет",
         list: [
           "рекламы и рекламных cookies;",
           "продажи данных третьим лицам;",
-          "аккаунтов и серверного хранения прогресса, пока облако выключено;",
+          "скрытой регистрации: аккаунт появляется только после вашего решения;",
           "скрытого сбора email или телефона.",
         ],
       },
@@ -93,11 +93,11 @@ const content = {
       },
       {
         title: "Hosting",
-        text: "The site is hosted on GitHub Pages. GitHub may process technical request data — IP address and user-agent — to serve pages, under its own privacy policy.",
+        text: "The site and backend run on a server in Russia (Reg.cloud). The server processes technical request data — IP address and user-agent — to serve pages and support account sign-in. The old GitHub Pages address now only redirects to the main domain.",
       },
       {
         title: "Accounts and cloud",
-        text: "If cloud sync is enabled, registration stores your email, password hash, progress, hints, ratings and settings on the server. This data is used only for sign-in and sync; we do not sell it or use it for advertising.",
+        text: "An account is optional. The server stores your email, password hash, progress, hints, ratings and settings only for sign-in and cross-device sync. We do not sell this data or use it for advertising. Service emails (address verification and password reset) are sent through a mail provider from noreply@nonogramka.ru.",
       },
       {
         title: "What the site does not do",
