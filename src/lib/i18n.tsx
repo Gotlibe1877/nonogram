@@ -52,6 +52,10 @@ const ru = {
   "account.cloud.resetError": "Не удалось отправить письмо. Попробуйте позже.",
   "account.cloud.verifySent":
     "Аккаунт создан. Проверьте почту и подтвердите адрес — так его не сможет занять кто-то другой.",
+  "account.cloud.export": "Скачать из облака",
+  "account.cloud.exportDone": "Файл с облачным прогрессом сохранён.",
+  "account.cloud.exportEmpty": "В облаке пока нет прогресса.",
+  "account.cloud.exportError": "Не удалось скачать облачный прогресс.",
   "account.cloud.delete": "Удалить аккаунт",
   "account.cloud.deleteLead":
     "Аккаунт и облачный прогресс удаляются навсегда. Отменить это нельзя.",
@@ -383,6 +387,10 @@ const en: Record<MessageKey, ReactNode> = {
   "account.cloud.resetError": "Could not send the email. Try again later.",
   "account.cloud.verifySent":
     "Account created. Check your inbox and verify the address so nobody else can claim it.",
+  "account.cloud.export": "Download cloud copy",
+  "account.cloud.exportDone": "Cloud progress saved to a file.",
+  "account.cloud.exportEmpty": "No cloud progress yet.",
+  "account.cloud.exportError": "Could not download cloud progress.",
   "account.cloud.delete": "Delete account",
   "account.cloud.deleteLead":
     "The account and cloud progress are deleted forever. This cannot be undone.",

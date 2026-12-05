@@ -167,6 +167,18 @@ export async function logout() {
   clearCloudAuth();
 }
 
+/** Отмечает активность аккаунта: по ней удаляются заброшенные аккаунты. */
+export async function touchAccount(auth: CloudAuth): Promise<void> {
+  return requestVoid(
+    `/api/collections/users/records/${encodeURIComponent(auth.record.id)}`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ lastSeenAt: new Date().toISOString() }),
+    },
+    auth.token,
+  );
+}
+
 /**
  * Удаляет аккаунт навсегда: пароль подтверждает, что действие выполняет владелец.
  * Запись пользователя удаляется каскадом вместе с облачным прогрессом.

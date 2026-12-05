@@ -5,12 +5,14 @@ import {
   apiEnabled,
   clearCloudAuth,
   deleteAccount,
+  fetchCloudProgress,
   login,
   readCloudAuth,
   register,
   requestEmailVerification,
   requestPasswordReset,
   saveCloudAuth,
+  touchAccount,
   type CloudAuth,
 } from "@/lib/api";
 import { resetProgress } from "@/lib/account";
@@ -48,6 +50,8 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
         await syncCloud(current, window.localStorage);
         onSynced();
         setMessage(t("account.cloud.synced") as string);
+        // Тихая отметка активности для удаления заброшенных аккаунтов.
+        void touchAccount(current).catch(() => {});
       } catch {
         setError(t("account.cloud.error") as string);
       } finally {
@@ -128,6 +132,39 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
     }
   };
 
+  const exportCloud = async (current: CloudAuth) => {
+    setBusy(true);
+    setError(null);
+    setMessage(null);
+
+    try {
+      const record = await fetchCloudProgress(current);
+      if (!record) {
+        setMessage(t("account.cloud.exportEmpty") as string);
+        return;
+      }
+
+      const blob = new Blob([JSON.stringify(record.data, null, 2)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = `nonogram-cloud-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+
+      setMessage(t("account.cloud.exportDone") as string);
+    } catch {
+      setError(t("account.cloud.exportError") as string);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const leave = () => {
     clearCloudAuth();
     setAuth(null);
@@ -196,6 +233,14 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
               onClick={() => void sync(auth)}
             >
               {busy ? t("account.cloud.syncing") : t("account.cloud.sync")}
+            </button>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              disabled={busy}
+              onClick={() => void exportCloud(auth)}
+            >
+              {t("account.cloud.export")}
             </button>
             <button type="button" className="btn btn--ghost" onClick={leave}>
               {t("account.cloud.logout")}
