@@ -1,0 +1,114 @@
+# VPS: Nonogram
+
+Пошаговый запуск фронтенда, PocketBase и HTTPS на одном VPS.
+
+## 1. VPS
+
+Минимум:
+
+- Ubuntu 24.04;
+- 2 ГБ RAM;
+- 2 vCPU;
+- 20–40 ГБ SSD;
+- root или sudo;
+- SSH-ключ.
+
+Подойдёт российский провайдер: Timeweb, Beget, reg.ru, Selectel.
+
+## 2. DNS
+
+В панели reg.ru замените старые A-записи:
+
+```text
+A     @      <IP VPS>
+A     www    <IP VPS>
+A     api    <IP VPS>
+```
+
+Старый `95.163.244.138` нужно убрать, если Host-0 не используется.
+
+## 3. Установка
+
+Скопируйте репозиторий или папку `deploy/` на VPS и выполните:
+
+```bash
+sudo sh deploy/setup.sh
+```
+
+Скрипт поставит Caddy, PocketBase, systemd-сервис и UFW.
+
+Проверьте:
+
+```bash
+systemctl status pocketbase
+systemctl status caddy
+```
+
+## 4. PocketBase
+
+Откройте:
+
+```text
+https://api.nonogramka.ru/_/
+```
+
+Создайте администратора.
+
+Коллекции:
+
+- `users` — встроенная auth-коллекция;
+- `progress` — поля `user` (relation → users) и `data` (json).
+
+Правила `progress`:
+
+```text
+list:   @request.auth.id != "" && user = @request.auth.id
+view:   @request.auth.id != "" && user = @request.auth.id
+create: @request.auth.id != "" && @request.body.user = @request.auth.id
+update: @request.auth.id != "" && user = @request.auth.id
+delete: @request.auth.id != "" && user = @request.auth.id
+```
+
+В Settings → Mail settings подключите SMTP.
+
+## 5. Фронтенд
+
+Соберите статический сайт под корень домена:
+
+```bash
+export PATH="$HOME/.local/node/bin:$PATH"
+NEXT_PUBLIC_BASE_PATH="" \
+NEXT_PUBLIC_API_URL="https://api.nonogramka.ru" \
+NEXT_PUBLIC_DONATE_URL="https://yoomoney.ru/to/4100119701710828" \
+npm run build
+```
+
+Скопируйте `out/` на VPS:
+
+```bash
+rsync -az --delete out/ root@<IP VPS>:/var/www/nonogram/
+```
+
+Caddy сам выдаст HTTPS.
+
+## 6. Проверка
+
+- `https://nonogramka.ru` — сайт;
+- `https://api.nonogramka.ru/_/` — админка PocketBase;
+- регистрация в кабинете;
+- прогресс на другом устройстве;
+- SMTP-письмо сброса пароля.
+
+## 7. Бэкапы
+
+Добавьте в cron:
+
+```cron
+15 3 * * * /opt/nonogram/deploy/backup.sh >> /var/log/nonogram-backup.log 2>&1
+```
+
+Проверьте восстановление из копии.
+
+## 8. Обновление сайта
+
+Повторите сборку и `rsync`. Для автоматизации можно добавить GitHub Actions с SSH-ключом, но только после ручной проверки.

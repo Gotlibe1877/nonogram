@@ -48,6 +48,14 @@ delete: @request.auth.id != "" && user = @request.auth.id
 
 Один пользователь — одна запись `progress`. При желании добавьте уникальный индекс по `user`.
 
+## Готовые файлы
+
+- `deploy/setup.sh` — первичная настройка VPS.
+- `deploy/Caddyfile` — домены и reverse proxy.
+- `deploy/pocketbase.service` — systemd.
+- `deploy/backup.sh` — бэкап SQLite.
+- `deploy/README.md` — пошаговый запуск.
+
 ## Установка
 
 ```bash

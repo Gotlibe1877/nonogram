@@ -1,0 +1,11 @@
+# Замените домены, если они другие.
+nonogramka.ru, www.nonogramka.ru {
+    root * /var/www/nonogram
+    encode zstd gzip
+    try_files {path} {path}/ {path}.html /404.html
+    file_server
+}
+
+api.nonogramka.ru {
+    reverse_proxy 127.0.0.1:8090
+}
