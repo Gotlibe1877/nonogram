@@ -33,9 +33,9 @@ jobs:
           NEXT_PUBLIC_GOATCOUNTER_CODE: ${{ vars.NEXT_PUBLIC_GOATCOUNTER_CODE }}
           NEXT_PUBLIC_DONATE_URL: ${{ vars.NEXT_PUBLIC_DONATE_URL }}
           NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
-      - name: Fix font paths for Pages
-        run: |
-          find out/_next -name '*.css' -print0 | xargs -0 sed -i 's|url(/fonts/|url(/nonogram/fonts/|g; s|url("/fonts/|url("/nonogram/fonts/|g'
+      # Зеркало больше не отдаёт копию сайта: старые ссылки ведут на основной домен.
+      - name: Replace mirror with redirect
+        run: node scripts/make-pages-redirect.mjs out
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

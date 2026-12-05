@@ -181,7 +181,7 @@ PocketBase при первом старте создаёт служебного 
 | Переменная | Для VPS | По умолчанию (GitHub Pages) |
 |---|---|---|
 | `NEXT_PUBLIC_BASE_PATH` | пусто | `/nonogram` |
-| `NEXT_PUBLIC_SITE_URL` | `https://nonogramka.ru` | `https://gotlibe1877.github.io` |
+| `NEXT_PUBLIC_SITE_URL` | `https://nonogramka.ru` | не используется: на Pages только редирект |
 | `NEXT_PUBLIC_API_URL` | `https://api.nonogramka.ru` | пусто |
 | `NEXT_PUBLIC_DONATE_URL` | `https://yoomoney.ru/to/4100119701710828` | то же |
 
@@ -228,14 +228,42 @@ systemctl status caddy
 
 ## Зеркало на GitHub Pages
 
-Старый адрес `https://gotlibe1877.github.io/nonogram/` продолжает работать и
-деплоится из `main` workflow `pages.yml`.
+`https://gotlibe1877.github.io/nonogram/` больше не отдаёт копию сайта — это
+**страница-редирект** на `https://nonogramka.ru` (решение 05.12.2026, вариант 3).
 
-- На Pages сборка идёт с `NEXT_PUBLIC_BASE_PATH=/nonogram` и `NEXT_PUBLIC_SITE_URL=https://gotlibe1877.github.io`.
-- `NEXT_PUBLIC_API_URL` в GitHub Variables пока пустой, поэтому на зеркале блок «Облако» скрыт.
-- Если включить API и там, аккаунты будут общими: CORS в PocketBase открыт (`*`).
+Как устроено:
 
-Решение об отключении зеркала или редиректе на `nonogramka.ru` не принято.
+- workflow `pages.yml` собирает сайт, прогоняет тесты и `check:art`, а затем
+  заменяет содержимое `out/` скриптом `scripts/make-pages-redirect.mjs`;
+- в артефакте остаются только `index.html`, `404.html` и `.nojekyll`;
+- скрипт срезает префикс `/nonogram` и сохраняет путь, query и hash:
+  `/nonogram/privacy/?x=1#top` → `https://nonogramka.ru/privacy/?x=1#top`;
+- без JavaScript работает запасной `meta refresh` на корень домена;
+- страница помечена `noindex, nofollow`, canonical указывает на домен.
+
+Зачем так:
+
+- прогресс и аккаунты живут в одном origin, а не расходятся между адресами;
+- нет дублей контента для поисковиков;
+- старые закладки и внешние ссылки не ломаются;
+- поддерживается одна сборка вместо двух.
+
+Минус: полноценного резерва больше нет — при недоступности VPS редирект ведёт
+на недоступный домен.
+
+Поменять адрес редиректа можно переменными окружения при сборке:
+
+```bash
+REDIRECT_TARGET=https://example.com REDIRECT_PREFIX=/nonogram \
+  node scripts/make-pages-redirect.mjs out
+```
+
+Проверка после деплоя:
+
+```bash
+curl -s https://gotlibe1877.github.io/nonogram/ | grep -o 'noindex[^"]*'
+curl -s https://gotlibe1877.github.io/nonogram/privacy/ | grep -o 'nonogramka.ru'
+```
 
 ## Типичные проблемы
 

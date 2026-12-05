@@ -279,12 +279,11 @@ npm run check:art
 - Основной сайт: `https://nonogramka.ru/` на VPS (Рег.облако, Ubuntu 26.04), HTTPS от Caddy.
 - API: `https://api.nonogramka.ru/` — PocketBase 0.40.6 за Caddy, слушает `127.0.0.1:8090`.
 - Параметры сервера, DNS и SSH — `INFRASTRUCTURE.md`; запуск — `deploy/README.md`, схема — `BACKEND.md`.
-- Зеркало GitHub Pages: `https://gotlibe1877.github.io/nonogram/`, HTTPS.
-- Сборка и публикация зеркала — `.github/workflows/pages.yml` при пуше в `main`.
-- Для Pages задаётся `NEXT_PUBLIC_BASE_PATH=/nonogram`; локально переменная пустая, dev открывается в корне.
+- Старый адрес `https://gotlibe1877.github.io/nonogram/` — **страница-редирект** на `nonogramka.ru`, а не копия сайта (решение 05.12.2026, вариант 3). Путь, query и hash сохраняются.
+- Workflow `pages.yml` собирает сайт и прогоняет тесты, затем `scripts/make-pages-redirect.mjs` заменяет `out/` на `index.html` + `404.html`.
+- Редирект помечен `noindex, nofollow`, canonical указывает на домен; есть запасной `meta refresh` без JS.
 - Для VPS: `NEXT_PUBLIC_BASE_PATH` пустая, `NEXT_PUBLIC_SITE_URL=https://nonogramka.ru`, `NEXT_PUBLIC_API_URL=https://api.nonogramka.ru`.
-- `NEXT_PUBLIC_SITE_URL` задаёт canonical, OG-теги, `sitemap.xml` и `robots.txt`; по умолчанию — адрес Pages.
-- После сборки workflow подставляет префикс в пути шрифтов внутри `out/_next/**/*.css`.
+- `NEXT_PUBLIC_SITE_URL` задаёт canonical, OG-теги, `sitemap.xml` и `robots.txt`; по умолчанию — адрес Pages (используется локально и в тестах).
 - Vercel: проект `nonogram` создан, но домен `*.vercel.app` из сети автора не открывается (`ERR_TIMED_OUT`), поэтому не используется.
 - API развёрнут: PocketBase на VPS в РФ, `api.nonogramka.ru`; домен и сервер куплены 05.12.2026.
 
