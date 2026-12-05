@@ -27,7 +27,7 @@ NEXT_PUBLIC_API_URL=https://api.nonogramka.ru
 | PocketBase | 0.40.6, systemd-сервис `pocketbase`, `127.0.0.1:8090` |
 | Схема | миграция `pb_migrations/1765000000_create_progress.js` |
 | Коллекции | `users`, `progress`, уникальный индекс `idx_progress_user` |
-| Администратор | создан (email — в `INFRASTRUCTURE.md`) |
+| Администратор | создан; email и пароль — только у владельца |
 | SMTP | не настроен |
 | Бэкап | `/etc/cron.d/nonogram-backup`, ежедневно 03:15 |
 | Проверка | регистрация, вход и синхронизация на двух сессиях — успешно |
