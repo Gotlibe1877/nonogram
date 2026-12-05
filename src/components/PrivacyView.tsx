@@ -47,6 +47,10 @@ const content = {
         text: "Удалить аккаунт можно самостоятельно в кабинете: кнопка «Удалить аккаунт», подтверждение паролем. Вместе с аккаунтом сразу удаляются облачный прогресс, подсказки, оценки, настройки и сам адрес. Локальный прогресс в браузере остаётся, если не поставить галочку «Удалить прогресс и из этого браузера».",
       },
       {
+        title: "Срок хранения",
+        text: "Аккаунт, в который не входили больше 12 месяцев, удаляется автоматически вместе с облачным прогрессом. Облачную копию можно скачать в кабинете кнопкой «Скачать из облака».",
+      },
+      {
         title: "Согласие",
         text: "Аккаунт создаётся только с вашего согласия: при регистрации нужно подтвердить согласие с этой политикой. Согласие можно отозвать в любой момент, удалив аккаунт.",
       },
@@ -110,6 +114,10 @@ const content = {
       {
         title: "Deleting an account",
         text: "You can delete your account yourself in the account area: the “Delete account” button, confirmed with your password. The account, cloud progress, hints, ratings, settings and the email address are removed immediately. Progress in this browser stays unless you tick “Also erase progress in this browser”.",
+      },
+      {
+        title: "Retention",
+        text: "An account with no sign-in for more than 12 months is deleted automatically along with its cloud progress. You can download a cloud copy in the account area with the “Download cloud copy” button.",
       },
       {
         title: "Consent",

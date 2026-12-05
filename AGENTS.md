@@ -39,3 +39,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Сборка под VPS: `NEXT_PUBLIC_BASE_PATH=""`, `NEXT_PUBLIC_SITE_URL=https://nonogramka.ru`, `NEXT_PUBLIC_API_URL=https://api.nonogramka.ru`; готовый `out/` заливается в `/var/www/nonogram`.
 - Пароли, приватные ключи, пароли приложений и API-токены не попадают ни в репозиторий, ни в `INFRASTRUCTURE.md`, ни в чат.
 - Самостоятельное удаление аккаунта и обязательное согласие с политикой при регистрации — требования 152-ФЗ; не убирать их из интерфейса и не отключать правила удаления в PocketBase.
+- Срок хранения аккаунта — 365 дней без входа: поле `lastSeenAt` обновляется при входе и синхронизации, чистит хук `pb_hooks/main.pb.js`. Менять срок только по решению владельца.
