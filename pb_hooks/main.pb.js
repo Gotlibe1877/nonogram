@@ -1,5 +1,7 @@
 /// <reference path="../../pb_data/types.d.ts" />
 
+console.log("[hooks] cleanup-inactive-users: ежедневно в 04:30");
+
 // Удаляет аккаунты, в которые не входили больше года.
 // lastSeenAt обновляет фронтенд при каждом входе и синхронизации.
 cronAdd("cleanup-inactive-users", "30 4 * * *", () => {
