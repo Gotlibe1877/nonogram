@@ -276,12 +276,17 @@ npm run check:art
 
 ## 8. Хостинг
 
-- GitHub Pages: `https://gotlibe1877.github.io/nonogram/`, HTTPS.
-- Сборка и публикация — `.github/workflows/pages.yml` при пуше в `main`.
+- Основной сайт: `https://nonogramka.ru/` на VPS (Рег.облако, Ubuntu 26.04), HTTPS от Caddy.
+- API: `https://api.nonogramka.ru/` — PocketBase 0.40.6 за Caddy, слушает `127.0.0.1:8090`.
+- Параметры сервера, DNS и SSH — `INFRASTRUCTURE.md`; запуск — `deploy/README.md`, схема — `BACKEND.md`.
+- Зеркало GitHub Pages: `https://gotlibe1877.github.io/nonogram/`, HTTPS.
+- Сборка и публикация зеркала — `.github/workflows/pages.yml` при пуше в `main`.
 - Для Pages задаётся `NEXT_PUBLIC_BASE_PATH=/nonogram`; локально переменная пустая, dev открывается в корне.
+- Для VPS: `NEXT_PUBLIC_BASE_PATH` пустая, `NEXT_PUBLIC_SITE_URL=https://nonogramka.ru`, `NEXT_PUBLIC_API_URL=https://api.nonogramka.ru`.
+- `NEXT_PUBLIC_SITE_URL` задаёт canonical, OG-теги, `sitemap.xml` и `robots.txt`; по умолчанию — адрес Pages.
 - После сборки workflow подставляет префикс в пути шрифтов внутри `out/_next/**/*.css`.
 - Vercel: проект `nonogram` создан, но домен `*.vercel.app` из сети автора не открывается (`ERR_TIMED_OUT`), поэтому не используется.
-- Будущий API: PocketBase на VPS в РФ, `api.nonogramka.ru`. Покупка домена и сервера отложена до готовности личного кабинета и синхронизации (решение 29.11.2026).
+- API развёрнут: PocketBase на VPS в РФ, `api.nonogramka.ru`; домен и сервер куплены 05.12.2026.
 
 ### Производительность
 
@@ -328,12 +333,12 @@ npm run check:art
 
 ### Дальше
 
-- Аккаунт на PocketBase: вход по email и Google, данные в РФ.
-- Целевой адрес: `nonogramka.ru`, API `api.nonogramka.ru`. Регистрация домена и аренда VPS отложены до готовности кабинета и синхронизации (решение 29.11.2026). Памятка: `/home/gotlibe/.opencode/plan/deferred-domain-and-server.md`.
+- Аккаунт на PocketBase: вход по email и паролю; Google OAuth отложен. Данные — на VPS в РФ.
+- Адрес: `nonogramka.ru`, API `api.nonogramka.ru`. Домен и VPS куплены и настроены 05.12.2026.
 - Синхронизация: localStorage остаётся офлайн-источником, облако — вторая копия; слияние по головоломкам, победа и рекорд не теряются.
 - Донаты уже работают как разовая внешняя ссылка; подписки, история платежей и привязка к аккаунту в этот этап не входят.
-- Порядок: вход и слой синхронизации → развёртывание PocketBase → достижения.
-- До покупки сервера реальная почта, OAuth и синхронизация между устройствами не проверяются.
+- Порядок: вход и слой синхронизации → развёртывание PocketBase → SMTP → достижения.
+- Синхронизация между устройствами проверена вживую; почта (SMTP), подтверждение email и сброс пароля ещё не настроены.
 
 ## 12. Админка
 

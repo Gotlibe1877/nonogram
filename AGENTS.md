@@ -34,3 +34,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Новая картина: источник только CC0/public domain, автор и лицензия — в `SOURCE.md`; сначала 10 ч/б вариантов в `murals/<id>/variants/`, владелец утверждает финальный вариант, затем `image.png`; размер переменный, стороны кратны 10 (обычно 100–150 по большей стороне); папка `variants/` не коммитится; фиксы по умолчанию не добавлять.
 - У каждой картины обязателен `release` в `mural.json` (`YYYY-MM`). Коллекция группируется по месяцам: последний открыт, старые свёрнуты, раскрытые месяцы хранятся в `nonogram:mural-months`.
 - Название картины до сборки — только `jp`; после сборки — `ru` или `en` по языку интерфейса. Правило действует на странице, в карточке и в кабинете (оба списка).
+- Сайт живёт на `https://nonogramka.ru` (VPS), API — на `https://api.nonogramka.ru` (PocketBase за Caddy); GitHub Pages остаётся зеркалом. Параметры — `INFRASTRUCTURE.md`, запуск — `deploy/README.md`.
+- Схема PocketBase меняется только миграцией в `pb_migrations/`, руками в админке — никогда: миграции применяются при старте сервиса и должны воспроизводить базу с нуля.
+- Сборка под VPS: `NEXT_PUBLIC_BASE_PATH=""`, `NEXT_PUBLIC_SITE_URL=https://nonogramka.ru`, `NEXT_PUBLIC_API_URL=https://api.nonogramka.ru`; готовый `out/` заливается в `/var/www/nonogram`.
+- Пароли, приватные ключи, пароли приложений и API-токены не попадают ни в репозиторий, ни в `INFRASTRUCTURE.md`, ни в чат.

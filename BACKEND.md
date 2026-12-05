@@ -4,8 +4,8 @@
 
 ## Архитектура
 
-- Frontend: текущий Next.js, GitHub Pages или VPS.
-- Backend: PocketBase, `api.nonogramka.ru`.
+- Frontend: статический Next.js на VPS (`https://nonogramka.ru`), зеркало на GitHub Pages.
+- Backend: PocketBase 0.40.6, `https://api.nonogramka.ru`.
 - HTTPS: Caddy.
 - Почта: SMTP для подтверждения email и сброса пароля.
 - Прогресс: JSON-документ пользователя в коллекции `progress`.
@@ -17,6 +17,27 @@ NEXT_PUBLIC_API_URL=https://api.nonogramka.ru
 ```
 
 Без переменной блок «Облако» в кабинете скрыт, игра работает локально.
+
+## Текущее состояние
+
+Бэкенд развёрнут и работает с 05.12.2026.
+
+| Что | Состояние |
+|---|---|
+| PocketBase | 0.40.6, systemd-сервис `pocketbase`, `127.0.0.1:8090` |
+| Схема | миграция `pb_migrations/1765000000_create_progress.js` |
+| Коллекции | `users`, `progress`, уникальный индекс `idx_progress_user` |
+| Администратор | создан (email — в `INFRASTRUCTURE.md`) |
+| SMTP | не настроен |
+| Бэкап | `/etc/cron.d/nonogram-backup`, ежедневно 03:15 |
+| Проверка | регистрация, вход и синхронизация на двух сессиях — успешно |
+
+Проверено на живом API:
+
+- регистрация и вход возвращают 200;
+- прогресс загружается и скачивается;
+- чужой пользователь видит 0 записей, чужую запись получает 404, записать чужой прогресс не может;
+- повторная запись прогресса одного пользователя блокируется уникальным индексом.
 
 ## Коллекции PocketBase
 
@@ -113,6 +134,11 @@ api.nonogramka.ru {
 
 ## SMTP
 
+Не настроен. Без него:
+
+- «Забыли пароль?» не отправляет письмо;
+- email при регистрации не подтверждается, адрес может занять кто угодно.
+
 В PocketBase: Settings → Mail settings.
 
 Нужны:
@@ -122,7 +148,19 @@ api.nonogramka.ru {
 - from-адрес;
 - тестовое письмо.
 
-Без SMTP не будет подтверждения email и восстановления пароля.
+Варианты: почта на reg.ru (рядом с доменом), Яндекс 360 для домена, Mail.ru для бизнеса.
+Пароль приложения на сервер вставлять вручную, в репозиторий и чат не писать.
+
+## Обновление серверной части
+
+```bash
+ssh -i ~/.ssh/nonogramka_deploy root@195.19.12.141 \
+  'cd /opt/nonogram && git fetch --depth 1 origin main && git reset --hard origin/main \
+   && cp deploy/pocketbase.service /etc/systemd/system/ && systemctl daemon-reload \
+   && systemctl restart pocketbase'
+```
+
+Новые миграции из `pb_migrations/` применяются при старте сервиса.
 
 ## Синхронизация
 

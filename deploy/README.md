@@ -4,6 +4,9 @@
 
 Пошаговый запуск фронтенда, PocketBase и HTTPS на одном VPS.
 
+Сервер уже развёрнут по этой инструкции; текущее состояние — в `INFRASTRUCTURE.md`.
+Здесь описан порядок с нуля: при пересоздании VPS или переносе на другого провайдера.
+
 ## 1. VPS
 
 Минимум:
@@ -111,3 +114,25 @@ Caddy сам выдаст HTTPS.
 ## 8. Обновление сайта
 
 Повторите сборку и `rsync`. Для автоматизации можно добавить GitHub Actions с SSH-ключом, но только после ручной проверки.
+
+Серверную часть обновляйте отдельно:
+
+```bash
+ssh -i ~/.ssh/nonogramka_deploy root@195.19.12.141 \
+  'cd /opt/nonogram && git fetch --depth 1 origin main && git reset --hard origin/main \
+   && cp deploy/pocketbase.service /etc/systemd/system/ && systemctl daemon-reload \
+   && systemctl restart pocketbase'
+```
+
+Миграции из `pb_migrations/` применяются автоматически при старте.
+
+## 9. Если что-то пошло не так
+
+| Симптом | Причина | Решение |
+|---|---|---|
+| `dig` отдаёт `NXDOMAIN`, WHOIS — `DELEGATED` | задержка публикации в зоне `.ru` | подождать до нескольких часов, затем тикет регистратору |
+| Главная — «Страница не найдена» | `try_files` без `{path}/index.html` | обновить `deploy/Caddyfile`, `systemctl reload-or-restart caddy` |
+| Caddy отдаёт стандартную страницу «Caddy works!» | сервис запущен с дефолтным конфигом до копирования | `systemctl reload-or-restart caddy` |
+| `/_/` просит логин при отсутствии админа | служебный `__pbinstaller@example.com` | ссылка установщика из лога или `superuser upsert` |
+| Блок «Облако» не виден | сборка без `NEXT_PUBLIC_API_URL` | пересобрать `out/` и залить заново |
+| `cp: cannot stat 'deploy/pocketbase.service'` | старый `setup.sh` без `SCRIPT_DIR` | обновить репозиторий на сервере |
