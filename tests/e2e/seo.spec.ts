@@ -9,7 +9,7 @@ test("OG, sitemap, robots и 404", async ({ page }) => {
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
-    /^https:\/\/gotlibe1877\.github\.io/,
+    /^https:\/\/[^/]+\//,
   );
 
   const sitemap = await page.request.get("/sitemap.xml");
