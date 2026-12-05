@@ -76,6 +76,7 @@ delete: @request.auth.id != "" && user = @request.auth.id
 ```bash
 export PATH="$HOME/.local/node/bin:$PATH"
 NEXT_PUBLIC_BASE_PATH="" \
+NEXT_PUBLIC_SITE_URL="https://nonogramka.ru" \
 NEXT_PUBLIC_API_URL="https://api.nonogramka.ru" \
 NEXT_PUBLIC_DONATE_URL="https://yoomoney.ru/to/4100119701710828" \
 npm run build

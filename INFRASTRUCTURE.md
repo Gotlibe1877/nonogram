@@ -13,7 +13,7 @@
 | DNS | `ns1.reg.ru`, `ns2.reg.ru` |
 | WhoIs | скрыт |
 
-Целевые записи:
+Записи, которые уже стоят в reg.ru:
 
 ```text
 A  @   195.19.12.141
@@ -21,7 +21,17 @@ A  www 195.19.12.141
 A  api 195.19.12.141
 ```
 
-Старую запись `95.163.244.138` (Host-0) удалить, если хостинг не используется.
+Старая запись `95.163.244.138` (Host-0) удалена. Делегирование в зоне `.ru`
+появилось 05.12.2026 около 21:20 (Самара). `www` отдаёт 301 на основной домен.
+
+## HTTPS
+
+| Домен | Сертификат | Действует до |
+|---|---|---|
+| `nonogramka.ru` | Let's Encrypt (Caddy, автоматически) | 05.03.2027 |
+| `api.nonogramka.ru` | Let's Encrypt (Caddy, автоматически) | 05.03.2027 |
+
+Продление автоматическое, вмешиваться не нужно.
 
 ## VPS
 
@@ -98,14 +108,45 @@ ssh -i ~/.ssh/nonogramka_deploy root@195.19.12.141
 - [x] VPS создан и активен;
 - [x] SSH-ключ добавлен в аккаунт Рег.облака;
 - [x] SSH-ключ добавлен на сервер, вход по ключу работает;
-- [ ] DNS переключён на VPS (зона `nonogramka.ru` ещё не отдаётся из `.ru`);
+- [x] DNS переключён на VPS, зона `.ru` отдаёт домен;
 - [x] Caddy и PocketBase установлены и запущены;
 - [x] коллекции созданы миграцией;
 - [ ] первый администратор PocketBase создан;
 - [ ] SMTP настроен;
 - [x] фронтенд собран с `NEXT_PUBLIC_API_URL` и залит на сервер;
-- [ ] HTTPS-сертификаты выданы;
+- [x] HTTPS-сертификаты выданы и проверены;
 - [ ] аккаунты и синхронизация проверены.
+
+## Переменные сборки фронтенда
+
+| Переменная | Для VPS | По умолчанию (GitHub Pages) |
+|---|---|---|
+| `NEXT_PUBLIC_BASE_PATH` | пусто | `/nonogram` |
+| `NEXT_PUBLIC_SITE_URL` | `https://nonogramka.ru` | `https://gotlibe1877.github.io` |
+| `NEXT_PUBLIC_API_URL` | `https://api.nonogramka.ru` | пусто |
+| `NEXT_PUBLIC_DONATE_URL` | `https://yoomoney.ru/to/4100119701710828` | то же |
+
+`NEXT_PUBLIC_SITE_URL` задаёт canonical, OG-теги, `sitemap.xml` и `robots.txt`.
+
+## Обновление сайта на VPS
+
+```bash
+export PATH="$HOME/.local/node/bin:$PATH"
+NEXT_PUBLIC_BASE_PATH="" \
+NEXT_PUBLIC_SITE_URL="https://nonogramka.ru" \
+NEXT_PUBLIC_API_URL="https://api.nonogramka.ru" \
+NEXT_PUBLIC_DONATE_URL="https://yoomoney.ru/to/4100119701710828" \
+npm run build
+
+rsync -az --delete -e "ssh -i ~/.ssh/nonogramka_deploy" out/ root@195.19.12.141:/var/www/nonogram/
+```
+
+Серверный код обновляется отдельно:
+
+```bash
+ssh -i ~/.ssh/nonogramka_deploy root@195.19.12.141 \
+  'cd /opt/nonogram && git fetch --depth 1 origin main && git reset --hard origin/main && systemctl restart pocketbase'
+```
 
 ## Команды развёртывания
 
