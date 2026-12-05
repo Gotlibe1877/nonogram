@@ -1,6 +1,7 @@
 "use client";
 
 import { DocumentTitle } from "@/components/DocumentTitle";
+import { apiEnabled } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
 const EMAIL = "japcross@mail.ru";
@@ -38,11 +39,15 @@ const content = {
         text: "Сайт размещён на GitHub Pages. GitHub может обрабатывать технические данные запроса — IP-адрес и user-agent — для выдачи страниц, по своей политике конфиденциальности.",
       },
       {
+        title: "Аккаунты и облако",
+        text: "Если включена облачная синхронизация, при регистрации на сервере хранятся email, хеш пароля, прогресс, подсказки, оценки и настройки. Эти данные нужны только для входа и синхронизации; мы не продаём их и не используем для рекламы.",
+      },
+      {
         title: "Чего на сайте нет",
         list: [
           "рекламы и рекламных cookies;",
           "продажи данных третьим лицам;",
-          "аккаунтов и серверного хранения прогресса;",
+          "аккаунтов и серверного хранения прогресса, пока облако выключено;",
           "скрытого сбора email или телефона.",
         ],
       },
@@ -55,6 +60,9 @@ const content = {
       goatcounter: "Политика GoatCounter",
       github: "Политика GitHub",
     },
+    cloudOn: "Сейчас облачная синхронизация включена.",
+    cloudOff: "Сейчас облачная синхронизация выключена.",
+
   },
   en: {
     eyebrow: "Documents",
@@ -88,11 +96,15 @@ const content = {
         text: "The site is hosted on GitHub Pages. GitHub may process technical request data — IP address and user-agent — to serve pages, under its own privacy policy.",
       },
       {
+        title: "Accounts and cloud",
+        text: "If cloud sync is enabled, registration stores your email, password hash, progress, hints, ratings and settings on the server. This data is used only for sign-in and sync; we do not sell it or use it for advertising.",
+      },
+      {
         title: "What the site does not do",
         list: [
           "no ads or advertising cookies;",
           "no selling data to third parties;",
-          "no accounts or server-side progress storage;",
+          "no accounts or server-side progress storage while cloud is off;",
           "no hidden collection of email or phone numbers.",
         ],
       },
@@ -105,6 +117,9 @@ const content = {
       goatcounter: "GoatCounter privacy",
       github: "GitHub privacy",
     },
+    cloudOn: "Cloud sync is currently enabled.",
+    cloudOff: "Cloud sync is currently disabled.",
+
   },
 } as const;
 
@@ -170,6 +185,12 @@ export function PrivacyView() {
                 >
                   {copy.links.github}
                 </a>
+              </p>
+            ) : null}
+            {section.title === "Аккаунты и облако" ||
+            section.title === "Accounts and cloud" ? (
+              <p className="privacy__links">
+                {apiEnabled ? copy.cloudOn : copy.cloudOff}
               </p>
             ) : null}
           </section>

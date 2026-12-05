@@ -7,6 +7,7 @@ import {
   useState,
   type ChangeEvent,
 } from "react";
+import { AccountCloud } from "@/components/AccountCloud";
 import { AvatarPicker } from "@/components/AvatarPicker";
 import { MuralRating } from "@/components/MuralRating";
 import { DocumentTitle } from "@/components/DocumentTitle";
@@ -210,6 +211,8 @@ export function AccountView() {
         </div>
         <span className="account__badge">{t("account.local")}</span>
       </div>
+
+      <AccountCloud onSynced={refresh} />
 
       {!summary ? (
         <p className="account-empty">{t("account.loading")}</p>

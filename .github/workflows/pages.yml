@@ -31,6 +31,7 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: /nonogram
           NEXT_PUBLIC_GOATCOUNTER_CODE: ${{ vars.NEXT_PUBLIC_GOATCOUNTER_CODE }}
           NEXT_PUBLIC_DONATE_URL: ${{ vars.NEXT_PUBLIC_DONATE_URL }}
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
       - name: Fix font paths for Pages
         run: |
           find out/_next -name '*.css' -print0 | xargs -0 sed -i 's|url(/fonts/|url(/nonogram/fonts/|g; s|url("/fonts/|url("/nonogram/fonts/|g'

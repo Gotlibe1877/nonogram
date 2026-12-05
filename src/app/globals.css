@@ -1535,6 +1535,53 @@
     }
     .account-empty { padding: 24px 0; color: var(--muted); font-size: 13px; }
 
+    .account-cloud { margin-bottom: 18px; }
+    .account-cloud__head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .account-cloud__head h2 { margin: 0; }
+    .account-cloud__email {
+      color: var(--muted); font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+    .account-cloud__form {
+      display: grid; gap: 10px;
+      max-width: 420px; margin-top: 14px;
+    }
+    .account-cloud__form label {
+      display: flex; flex-direction: column; gap: 4px;
+      color: var(--muted); font-size: 12px;
+    }
+    .account-cloud__form input {
+      padding: 9px 10px;
+      border: 1px solid var(--line-strong); border-radius: 2px;
+      background: var(--washi-2); color: var(--sumi);
+      font: inherit; font-size: 13px;
+    }
+    .account-cloud__form input:focus-visible {
+      outline: 2px solid var(--kin); outline-offset: 1px;
+    }
+    .account-cloud__modes {
+      display: inline-flex; align-self: flex-start; gap: 3px;
+      padding: 3px; border: 1px solid var(--line); border-radius: 2px;
+    }
+    .account-cloud__modes button {
+      padding: 6px 10px; border: 0; border-radius: 1px;
+      background: transparent; color: var(--muted);
+      font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .account-cloud__modes button.is-active {
+      background: var(--sumi); color: var(--washi);
+    }
+    .account-cloud__actions {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+    }
+    .account-cloud__status {
+      margin: 12px 0 0; color: var(--muted); font-size: 12px;
+    }
+    .account-cloud__status.is-error { color: var(--shu); }
+
     .account-link {
       display: inline-flex; align-items: center; justify-content: center;
       gap: 8px; width: auto; padding: 0 14px 0 12px;
