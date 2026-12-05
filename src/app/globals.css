@@ -1582,6 +1582,26 @@
       cursor: pointer;
     }
     .account-cloud__link:hover { color: var(--sumi); }
+    .account-cloud__link.is-danger { color: var(--shu); }
+    .account-cloud__link.is-danger:hover { color: var(--shu-deep); }
+    .account-cloud__consent {
+      display: flex; gap: 8px; align-items: flex-start;
+      color: var(--muted); font-size: 12px; line-height: 1.45;
+    }
+    .account-cloud__consent input {
+      width: 14px; height: 14px; margin: 2px 0 0; flex: none;
+      accent-color: var(--shu);
+    }
+    .account-cloud__consent a { color: var(--shu); }
+    .account-cloud__delete {
+      border-top: 1px solid var(--line);
+      padding-top: 12px; margin-top: 12px;
+    }
+    .account-cloud__delete .account-cloud__actions { margin-top: 0; }
+    .btn--danger {
+      border-color: var(--shu); background: var(--shu); color: var(--washi);
+    }
+    .btn--danger:hover { background: var(--shu-deep); transform: translateY(-1px); }
     .account-cloud__actions {
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
     }

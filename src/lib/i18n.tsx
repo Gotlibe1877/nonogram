@@ -52,6 +52,19 @@ const ru = {
   "account.cloud.resetError": "Не удалось отправить письмо. Попробуйте позже.",
   "account.cloud.verifySent":
     "Аккаунт создан. Проверьте почту и подтвердите адрес — так его не сможет занять кто-то другой.",
+  "account.cloud.delete": "Удалить аккаунт",
+  "account.cloud.deleteLead":
+    "Аккаунт и облачный прогресс удаляются навсегда. Отменить это нельзя.",
+  "account.cloud.deletePassword": "Пароль для подтверждения",
+  "account.cloud.deleteLocal": "Удалить прогресс и из этого браузера",
+  "account.cloud.deleteAction": "Удалить навсегда",
+  "account.cloud.deleteCancel": "Отмена",
+  "account.cloud.deleteDone": "Аккаунт удалён. Локальный прогресс сохранён, если вы его не удаляли.",
+  "account.cloud.deleteError": "Не удалось удалить аккаунт. Попробуйте ещё раз.",
+  "account.cloud.deleteWrongPassword": "Неверный пароль.",
+  "account.cloud.consent": "Я согласен с",
+  "account.cloud.policy": "политикой конфиденциальности",
+  "account.cloud.consentError": "Подтвердите согласие с политикой конфиденциальности.",
   "account.cloud.backToLogin": "Вернуться ко входу",
 
   "reset.eyebrow": "Восстановление",
@@ -370,6 +383,19 @@ const en: Record<MessageKey, ReactNode> = {
   "account.cloud.resetError": "Could not send the email. Try again later.",
   "account.cloud.verifySent":
     "Account created. Check your inbox and verify the address so nobody else can claim it.",
+  "account.cloud.delete": "Delete account",
+  "account.cloud.deleteLead":
+    "The account and cloud progress are deleted forever. This cannot be undone.",
+  "account.cloud.deletePassword": "Password to confirm",
+  "account.cloud.deleteLocal": "Also erase progress in this browser",
+  "account.cloud.deleteAction": "Delete permanently",
+  "account.cloud.deleteCancel": "Cancel",
+  "account.cloud.deleteDone": "Account deleted. Local progress is kept unless you erased it.",
+  "account.cloud.deleteError": "Could not delete the account. Try again.",
+  "account.cloud.deleteWrongPassword": "Wrong password.",
+  "account.cloud.consent": "I agree to the",
+  "account.cloud.policy": "privacy policy",
+  "account.cloud.consentError": "Please accept the privacy policy.",
   "account.cloud.backToLogin": "Back to sign in",
 
   "reset.eyebrow": "Recovery",

@@ -43,6 +43,14 @@ const content = {
         text: "Аккаунт создаётся по желанию. На сервере хранятся email, хеш пароля, прогресс, подсказки, оценки и настройки — только для входа и синхронизации между устройствами. Мы не продаём эти данные и не используем их для рекламы. Служебные письма (подтверждение адреса и сброс пароля) отправляются через Яндекс с адреса nonogramka@yandex.ru.",
       },
       {
+        title: "Удаление аккаунта",
+        text: "Удалить аккаунт можно самостоятельно в кабинете: кнопка «Удалить аккаунт», подтверждение паролем. Вместе с аккаунтом сразу удаляются облачный прогресс, подсказки, оценки, настройки и сам адрес. Локальный прогресс в браузере остаётся, если не поставить галочку «Удалить прогресс и из этого браузера».",
+      },
+      {
+        title: "Согласие",
+        text: "Аккаунт создаётся только с вашего согласия: при регистрации нужно подтвердить согласие с этой политикой. Согласие можно отозвать в любой момент, удалив аккаунт.",
+      },
+      {
         title: "Чего на сайте нет",
         list: [
           "рекламы и рекламных cookies;",
@@ -98,6 +106,14 @@ const content = {
       {
         title: "Accounts and cloud",
         text: "An account is optional. The server stores your email, password hash, progress, hints, ratings and settings only for sign-in and cross-device sync. We do not sell this data or use it for advertising. Service emails (address verification and password reset) are sent through Yandex from nonogramka@yandex.ru.",
+      },
+      {
+        title: "Deleting an account",
+        text: "You can delete your account yourself in the account area: the “Delete account” button, confirmed with your password. The account, cloud progress, hints, ratings, settings and the email address are removed immediately. Progress in this browser stays unless you tick “Also erase progress in this browser”.",
+      },
+      {
+        title: "Consent",
+        text: "An account is created only with your consent: registration requires accepting this policy. You can withdraw consent at any time by deleting the account.",
       },
       {
         title: "What the site does not do",

@@ -167,6 +167,29 @@ export async function logout() {
   clearCloudAuth();
 }
 
+/**
+ * Удаляет аккаунт навсегда: пароль подтверждает, что действие выполняет владелец.
+ * Запись пользователя удаляется каскадом вместе с облачным прогрессом.
+ */
+export async function deleteAccount(
+  auth: CloudAuth,
+  password: string,
+): Promise<void> {
+  let fresh: CloudAuth;
+  try {
+    fresh = await login(auth.record.email, password);
+  } catch {
+    throw new Error("invalid-password");
+  }
+
+  await requestVoid(
+    `/api/collections/users/records/${encodeURIComponent(auth.record.id)}`,
+    { method: "DELETE" },
+    fresh.token,
+  );
+  clearCloudAuth();
+}
+
 type ProgressRecord = {
   id: string;
   data: AccountExport;

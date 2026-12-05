@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   apiEnabled,
   clearCloudAuth,
+  deleteAccount,
   login,
   readCloudAuth,
   register,
@@ -12,6 +13,8 @@ import {
   saveCloudAuth,
   type CloudAuth,
 } from "@/lib/api";
+import { resetProgress } from "@/lib/account";
+import { withBase } from "@/lib/basePath";
 import { useI18n } from "@/lib/i18n";
 import { syncCloud } from "@/lib/sync";
 
@@ -23,9 +26,13 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
   const [mode, setMode] = useState<Mode>("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteLocal, setDeleteLocal] = useState(false);
   const autoSynced = useRef(false);
 
   useEffect(() => {
@@ -85,6 +92,11 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
       return;
     }
 
+    if (mode === "register" && !consent) {
+      setError(t("account.cloud.consentError") as string);
+      return;
+    }
+
     setBusy(true);
     setError(null);
     setMessage(null);
@@ -98,6 +110,7 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
       autoSynced.current = true;
       setAuth(current);
       setPassword("");
+      setConsent(false);
 
       if (mode === "register") {
         // PocketBase сам письмо не отправляет: просим подтверждение явно.
@@ -121,6 +134,46 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
     autoSynced.current = false;
     setMessage(null);
     setError(null);
+    setDeleteOpen(false);
+    setDeletePassword("");
+    setDeleteLocal(false);
+  };
+
+  const removeAccount = async () => {
+    if (!auth) return;
+
+    if (!deletePassword) {
+      setError(t("account.cloud.deleteWrongPassword") as string);
+      return;
+    }
+
+    setBusy(true);
+    setError(null);
+    setMessage(null);
+
+    try {
+      await deleteAccount(auth, deletePassword);
+      if (deleteLocal) resetProgress(window.localStorage);
+      autoSynced.current = false;
+      setAuth(null);
+      setDeleteOpen(false);
+      setDeletePassword("");
+      setDeleteLocal(false);
+      setMessage(t("account.cloud.deleteDone") as string);
+      onSynced();
+    } catch (reason) {
+      const invalidPassword =
+        reason instanceof Error && reason.message === "invalid-password";
+      setError(
+        t(
+          invalidPassword
+            ? "account.cloud.deleteWrongPassword"
+            : "account.cloud.deleteError",
+        ) as string,
+      );
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -134,19 +187,80 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
       </div>
 
       {auth ? (
-        <div className="account-cloud__actions">
-          <button
-            type="button"
-            className="btn btn--shu"
-            disabled={busy}
-            onClick={() => void sync(auth)}
-          >
-            {busy ? t("account.cloud.syncing") : t("account.cloud.sync")}
-          </button>
-          <button type="button" className="btn btn--ghost" onClick={leave}>
-            {t("account.cloud.logout")}
-          </button>
-        </div>
+        <>
+          <div className="account-cloud__actions">
+            <button
+              type="button"
+              className="btn btn--shu"
+              disabled={busy}
+              onClick={() => void sync(auth)}
+            >
+              {busy ? t("account.cloud.syncing") : t("account.cloud.sync")}
+            </button>
+            <button type="button" className="btn btn--ghost" onClick={leave}>
+              {t("account.cloud.logout")}
+            </button>
+            <button
+              type="button"
+              className="account-cloud__link is-danger"
+              onClick={() => {
+                setDeleteOpen((open) => !open);
+                setDeletePassword("");
+                setDeleteLocal(false);
+                setError(null);
+                setMessage(null);
+              }}
+            >
+              {t("account.cloud.delete")}
+            </button>
+          </div>
+
+          {deleteOpen ? (
+            <form
+              className="account-cloud__form account-cloud__delete"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void removeAccount();
+              }}
+            >
+              <p className="account-card__lead">{t("account.cloud.deleteLead")}</p>
+              <label>
+                <span>{t("account.cloud.deletePassword")}</span>
+                <input
+                  type="password"
+                  autoComplete="current-password"
+                  value={deletePassword}
+                  onChange={(event) => setDeletePassword(event.target.value)}
+                />
+              </label>
+              <label className="account-cloud__consent">
+                <input
+                  type="checkbox"
+                  checked={deleteLocal}
+                  onChange={(event) => setDeleteLocal(event.target.checked)}
+                />
+                <span>{t("account.cloud.deleteLocal")}</span>
+              </label>
+              <div className="account-cloud__actions">
+                <button type="submit" className="btn btn--danger" disabled={busy}>
+                  {t("account.cloud.deleteAction")}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--ghost"
+                  onClick={() => {
+                    setDeleteOpen(false);
+                    setDeletePassword("");
+                    setDeleteLocal(false);
+                    setError(null);
+                  }}
+                >
+                  {t("account.cloud.deleteCancel")}
+                </button>
+              </div>
+            </form>
+          ) : null}
+        </>
       ) : (
         <div className="account-cloud__form">
           {mode === "reset" ? (
@@ -189,6 +303,22 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
               />
             </label>
           )}
+          {mode === "register" ? (
+            <label className="account-cloud__consent">
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(event) => setConsent(event.target.checked)}
+              />
+              <span>
+                {t("account.cloud.consent")}{" "}
+                <a href={withBase("/privacy/")} target="_blank" rel="noreferrer">
+                  {t("account.cloud.policy")}
+                </a>
+                .
+              </span>
+            </label>
+          ) : null}
           <button type="button" className="btn btn--shu" disabled={busy} onClick={() => void submit()}>
             {busy
               ? t("account.cloud.syncing")
