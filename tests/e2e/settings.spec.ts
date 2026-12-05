@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("язык и тема переключаются и переживают перезагрузку", async ({ page }) => {
   await page.goto("/");
+  await page.waitForLoadState("networkidle");
 
   await page.getByRole("button", { name: "EN" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -12,6 +13,7 @@ test("язык и тема переключаются и переживают п
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 
   await page.reload();
+  await page.waitForLoadState("networkidle");
 
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
