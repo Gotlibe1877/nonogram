@@ -40,7 +40,7 @@ const content = {
       },
       {
         title: "Аккаунты и облако",
-        text: "Аккаунт создаётся по желанию. На сервере хранятся email, хеш пароля, прогресс, подсказки, оценки и настройки — только для входа и синхронизации между устройствами. Мы не продаём эти данные и не используем их для рекламы. Служебные письма (подтверждение адреса и сброс пароля) отправляются через почтовый сервис с адреса noreply@nonogramka.ru.",
+        text: "Аккаунт создаётся по желанию. На сервере хранятся email, хеш пароля, прогресс, подсказки, оценки и настройки — только для входа и синхронизации между устройствами. Мы не продаём эти данные и не используем их для рекламы. Служебные письма (подтверждение адреса и сброс пароля) отправляются через Яндекс с адреса nonogramka@yandex.ru.",
       },
       {
         title: "Чего на сайте нет",
@@ -97,7 +97,7 @@ const content = {
       },
       {
         title: "Accounts and cloud",
-        text: "An account is optional. The server stores your email, password hash, progress, hints, ratings and settings only for sign-in and cross-device sync. We do not sell this data or use it for advertising. Service emails (address verification and password reset) are sent through a mail provider from noreply@nonogramka.ru.",
+        text: "An account is optional. The server stores your email, password hash, progress, hints, ratings and settings only for sign-in and cross-device sync. We do not sell this data or use it for advertising. Service emails (address verification and password reset) are sent through Yandex from nonogramka@yandex.ru.",
       },
       {
         title: "What the site does not do",

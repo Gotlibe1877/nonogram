@@ -6,7 +6,7 @@ migrate(
     const settings = app.settings();
     settings.meta.appURL = "https://nonogramka.ru";
     settings.meta.senderName = "Нонограм";
-    settings.meta.senderAddress = "noreply@nonogramka.ru";
+    settings.meta.senderAddress = "nonogramka@yandex.ru";
     app.save(settings);
 
     const users = app.findCollectionByNameOrId("users");

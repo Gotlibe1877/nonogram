@@ -35,37 +35,21 @@ A  api 195.19.12.141
 
 ## Почта
 
-Домен обслуживается Яндекс 360. Нужные записи и настройки PocketBase — в
-`BACKEND.md`, раздел «SMTP». Состояние: записи MX/SPF/DKIM ещё не добавлены,
-ящик `noreply@nonogramka.ru` не создан, SMTP в PocketBase выключен.
+Письма отправляются через личный ящик `nonogramka@yandex.ru` (SMTP `smtp.yandex.ru:465`).
+Почты на домене нет: `MX` не настроен, адреса `@nonogramka.ru` почту не принимают.
+
+Почему не Яндекс 360: минимальный тариф для домена — 319 ₽/мес, а первый тариф
+требует от 10 сотрудников (2790 ₽/мес). Для писем сброса пароля это избыточно.
 
 Адреса писем:
 
 ```text
 сброс пароля     https://nonogramka.ru/reset-password/?token=...
 подтверждение    https://nonogramka.ru/verify-email/?token=...
-отправитель      noreply@nonogramka.ru
+отправитель      «Нонограм» <nonogramka@yandex.ru>
 ```
 
-## Сайт и API
-
-| Адрес | Что отдаёт | Проверено |
-|---|---|---|
-| `https://nonogramka.ru/` | статический фронтенд из `/var/www/nonogram` | 200 |
-| `https://www.nonogramka.ru/` | 301 на `https://nonogramka.ru` | 301 |
-| `https://api.nonogramka.ru/api/health` | PocketBase health | 200 |
-| `https://api.nonogramka.ru/_/` | админка PocketBase | 200 |
-| `https://nonogramka.ru/sitemap.xml` | sitemap с адресами домена | 200 |
-| `https://nonogramka.ru/robots.txt` | `Disallow: /admin/`, `/account/` | 200 |
-| `https://nonogramka.ru/reset-password/` | новый пароль по ссылке из письма | 200 |
-| `https://nonogramka.ru/verify-email/` | подтверждение адреса по ссылке | 200 |
-| любая несуществующая страница | `/404.html` со статусом 404 | 404 |
-
-Маршрутизация в Caddy:
-
-- `try_files {path} {path}/ {path}.html {path}/index.html` — обязательно с `{path}/index.html`, иначе корень `/` отдаёт 404;
-- `handle_errors` переписывает ошибки на `/404.html`, сохраняя статус;
-- `www` — отдельный блок с `redir ... permanent`.
+Настройки SMTP и пароль приложения — в `BACKEND.md`, раздел «SMTP».
 
 ## VPS
 
@@ -151,7 +135,7 @@ ssh -i ~/.ssh/nonogramka_deploy root@195.19.12.141
 - [x] Caddy и PocketBase установлены и запущены;
 - [x] коллекции созданы миграцией;
 - [x] первый администратор PocketBase создан (email хранится только у владельца);
-- [ ] почта на домене и SMTP настроены (выбран Яндекс 360);
+- [ ] SMTP подключён к ящику `nonogramka@yandex.ru`;
 - [x] страницы сброса пароля и подтверждения email готовы;
 - [x] фронтенд собран с `NEXT_PUBLIC_API_URL` и залит на сервер;
 - [x] HTTPS-сертификаты выданы и проверены;
@@ -171,7 +155,7 @@ SMTP пока не настроен, поэтому письма подтвер�
 регистрации не проверяется: любой может занять чужой email. До настройки SMTP не
 стоит анонсировать аккаунты широко.
 
-После настройки Яндекс 360 письмо подтверждения уходит при регистрации, но вход
+После настройки SMTP письмо подтверждения уходит при регистрации, но вход
 не блокируется: `authRule` коллекции `users` пустой. Обязательное подтверждение
 включается отдельной миграцией (`authRule: verified = true`) вместе с понятным
 сообщением в интерфейсе.
