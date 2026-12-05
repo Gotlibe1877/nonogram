@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -11,6 +10,13 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { HintTimer } from "@/components/HintTimer";
+import {
+  clearEntry,
+  nextCellValue,
+  useBoardHistory,
+  type BoardStroke,
+  type Tool,
+} from "@/lib/board";
 import { useI18n } from "@/lib/i18n";
 import { isLineDone, type Cell } from "@/lib/game";
 import { HINT_LIMIT, type HintState } from "@/lib/hints";
@@ -22,7 +28,6 @@ import {
   type Sector,
 } from "@/lib/murals";
 
-type Tool = "fill" | "cross" | "erase";
 
 export function SectorBoard({
   mural,
@@ -50,14 +55,8 @@ export function SectorBoard({
   const total = sectorSize * sectorSize;
 
   const [tool, setTool] = useState<Tool>("fill");
-  const [historySize, setHistorySize] = useState(0);
-
-  const history = useRef<Array<Array<{ index: number; prev: Cell }>>>([]);
-  const stroke = useRef<{
-    value: Cell;
-    touched: Set<number>;
-    entry: Array<{ index: number; prev: Cell }>;
-  } | null>(null);
+  const { historySize, pushHistory, undo } = useBoardHistory(onSet);
+  const stroke = useRef<BoardStroke | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   const indices = useMemo(
@@ -146,15 +145,6 @@ export function SectorBoard({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const pushHistory = useCallback(
-    (entry: Array<{ index: number; prev: Cell }>) => {
-      if (entry.length === 0) return;
-      history.current.push(entry);
-      setHistorySize(history.current.length);
-    },
-    [],
-  );
-
   const apply = (local: number) => {
     const current = stroke.current;
     if (!current || givenMap.has(local)) return;
@@ -188,18 +178,7 @@ export function SectorBoard({
   const startStroke = (local: number, button: number) => {
     if (solved || givenMap.has(local)) return;
 
-    const active: Tool = button === 2 ? "cross" : tool;
-    const current = localGrid[local];
-    const value: Cell =
-      active === "erase"
-        ? 0
-        : active === "cross"
-          ? current === 2
-            ? 0
-            : 2
-          : current === 1
-            ? 0
-            : 1;
+    const value = nextCellValue(localGrid[local], tool, button);
 
     stroke.current = { value, touched: new Set(), entry: [] };
     apply(local);
@@ -248,11 +227,7 @@ export function SectorBoard({
 
     if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
-      const current = localGrid[local];
-      applyValue(
-        local,
-        tool === "erase" ? 0 : tool === "cross" ? (current === 2 ? 0 : 2) : current === 1 ? 0 : 1,
-      );
+      applyValue(local, nextCellValue(localGrid[local], tool));
     } else if (event.key === "x" || event.key === "X") {
       event.preventDefault();
       applyValue(local, localGrid[local] === 2 ? 0 : 2);
@@ -273,18 +248,11 @@ export function SectorBoard({
     onUseHint();
   };
 
-  const undo = () => {
-    const entry = history.current.pop();
-    if (!entry) return;
-    entry.forEach((item) => onSet(item.index, item.prev));
-    setHistorySize(history.current.length);
-  };
-
   const clear = () => {
-    const entry = indices
-      .map((index, local) => ({ index, local, prev: cells[index] }))
-      .filter((item) => item.prev !== 0 && !givenMap.has(item.local))
-      .map(({ index, prev }) => ({ index, prev }));
+    const given = new Set(
+      indices.filter((_, local) => givenMap.has(local)),
+    );
+    const entry = clearEntry(cells, indices, given);
     if (entry.length === 0) return;
     pushHistory(entry);
     entry.forEach((item) => onSet(item.index, 0));

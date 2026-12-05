@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -11,6 +10,13 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { HintTimer } from "@/components/HintTimer";
+import {
+  clearEntry,
+  nextCellValue,
+  useBoardHistory,
+  type BoardStroke,
+  type Tool,
+} from "@/lib/board";
 import { isLineDone, type Cell } from "@/lib/game";
 import { HINT_LIMIT, type HintState } from "@/lib/hints";
 import { useI18n } from "@/lib/i18n";
@@ -19,7 +25,6 @@ import { isMuralSolved, type Mural } from "@/lib/murals";
 import type { MuralGiven } from "@/lib/mural-givens";
 import { cluesFromRows } from "@/lib/solver";
 
-type Tool = "fill" | "cross" | "erase";
 
 export function FullBoard({
   mural,
@@ -45,14 +50,8 @@ export function FullBoard({
   const height = mural.height;
 
   const [tool, setTool] = useState<Tool>("fill");
-  const [historySize, setHistorySize] = useState(0);
-
-  const history = useRef<Array<Array<{ index: number; prev: Cell }>>>([]);
-  const stroke = useRef<{
-    value: Cell;
-    touched: Set<number>;
-    entry: Array<{ index: number; prev: Cell }>;
-  } | null>(null);
+  const { historySize, pushHistory, undo } = useBoardHistory(onSet);
+  const stroke = useRef<BoardStroke | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   const clues = useMemo(() => cluesFromRows(mural.solution), [mural]);
@@ -122,15 +121,6 @@ export function FullBoard({
     };
   }, [onClose]);
 
-  const pushHistory = useCallback(
-    (entry: Array<{ index: number; prev: Cell }>) => {
-      if (entry.length === 0) return;
-      history.current.push(entry);
-      setHistorySize(history.current.length);
-    },
-    [],
-  );
-
   const apply = (index: number) => {
     const current = stroke.current;
     if (!current || givenMap.has(index)) return;
@@ -162,19 +152,7 @@ export function FullBoard({
   const startStroke = (index: number, button: number) => {
     if (solved || givenMap.has(index)) return;
 
-    const active: Tool = button === 2 ? "cross" : tool;
-    const current = cells[index];
-    const value: Cell =
-      active === "erase"
-        ? 0
-        : active === "cross"
-          ? current === 2
-            ? 0
-            : 2
-          : current === 1
-            ? 0
-            : 1;
-
+    const value = nextCellValue(cells[index], tool, button);
     stroke.current = { value, touched: new Set(), entry: [] };
     apply(index);
   };
@@ -221,19 +199,7 @@ export function FullBoard({
 
     if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
-      const current = cells[index];
-      applyValue(
-        index,
-        tool === "erase"
-          ? 0
-          : tool === "cross"
-            ? current === 2
-              ? 0
-              : 2
-            : current === 1
-              ? 0
-              : 1,
-      );
+      applyValue(index, nextCellValue(cells[index], tool));
     } else if (event.key === "x" || event.key === "X") {
       event.preventDefault();
       applyValue(index, cells[index] === 2 ? 0 : 2);
@@ -243,19 +209,12 @@ export function FullBoard({
     }
   };
 
-  const undo = () => {
-    const entry = history.current.pop();
-    if (!entry) return;
-    entry.forEach((item) => onSet(item.index, item.prev));
-    setHistorySize(history.current.length);
-  };
-
   const clear = () => {
-    const entry = cells
-      .map((prev, index) => ({ index, prev }))
-      .filter((item) => item.prev !== 0 && !givenMap.has(item.index))
-      .map(({ index, prev }) => ({ index, prev }));
-
+    const entry = clearEntry(
+      cells,
+      Array.from({ length: cells.length }, (_, index) => index),
+      new Set(givenMap.keys()),
+    );
     if (entry.length === 0) return;
     pushHistory(entry);
     entry.forEach((item) => onSet(item.index, 0));

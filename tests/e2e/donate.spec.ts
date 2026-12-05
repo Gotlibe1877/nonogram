@@ -22,9 +22,11 @@ test("окно доната: карта и СБП", async ({ page }) => {
   const qr = dialog.locator(".donate-qr");
   await expect(qr).toBeVisible();
   await expect(qr).toHaveAttribute("src", /\/donate\/sbp-qr\.png$/);
-  expect(
-    await qr.evaluate((img) => (img as HTMLImageElement).naturalWidth),
-  ).toBeGreaterThan(0);
+  await expect
+    .poll(() =>
+      qr.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+    )
+    .toBeGreaterThan(0);
   await expect(dialog.locator(".donate-steps")).toContainText(
     "Откройте приложение банка",
   );
@@ -37,9 +39,11 @@ test("окно доната: карта и СБП", async ({ page }) => {
   await dialog.getByRole("button", { name: "Ozon Банк" }).click();
   const ozonQr = dialog.locator(".donate-qr");
   await expect(ozonQr).toHaveAttribute("src", /\/donate\/ozon-qr\.png$/);
-  expect(
-    await ozonQr.evaluate((img) => (img as HTMLImageElement).naturalWidth),
-  ).toBe(600);
+  await expect
+    .poll(() =>
+      ozonQr.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+    )
+    .toBe(600);
   const ozon = dialog.getByRole("link", { name: "Открыть в Ozon Банк" });
   await expect(ozon).toHaveAttribute("href", /finance\.ozon\.ru/);
 
