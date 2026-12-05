@@ -6,12 +6,10 @@ import { MuralPreview } from "@/components/MuralPreview";
 import { MuralRating } from "@/components/MuralRating";
 import { useI18n } from "@/lib/i18n";
 import type { Cell } from "@/lib/game";
-import { parseMuralProgress } from "@/lib/mural-progress";
+import { muralSnapshot, parseMuralProgress } from "@/lib/mural-progress";
 import { formatRelease, groupMuralsByRelease } from "@/lib/mural-months";
 import {
   buildSectors,
-  inkProgress,
-  isMuralSolved,
   muralTitle,
   murals,
   sectorTotals,
@@ -52,21 +50,7 @@ export function MuralsSection() {
         /* localStorage может быть недоступен */
       }
 
-      const size = mural.sectorSizes.includes(10) ? 10 : mural.sectorSizes[0];
-      const sectors = buildSectors(mural, size, cells);
-      const ink = inkProgress(mural, cells);
-      const assembled = isMuralSolved(mural, cells);
-
-      next[mural.id] = {
-        ...sectorTotals(mural, sectors),
-        percent: assembled
-          ? 100
-          : ink.total === 0
-            ? 0
-            : Number(((ink.done / ink.total) * 100).toFixed(1)),
-        assembled,
-        cells,
-      };
+      next[mural.id] = muralSnapshot(mural, cells);
     }
 
     setProgress(next);
@@ -200,8 +184,6 @@ export function MuralsSection() {
           const solved = group.murals.filter(
             (mural) => progress[mural.id]?.assembled,
           ).length;
-          const latest = group.release === groups[0]?.release;
-
           return (
             <section
               key={group.release}
@@ -233,22 +215,20 @@ export function MuralsSection() {
                 hidden={!open}
               >
                 {group.murals.map(renderMural)}
-
-                {latest ? (
-                  <div className="mural-soon" role="note">
-                    <span className="mural-soon__seal kanji" aria-hidden="true">
-                      空
-                    </span>
-                    <div>
-                      <strong>{t("collection.soon")}</strong>
-                      <span>{t("collection.soonText")}</span>
-                    </div>
-                  </div>
-                ) : null}
               </div>
             </section>
           );
         })}
+      </div>
+
+      <div className="mural-soon mural-soon--standalone" role="note">
+        <span className="mural-soon__seal kanji" aria-hidden="true">
+          空
+        </span>
+        <div>
+          <strong>{t("collection.soon")}</strong>
+          <span>{t("collection.soonText")}</span>
+        </div>
       </div>
     </section>
   );

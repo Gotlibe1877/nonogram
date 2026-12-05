@@ -58,5 +58,10 @@ export function useBoardHistory(onSet: (index: number, value: Cell) => void) {
     setHistorySize(history.current.length);
   }, [onSet]);
 
-  return { historySize, pushHistory, undo };
+  const resetHistory = useCallback(() => {
+    history.current = [];
+    setHistorySize(0);
+  }, []);
+
+  return { historySize, pushHistory, undo, resetHistory };
 }

@@ -17,6 +17,7 @@ import {
   wholeGivens,
 } from "../src/lib/mural-givens.ts";
 import { cluesFromRows, solve } from "../src/lib/solver.ts";
+import { crop } from "./lib/mural-utils.mjs";
 
 const NODE_LIMIT = 500_000;
 const DEADLINE = 20_000;
@@ -40,12 +41,6 @@ for (let index = 0; index < args.length; index += 1) {
 if (!/^(all|whole|\d+)$/.test(sizeArg)) {
   console.error("--size ждёт all, whole или число сектора (5, 10)");
   process.exit(1);
-}
-
-function crop(rows, size, row, col) {
-  return rows
-    .slice(row * size, row * size + size)
-    .map((line) => line.slice(col * size, col * size + size));
 }
 
 function findExtra(picture, clues, givens) {

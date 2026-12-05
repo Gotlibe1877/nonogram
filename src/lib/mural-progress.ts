@@ -1,5 +1,12 @@
 import type { Cell } from "@/lib/game";
-import type { Mural } from "@/lib/murals";
+import {
+  buildSectors,
+  inkProgress,
+  isMuralSolved,
+  sectorTotals,
+  type Mural,
+  type Sector,
+} from "@/lib/murals";
 
 export type ParsedMuralProgress = {
   cells: Cell[] | null;
@@ -62,6 +69,37 @@ export function parseMuralProgress(
   }
 
   return { cells: data.cells, updatedAt, stale: false };
+}
+
+export type MuralSnapshot = {
+  solved: number;
+  total: number;
+  percent: number;
+  assembled: boolean;
+  cells: Cell[];
+};
+
+/** Снимок прогресса картины для главной, страницы и кабинета. */
+export function muralSnapshot(
+  mural: Mural,
+  cells: Cell[],
+  sectors?: Sector[][],
+): MuralSnapshot {
+  const size = mural.sectorSizes.includes(10) ? 10 : mural.sectorSizes[0];
+  const built = sectors ?? buildSectors(mural, size, cells);
+  const ink = inkProgress(mural, cells);
+  const assembled = isMuralSolved(mural, cells);
+
+  return {
+    ...sectorTotals(mural, built),
+    percent: assembled
+      ? 100
+      : ink.total === 0
+        ? 0
+        : Number(((ink.done / ink.total) * 100).toFixed(1)),
+    assembled,
+    cells,
+  };
 }
 
 /** Готовое тело записи: клетки, дата, подпись и версия рисунка. */

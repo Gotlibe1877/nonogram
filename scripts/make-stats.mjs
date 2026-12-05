@@ -3,17 +3,12 @@ import { generatedMurals } from "../src/lib/murals.generated.ts";
 import { sectorGivens } from "../src/lib/mural-givens.ts";
 import { cluesFromRows, solve } from "../src/lib/solver.ts";
 import { sectorDifficulty } from "../src/lib/difficulty.ts";
+import { crop } from "./lib/mural-utils.mjs";
 
 const OUT_FILE = "src/lib/mural-stats.generated.ts";
 
 const SECTOR_NODE_LIMIT = 100_000;
 const SECTOR_DEADLINE = 3_000;
-
-function crop(rows, size, row, col) {
-  return rows
-    .slice(row * size, row * size + size)
-    .map((line) => line.slice(col * size, col * size + size));
-}
 
 function modeStats(mural, size) {
   const rowsCount = mural.height / size;

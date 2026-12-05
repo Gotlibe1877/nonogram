@@ -72,7 +72,7 @@ public/donate/ozon-qr.png   # Ozon Банк
 - Кнопки есть в шапке, подвале и окне «О проекте».
 - Кнопки открывают окно с вкладками «Картой / ЮMoney» и «СБП по QR».
 - На телефоне в шапке остаётся только иконка.
-- Если включён GoatCounter, клики отправляют события `donate/card`, `donate/sbp`, `donate/sbp/sber` и `donate/sbp/ozon`.
+- Если включён GoatCounter: оплата картой — `donate/card`, приложение банка — `donate/sbp/sber` или `donate/sbp/ozon`, просмотр вкладок — `donate/tab/...`.
 
 ## Чего нет
 

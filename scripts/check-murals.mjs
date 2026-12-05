@@ -7,6 +7,7 @@ import {
 } from "../src/lib/mural-givens.ts";
 import { cluesFromRows, solve } from "../src/lib/solver.ts";
 import { sectorDifficulty } from "../src/lib/difficulty.ts";
+import { classifySolution, crop } from "./lib/mural-utils.mjs";
 
 const strict = process.argv.includes("--strict");
 const strictWhole = process.argv.includes("--strict-whole");
@@ -19,19 +20,6 @@ const SECTOR_NODE_LIMIT = 100_000;
 const SECTOR_DEADLINE = 3_000;
 const WHOLE_NODE_LIMIT = 300_000;
 const WHOLE_DEADLINE = 20_000;
-
-function classify(result) {
-  if (result.capped) return "unknown";
-  if (result.count === 0) return "unsolvable";
-  if (result.count === 1) return "unique";
-  return "ambiguous";
-}
-
-function crop(rows, size, row, col) {
-  return rows
-    .slice(row * size, row * size + size)
-    .map((line) => line.slice(col * size, col * size + size));
-}
 
 function checkSectors(mural, size) {
   const rowsCount = mural.height / size;
@@ -62,7 +50,7 @@ function checkSectors(mural, size) {
         deadline: Date.now() + SECTOR_DEADLINE,
         givens,
       });
-      const kind = classify(result);
+      const kind = classifySolution(result);
       stats[kind] += 1;
       if (kind === "unique") {
         difficulties.push(sectorDifficulty(sector, givens));
@@ -108,7 +96,7 @@ for (const mural of generatedMurals) {
         deadline: Date.now() + WHOLE_DEADLINE,
         givens,
       });
-      const kind = classify(result);
+      const kind = classifySolution(result);
       console.log(`  вся картина: ${kind} (фиксов ${givens.length})`);
       if (kind !== "unique" && (kind !== "ambiguous" || requireUnique)) {
         wholeFailed = true;

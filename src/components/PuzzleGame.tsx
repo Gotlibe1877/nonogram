@@ -11,6 +11,11 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { DocumentTitle } from "@/components/DocumentTitle";
+import {
+  clearEntry,
+  nextCellValue,
+  useBoardHistory,
+} from "@/lib/board";
 import { withBase } from "@/lib/basePath";
 import { useI18n } from "@/lib/i18n";
 import {
@@ -58,7 +63,6 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
   const [newRecord, setNewRecord] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [focusIndex, setFocusIndex] = useState(0);
-  const [historySize, setHistorySize] = useState(0);
 
   const gridRef = useRef(grid);
   gridRef.current = grid;
@@ -68,7 +72,21 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
 
   const wasFull = useRef(false);
 
-  const history = useRef<Array<Array<{ index: number; prev: Cell }>>>([]);
+  const applySilent = useCallback((index: number, value: Cell) => {
+    const prev = gridRef.current;
+    if (prev[index] === value) return;
+    const next = prev.slice();
+    next[index] = value;
+    gridRef.current = next;
+    setGrid(next);
+  }, []);
+  const {
+    historySize,
+    pushHistory,
+    undo: undoHistory,
+    resetHistory,
+  } = useBoardHistory(applySilent);
+
   const stroke = useRef<{
     value: Cell;
     touched: Set<number>;
@@ -264,12 +282,9 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
   const endStroke = useCallback(() => {
     const current = stroke.current;
     if (!current) return;
-    if (current.entry.length > 0) {
-      history.current.push(current.entry);
-      setHistorySize(history.current.length);
-    }
+    pushHistory(current.entry);
     stroke.current = null;
-  }, []);
+  }, [pushHistory]);
 
   useEffect(() => {
     window.addEventListener("pointerup", endStroke);
@@ -302,14 +317,7 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
     (index: number, button: number) => {
       if (won || paused) return;
 
-      const active: Tool = button === 2 ? "cross" : tool;
-      const current = grid[index];
-      let value: Cell = 0;
-
-      if (active === "erase") value = 0;
-      else if (active === "cross") value = current === 2 ? 0 : 2;
-      else value = current === 1 ? 0 : 1;
-
+      const value = nextCellValue(grid[index], tool, button);
       stroke.current = { value, touched: new Set(), entry: [] };
       applyStroke(index);
       setFocusIndex(index);
@@ -343,36 +351,22 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
     (index: number, value: Cell) => {
       const prev = gridRef.current;
       if (prev[index] === value) return;
-      history.current.push([{ index, prev: prev[index] }]);
-      setHistorySize(history.current.length);
-      const next = prev.slice();
-      next[index] = value;
-      gridRef.current = next;
-      setGrid(next);
+      pushHistory([{ index, prev: prev[index] }]);
+      applySilent(index, value);
     },
-    [],
+    [applySilent, pushHistory],
   );
 
   const toggleCell = useCallback(
     (index: number) => {
       if (won || paused) return;
-      const current = grid[index];
-      if (tool === "erase") setCell(index, 0);
-      else if (tool === "cross") setCell(index, current === 2 ? 0 : 2);
-      else setCell(index, current === 1 ? 0 : 1);
+      setCell(index, nextCellValue(grid[index], tool));
     },
     [grid, setCell, tool, won, paused],
   );
 
   const undo = () => {
-    const entry = history.current.pop();
-    if (!entry) return;
-    setGrid((prev) => {
-      const next = prev.slice();
-      for (const item of entry) next[item.index] = item.prev;
-      return next;
-    });
-    setHistorySize(history.current.length);
+    undoHistory();
     if (won) {
       setWon(false);
       setShowWin(false);
@@ -380,14 +374,15 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
   };
 
   const clear = () => {
-    const entry = grid
-      .map((value, index) => ({ index, prev: value }))
-      .filter((item) => item.prev !== 0);
-    if (entry.length > 0) {
-      history.current.push(entry);
-      setHistorySize(history.current.length);
-    }
-    setGrid(emptyGrid(total));
+    const entry = clearEntry(
+      grid,
+      Array.from({ length: total }, (_, index) => index),
+      new Set(),
+    );
+    if (entry.length > 0) pushHistory(entry);
+    const empty = emptyGrid(total);
+    gridRef.current = empty;
+    setGrid(empty);
     if (won) {
       setWon(false);
       setShowWin(false);
@@ -402,15 +397,7 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
       .findIndex((cell, i) => cell === "#" && grid[i] !== 1);
     if (index < 0) return;
 
-    const prev = gridRef.current;
-    if (prev[index] !== 1) {
-      history.current.push([{ index, prev: prev[index] }]);
-      setHistorySize(history.current.length);
-      const next = prev.slice();
-      next[index] = 1;
-      gridRef.current = next;
-      setGrid(next);
-    }
+    if (gridRef.current[index] !== 1) setCell(index, 1);
     const stamp = Date.now();
     const current = normalizeHints(hintRef.current, stamp);
     if (current.available <= 0) return;
@@ -426,9 +413,10 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
 
   const reset = () => {
     stroke.current = null;
-    history.current = [];
-    setHistorySize(0);
-    setGrid(emptyGrid(total));
+    resetHistory();
+    const empty = emptyGrid(total);
+    gridRef.current = empty;
+    setGrid(empty);
     setElapsed(0);
     setWinTime(0);
     setWon(false);

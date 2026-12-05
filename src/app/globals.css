@@ -1159,6 +1159,7 @@
     .mural-soon div { display: flex; flex-direction: column; gap: 3px; }
     .mural-soon strong { font-family: var(--serif); font-size: 18px; color: var(--sumi-soft); }
     .mural-soon span { font-size: 12.5px; }
+    .mural-soon--standalone { margin-top: 16px; }
 
     @media (max-width: 720px) {
       .mural__map { --mural-tile-min: 18px; }

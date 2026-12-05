@@ -21,6 +21,7 @@ import {
   isWholeCluesSolved,
   muralTitle,
   murals,
+  type Mural,
   sectorCrop,
   sectorTotals,
 } from "@/lib/murals";
@@ -42,6 +43,36 @@ function complete(
         fixture.solution[row * sectorSize + r][col * sectorSize + c] === "#"
           ? 1
           : 2;
+    }
+  }
+}
+
+
+function expectSectorsUnique(mural: Mural) {
+  for (const size of mural.sectorSizes) {
+    const rows = mural.height / size;
+    const cols = mural.width / size;
+
+    for (let row = 0; row < rows; row += 1) {
+      for (let col = 0; col < cols; col += 1) {
+        const crop = sectorCrop(mural, size, row, col);
+        if (!crop.some((line) => line.includes("#"))) continue;
+
+        const givens = sectorGivens(mural.id, size, row, col);
+        for (const given of givens) {
+          const expected =
+            crop[Math.floor(given.index / size)][given.index % size] === "#"
+              ? 1
+              : 2;
+          expect(given.value, `${size} ${row}-${col}`).toBe(expected);
+        }
+
+        const result = solve(cluesFromRows(crop), {
+          limit: 2,
+          givens,
+        });
+        expect(result.count, `${size} ${row}-${col}`).toBe(1);
+      }
     }
   }
 }
@@ -81,32 +112,7 @@ describe("мурал «Фудзи»", () => {
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
-    for (const size of fuji.sectorSizes) {
-      const rows = fuji.height / size;
-      const cols = fuji.width / size;
-
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          const crop = sectorCrop(fuji, size, row, col);
-          if (!crop.some((line) => line.includes("#"))) continue;
-
-          const givens = sectorGivens(fuji.id, size, row, col);
-          for (const given of givens) {
-            const expected =
-              crop[Math.floor(given.index / size)][given.index % size] === "#"
-                ? 1
-                : 2;
-            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
-          }
-
-          const result = solve(cluesFromRows(crop), {
-            limit: 2,
-            givens,
-          });
-          expect(result.count, `${size} ${row}-${col}`).toBe(1);
-        }
-      }
-    }
+    expectSectorsUnique(fuji);
   });
 });
 
@@ -229,34 +235,7 @@ describe("мурал «Портрет»", () => {
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
-    const portrait = getMural("portrait")!;
-
-    for (const size of portrait.sectorSizes) {
-      const rows = portrait.height / size;
-      const cols = portrait.width / size;
-
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          const crop = sectorCrop(portrait, size, row, col);
-          if (!crop.some((line) => line.includes("#"))) continue;
-
-          const givens = sectorGivens(portrait.id, size, row, col);
-          for (const given of givens) {
-            const expected =
-              crop[Math.floor(given.index / size)][given.index % size] === "#"
-                ? 1
-                : 2;
-            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
-          }
-
-          const result = solve(cluesFromRows(crop), {
-            limit: 2,
-            givens,
-          });
-          expect(result.count, `${size} ${row}-${col}`).toBe(1);
-        }
-      }
-    }
+    expectSectorsUnique(getMural("portrait")!);
   });
 });
 
@@ -272,34 +251,7 @@ describe("мурал «Спорткар»", () => {
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
-    const car = getMural("car")!;
-
-    for (const size of car.sectorSizes) {
-      const rows = car.height / size;
-      const cols = car.width / size;
-
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          const crop = sectorCrop(car, size, row, col);
-          if (!crop.some((line) => line.includes("#"))) continue;
-
-          const givens = sectorGivens(car.id, size, row, col);
-          for (const given of givens) {
-            const expected =
-              crop[Math.floor(given.index / size)][given.index % size] === "#"
-                ? 1
-                : 2;
-            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
-          }
-
-          const result = solve(cluesFromRows(crop), {
-            limit: 2,
-            givens,
-          });
-          expect(result.count, `${size} ${row}-${col}`).toBe(1);
-        }
-      }
-    }
+    expectSectorsUnique(getMural("car")!);
   });
 });
 
@@ -315,34 +267,7 @@ describe("мурал «Замок»", () => {
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
-    const castle = getMural("castle")!;
-
-    for (const size of castle.sectorSizes) {
-      const rows = castle.height / size;
-      const cols = castle.width / size;
-
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          const crop = sectorCrop(castle, size, row, col);
-          if (!crop.some((line) => line.includes("#"))) continue;
-
-          const givens = sectorGivens(castle.id, size, row, col);
-          for (const given of givens) {
-            const expected =
-              crop[Math.floor(given.index / size)][given.index % size] === "#"
-                ? 1
-                : 2;
-            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
-          }
-
-          const result = solve(cluesFromRows(crop), {
-            limit: 2,
-            givens,
-          });
-          expect(result.count, `${size} ${row}-${col}`).toBe(1);
-        }
-      }
-    }
+    expectSectorsUnique(getMural("castle")!);
   });
 });
 
@@ -358,34 +283,7 @@ describe("мурал «Самурай»", () => {
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
-    const samurai = getMural("samurai")!;
-
-    for (const size of samurai.sectorSizes) {
-      const rows = samurai.height / size;
-      const cols = samurai.width / size;
-
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          const crop = sectorCrop(samurai, size, row, col);
-          if (!crop.some((line) => line.includes("#"))) continue;
-
-          const givens = sectorGivens(samurai.id, size, row, col);
-          for (const given of givens) {
-            const expected =
-              crop[Math.floor(given.index / size)][given.index % size] === "#"
-                ? 1
-                : 2;
-            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
-          }
-
-          const result = solve(cluesFromRows(crop), {
-            limit: 2,
-            givens,
-          });
-          expect(result.count, `${size} ${row}-${col}`).toBe(1);
-        }
-      }
-    }
+    expectSectorsUnique(getMural("samurai")!);
   });
 });
 
@@ -431,34 +329,7 @@ describe("мурал «Гейша»", () => {
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
-    const geisha = getMural("geisha")!;
-
-    for (const size of geisha.sectorSizes) {
-      const rows = geisha.height / size;
-      const cols = geisha.width / size;
-
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          const crop = sectorCrop(geisha, size, row, col);
-          if (!crop.some((line) => line.includes("#"))) continue;
-
-          const givens = sectorGivens(geisha.id, size, row, col);
-          for (const given of givens) {
-            const expected =
-              crop[Math.floor(given.index / size)][given.index % size] === "#"
-                ? 1
-                : 2;
-            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
-          }
-
-          const result = solve(cluesFromRows(crop), {
-            limit: 2,
-            givens,
-          });
-          expect(result.count, `${size} ${row}-${col}`).toBe(1);
-        }
-      }
-    }
+    expectSectorsUnique(getMural("geisha")!);
   });
 });
 
@@ -474,34 +345,7 @@ describe("мурал «Букет»", () => {
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
-    const bouquet = getMural("bouquet")!;
-
-    for (const size of bouquet.sectorSizes) {
-      const rows = bouquet.height / size;
-      const cols = bouquet.width / size;
-
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          const crop = sectorCrop(bouquet, size, row, col);
-          if (!crop.some((line) => line.includes("#"))) continue;
-
-          const givens = sectorGivens(bouquet.id, size, row, col);
-          for (const given of givens) {
-            const expected =
-              crop[Math.floor(given.index / size)][given.index % size] === "#"
-                ? 1
-                : 2;
-            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
-          }
-
-          const result = solve(cluesFromRows(crop), {
-            limit: 2,
-            givens,
-          });
-          expect(result.count, `${size} ${row}-${col}`).toBe(1);
-        }
-      }
-    }
+    expectSectorsUnique(getMural("bouquet")!);
   });
 });
 
@@ -517,34 +361,7 @@ describe("мурал «Собака»", () => {
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
-    const dog = getMural("dog")!;
-
-    for (const size of dog.sectorSizes) {
-      const rows = dog.height / size;
-      const cols = dog.width / size;
-
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          const crop = sectorCrop(dog, size, row, col);
-          if (!crop.some((line) => line.includes("#"))) continue;
-
-          const givens = sectorGivens(dog.id, size, row, col);
-          for (const given of givens) {
-            const expected =
-              crop[Math.floor(given.index / size)][given.index % size] === "#"
-                ? 1
-                : 2;
-            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
-          }
-
-          const result = solve(cluesFromRows(crop), {
-            limit: 2,
-            givens,
-          });
-          expect(result.count, `${size} ${row}-${col}`).toBe(1);
-        }
-      }
-    }
+    expectSectorsUnique(getMural("dog")!);
   });
 });
 
@@ -560,34 +377,7 @@ describe("мурал «Кошка»", () => {
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
-    const cat = getMural("cat")!;
-
-    for (const size of cat.sectorSizes) {
-      const rows = cat.height / size;
-      const cols = cat.width / size;
-
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          const crop = sectorCrop(cat, size, row, col);
-          if (!crop.some((line) => line.includes("#"))) continue;
-
-          const givens = sectorGivens(cat.id, size, row, col);
-          for (const given of givens) {
-            const expected =
-              crop[Math.floor(given.index / size)][given.index % size] === "#"
-                ? 1
-                : 2;
-            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
-          }
-
-          const result = solve(cluesFromRows(crop), {
-            limit: 2,
-            givens,
-          });
-          expect(result.count, `${size} ${row}-${col}`).toBe(1);
-        }
-      }
-    }
+    expectSectorsUnique(getMural("cat")!);
   });
 });
 
@@ -603,32 +393,7 @@ describe("мурал «Волна»", () => {
   });
 
   it("все игровые сектора уникальны с учётом фиксов", () => {
-    for (const size of wave.sectorSizes) {
-      const rows = wave.height / size;
-      const cols = wave.width / size;
-
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          const crop = sectorCrop(wave, size, row, col);
-          if (!crop.some((line) => line.includes("#"))) continue;
-
-          const givens = sectorGivens(wave.id, size, row, col);
-          for (const given of givens) {
-            const expected =
-              crop[Math.floor(given.index / size)][given.index % size] === "#"
-                ? 1
-                : 2;
-            expect(given.value, `${size} ${row}-${col}`).toBe(expected);
-          }
-
-          const result = solve(cluesFromRows(crop), {
-            limit: 2,
-            givens,
-          });
-          expect(result.count, `${size} ${row}-${col}`).toBe(1);
-        }
-      }
-    }
+    expectSectorsUnique(getMural("wave")!);
   });
 
   it("в игре фиксы отключены, данные остаются резервом", () => {

@@ -28,14 +28,17 @@ import { readMuralHints, saveMuralHints } from "@/lib/mural-hints";
 import {
   buildSectors,
   globalIndex,
-  inkProgress,
   isMuralSolved,
   muralTitle,
   sectorTotals,
   type Mural,
 } from "@/lib/murals";
 import { gameSectorGivens, gameWholeGivens } from "@/lib/mural-givens";
-import { muralProgressPayload, parseMuralProgress } from "@/lib/mural-progress";
+import {
+  muralProgressPayload,
+  muralSnapshot,
+  parseMuralProgress,
+} from "@/lib/mural-progress";
 import {
   canUseFullBoard,
   detectDeviceClass,
@@ -226,12 +229,10 @@ export function MuralGame({ mural }: { mural: Mural }) {
   const totals = useMemo(() => sectorTotals(mural, sectors), [mural, sectors]);
   const done = isMuralSolved(mural, cells);
   const title = muralTitle(mural, done, locale);
-  const ink = useMemo(() => inkProgress(mural, cells), [mural, cells]);
-  const percent = done
-    ? 100
-    : ink.total === 0
-      ? 0
-      : (ink.done / ink.total) * 100;
+  const percent = useMemo(
+    () => muralSnapshot(mural, cells, sectors).percent,
+    [mural, cells, sectors],
+  );
   const percentLabel =
     percent > 0 && percent < 10
       ? percent.toFixed(1)

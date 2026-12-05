@@ -70,7 +70,7 @@ export function DonateDialog({
 
   const select = (value: Tab) => {
     setTab(value);
-    trackDonate(value === "card" ? "donate/card" : "donate/sbp");
+    trackDonate(`donate/tab/${value}`);
   };
 
   const onTabsKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -199,7 +199,7 @@ export function DonateDialog({
                     aria-pressed={item.id === current.id}
                     onClick={() => {
                       setProvider(item.id);
-                      trackDonate(`donate/sbp/${item.id}`);
+                      trackDonate(`donate/tab/sbp/${item.id}`);
                     }}
                   >
                     {t(item.bankKey as MessageKey)}
