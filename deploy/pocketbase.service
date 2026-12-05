@@ -6,7 +6,7 @@ After=network.target
 User=pocketbase
 Group=pocketbase
 WorkingDirectory=/opt/pocketbase
-ExecStart=/opt/pocketbase/pocketbase serve --http=127.0.0.1:8090 --dir=/var/lib/pocketbase
+ExecStart=/opt/pocketbase/pocketbase serve --http=127.0.0.1:8090 --dir=/var/lib/pocketbase --migrationsDir=/opt/nonogram/pb_migrations
 Restart=always
 RestartSec=3
 

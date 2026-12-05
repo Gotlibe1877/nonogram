@@ -46,7 +46,9 @@ update: @request.auth.id != "" && user = @request.auth.id
 delete: @request.auth.id != "" && user = @request.auth.id
 ```
 
-Один пользователь — одна запись `progress`. При желании добавьте уникальный индекс по `user`.
+Один пользователь — одна запись `progress`: уникальный индекс `idx_progress_user` по `user` не даёт создать вторую.
+
+Схема создаётся миграцией `pb_migrations/1765000000_create_progress.js` при первом запуске PocketBase. Вручную коллекцию создавать не нужно.
 
 ## Сервер
 
@@ -59,6 +61,7 @@ delete: @request.auth.id != "" && user = @request.auth.id
 - `deploy/pocketbase.service` — systemd.
 - `deploy/backup.sh` — бэкап SQLite.
 - `deploy/README.md` — пошаговый запуск.
+- `pb_migrations/` — схема коллекций PocketBase; применяется автоматически при старте.
 
 ## Установка
 
@@ -82,7 +85,7 @@ After=network.target
 [Service]
 User=pocketbase
 WorkingDirectory=/opt/pocketbase
-ExecStart=/opt/pocketbase/pocketbase serve --http=127.0.0.1:8090 --dir=/var/lib/pocketbase
+ExecStart=/opt/pocketbase/pocketbase serve --http=127.0.0.1:8090 --dir=/var/lib/pocketbase --migrationsDir=/opt/nonogram/pb_migrations
 Restart=always
 
 [Install]
@@ -96,6 +99,17 @@ api.nonogramka.ru {
     reverse_proxy 127.0.0.1:8090
 }
 ```
+
+Миграции применяются при каждом старте сервиса: `systemctl restart pocketbase`.
+
+## Первый администратор
+
+```bash
+# на сервере; пароль придумайте сами и сохраните в менеджере паролей
+/opt/pocketbase/pocketbase superuser upsert admin@nonogramka.ru 'СИЛЬНЫЙ_ПАРОЛЬ' --dir=/var/lib/pocketbase
+```
+
+Либо открыть `https://api.nonogramka.ru/_/` и создать первого администратора в браузере.
 
 ## SMTP
 

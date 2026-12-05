@@ -52,7 +52,9 @@ cp "$SCRIPT_DIR/pocketbase.service" /etc/systemd/system/pocketbase.service
 cp "$SCRIPT_DIR/Caddyfile" /etc/caddy/Caddyfile
 systemctl daemon-reload
 systemctl enable --now pocketbase
-systemctl enable --now caddy
+systemctl enable caddy
+# Пакет caddy стартует с дефолтным конфигом, поэтому нужен явный перезапуск.
+systemctl reload-or-restart caddy
 
 ufw allow OpenSSH
 ufw allow 80/tcp
