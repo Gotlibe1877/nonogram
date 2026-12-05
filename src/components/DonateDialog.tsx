@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { withBase } from "@/lib/basePath";
 import {
   DONATE_URL,
@@ -8,6 +8,7 @@ import {
   sbpEnabled,
 } from "@/lib/donate";
 import { useI18n, type MessageKey } from "@/lib/i18n";
+import { trapFocus } from "@/lib/focus-trap";
 
 type Tab = "card" | "sbp";
 
@@ -35,6 +36,7 @@ export function DonateDialog({
   const current =
     SBP_PROVIDERS.find((item) => item.id === provider) ?? SBP_PROVIDERS[0];
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -50,6 +52,7 @@ export function DonateDialog({
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      else trapFocus(event, cardRef.current);
     };
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -70,6 +73,25 @@ export function DonateDialog({
     trackDonate(value === "card" ? "donate/card" : "donate/sbp");
   };
 
+  const onTabsKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const tabs = (DONATE_URL ? ["card"] : []).concat(
+      sbpEnabled ? ["sbp"] : [],
+    ) as Tab[];
+    const index = tabs.indexOf(tab);
+    let next = index;
+
+    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    else return;
+
+    event.preventDefault();
+    const value = tabs[next];
+    select(value);
+    document.getElementById(`donate-tab-${value}`)?.focus();
+  };
+
   return (
     <div
       className="win about-overlay donate-overlay"
@@ -80,7 +102,7 @@ export function DonateDialog({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="win__card about__card donate__card">
+      <div ref={cardRef} className="win__card about__card donate__card">
         <button
           ref={closeRef}
           type="button"
@@ -101,6 +123,7 @@ export function DonateDialog({
           className="donate-tabs"
           role="tablist"
           aria-label={t("donate.dialogTitle") as string}
+          onKeyDown={onTabsKeyDown}
         >
           {DONATE_URL ? (
             <button
@@ -109,6 +132,7 @@ export function DonateDialog({
               id="donate-tab-card"
               aria-selected={tab === "card"}
               aria-controls="donate-panel-card"
+              tabIndex={tab === "card" ? 0 : -1}
               className={tab === "card" ? "is-active" : undefined}
               onClick={() => select("card")}
             >
@@ -122,6 +146,7 @@ export function DonateDialog({
               id="donate-tab-sbp"
               aria-selected={tab === "sbp"}
               aria-controls="donate-panel-sbp"
+              tabIndex={tab === "sbp" ? 0 : -1}
               className={tab === "sbp" ? "is-active" : undefined}
               onClick={() => select("sbp")}
             >
@@ -130,12 +155,13 @@ export function DonateDialog({
           ) : null}
         </div>
 
-        {tab === "card" && DONATE_URL ? (
+        {DONATE_URL ? (
           <div
             className="donate-panel"
             role="tabpanel"
             id="donate-panel-card"
             aria-labelledby="donate-tab-card"
+            hidden={tab !== "card"}
           >
             <p>{t("donate.cardLead")}</p>
             <a
@@ -150,12 +176,13 @@ export function DonateDialog({
           </div>
         ) : null}
 
-        {tab === "sbp" && sbpEnabled && current ? (
+        {sbpEnabled && current ? (
           <div
             className="donate-panel donate-panel--sbp"
             role="tabpanel"
             id="donate-panel-sbp"
             aria-labelledby="donate-tab-sbp"
+            hidden={tab !== "sbp"}
           >
             <p>{t("donate.sbpLead")}</p>
             {SBP_PROVIDERS.length > 1 ? (

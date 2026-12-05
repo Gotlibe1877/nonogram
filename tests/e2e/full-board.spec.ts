@@ -111,3 +111,37 @@ test("компьютер: «Целиком» на картине 200×200", asyn
   await expect(page.locator(".canvas-clue--row")).toHaveCount(200);
   await expect(page.locator(".canvas-clue--col")).toHaveCount(200);
 });
+
+test("canvas: клавиатура ставит тушь и двигает фокус", async ({ page }) => {
+  await page.goto("/mural/torii/");
+  await page.getByRole("button", { name: "Целиком" }).click();
+
+  const canvas = page.locator(".full-canvas");
+  await expect(canvas).toBeVisible();
+  await canvas.focus();
+
+  await page.keyboard.press("Space");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Space");
+
+  await expect(page.locator(".full-overlay .sr-only")).toContainText("Строка 1");
+
+  const filled = await canvas.evaluate((element) => {
+    const board = element as HTMLCanvasElement;
+    const context = board.getContext("2d")!;
+    const dpr = window.devicePixelRatio || 1;
+    const cell = board.width / dpr / 100;
+    const read = (col: number) => {
+      const data = context.getImageData(
+        Math.floor((col + 0.5) * cell * dpr),
+        Math.floor(0.5 * cell * dpr),
+        1,
+        1,
+      ).data;
+      return data[0] < 60 && data[1] < 60 && data[2] < 60;
+    };
+    return [read(0), read(1)];
+  });
+
+  expect(filled).toEqual([true, true]);
+});

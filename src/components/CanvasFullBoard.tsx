@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { HintTimer } from "@/components/HintTimer";
@@ -55,6 +56,8 @@ export function CanvasFullBoard({
   const height = mural.height;
   const [tool, setTool] = useState<Tool>("fill");
   const { historySize, pushHistory, undo } = useBoardHistory(onSet);
+  const [focusCell, setFocusCell] = useState<number | null>(null);
+  const [focused, setFocused] = useState(false);
   const [cellSize, setCellSize] = useState(() =>
     width > 150 || height > 150 ? 10 : 14,
   );
@@ -224,7 +227,19 @@ export function CanvasFullBoard({
       context.lineTo(width * cellSize, y);
       context.stroke();
     }
-  }, [cells, givenMap, width, height, cellSize]);
+      if (focused && focusCell !== null) {
+        const col = focusCell % width;
+        const row = Math.floor(focusCell / width);
+        context.strokeStyle = "#a8833a";
+        context.lineWidth = Math.max(2, cellSize * 0.12);
+        context.strokeRect(
+          col * cellSize + 1,
+          row * cellSize + 1,
+          cellSize - 2,
+          cellSize - 2,
+        );
+      }
+  }, [cells, givenMap, width, height, cellSize, focusCell, focused]);
 
   const apply = (index: number) => {
     const current = stroke.current;
@@ -282,6 +297,8 @@ export function CanvasFullBoard({
     const index = indexFromPoint(event.clientX, event.clientY);
     if (index === null) return;
     event.preventDefault();
+    canvasRef.current?.focus();
+    setFocusCell(index);
     startStroke(index, event.button);
   };
 
@@ -320,6 +337,88 @@ export function CanvasFullBoard({
     const next = (element.clientWidth - clueWidth - 12) / width;
     setCellSize(clampCell(next));
   };
+
+  const ensureFocusVisible = (index: number) => {
+    const element = scrollRef.current;
+    if (!element) return;
+    const pad = cellSize * 2;
+    const x = clueWidth + (index % width) * cellSize;
+    const y = clueHeight + Math.floor(index / width) * cellSize;
+
+    if (x < element.scrollLeft + pad) element.scrollLeft = Math.max(0, x - pad);
+    else if (x + cellSize > element.scrollLeft + element.clientWidth - pad) {
+      element.scrollLeft = x + cellSize - element.clientWidth + pad;
+    }
+
+    if (y < element.scrollTop + pad) element.scrollTop = Math.max(0, y - pad);
+    else if (y + cellSize > element.scrollTop + element.clientHeight - pad) {
+      element.scrollTop = y + cellSize - element.clientHeight + pad;
+    }
+  };
+
+  const onKeyDown = (event: ReactKeyboardEvent<HTMLCanvasElement>) => {
+    const current = focusCell ?? 0;
+    let row = Math.floor(current / width);
+    let col = current % width;
+
+    switch (event.key) {
+      case "ArrowLeft":
+        col = Math.max(0, col - 1);
+        break;
+      case "ArrowRight":
+        col = Math.min(width - 1, col + 1);
+        break;
+      case "ArrowUp":
+        row = Math.max(0, row - 1);
+        break;
+      case "ArrowDown":
+        row = Math.min(height - 1, row + 1);
+        break;
+      case "Home":
+        col = 0;
+        break;
+      case "End":
+        col = width - 1;
+        break;
+      case " ":
+      case "Enter":
+        event.preventDefault();
+        if (!solved) {
+          applyValue(current, nextCellValue(cells[current], tool));
+        }
+        return;
+      case "x":
+      case "X":
+        event.preventDefault();
+        if (!solved) {
+          applyValue(current, cells[current] === 2 ? 0 : 2);
+        }
+        return;
+      case "Backspace":
+      case "Delete":
+        event.preventDefault();
+        if (!solved) applyValue(current, 0);
+        return;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    const next = row * width + col;
+    setFocusCell(next);
+    ensureFocusVisible(next);
+  };
+
+  const focusLabel =
+    focusCell === null
+      ? ""
+      : `${t("puzzle.row")} ${Math.floor(focusCell / width) + 1}, ${t("puzzle.col")} ${(focusCell % width) + 1}: ${
+          cells[focusCell] === 1
+            ? t("puzzle.cell.filled")
+            : cells[focusCell] === 2
+              ? t("puzzle.cell.cross")
+              : t("puzzle.cell.empty")
+        }`;
 
   return (
     <div
@@ -436,7 +535,12 @@ export function CanvasFullBoard({
           </p>
         ) : null}
 
-        <p className="full-canvas-hint">{t("mural.canvasHint")}</p>
+        <p className="full-canvas-hint" id="full-canvas-hint">
+          {t("mural.canvasHint")}
+        </p>
+        <div className="sr-only" aria-live="polite">
+          {focusLabel}
+        </div>
 
         <div className="full-board full-board--canvas" ref={scrollRef}>
           <div
@@ -493,8 +597,16 @@ export function CanvasFullBoard({
                 width: width * cellSize,
                 height: height * cellSize,
               }}
-              role="img"
+              role="application"
+              tabIndex={0}
               aria-label={`${t("mural.full")} — ${width} × ${height}`}
+              aria-describedby="full-canvas-hint"
+              onFocus={() => {
+                setFocused(true);
+                if (focusCell === null) setFocusCell(0);
+              }}
+              onBlur={() => setFocused(false)}
+              onKeyDown={onKeyDown}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onContextMenu={(event) => event.preventDefault()}

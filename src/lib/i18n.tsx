@@ -208,7 +208,7 @@ const ru = {
   "mural.zoomOut": "Отдалить",
   "mural.fit": "Вписать",
   "mural.canvasHint":
-    "Колесо мыши — масштаб, перетаскивание полос — панорама. На пустых клетках крестик, на закрашенных — повторный клик.",
+    "Колесо мыши — масштаб, полосы — панорама. С клавиатуры: стрелки — клетка, пробел — тушь, X — крестик, Backspace — очистка.",
   "mural.hints": "Подсказки",
   "mural.catalog.cta": "Собрать картину",
 
@@ -475,7 +475,7 @@ const en: Record<MessageKey, ReactNode> = {
   "mural.zoomOut": "Zoom out",
   "mural.fit": "Fit",
   "mural.canvasHint":
-    "Mouse wheel zooms, scrollbars pan. Right-click or the cross tool marks empty cells.",
+    "Mouse wheel zooms, scrollbars pan. Keyboard: arrows move, Space fills, X crosses, Backspace clears.",
   "mural.hints": "Hints",
   "mural.catalog.cta": "Assemble the picture",
 

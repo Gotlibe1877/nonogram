@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { DonateButton } from "@/components/DonateButton";
 import { donateEnabled } from "@/lib/donate";
+import { trapFocus } from "@/lib/focus-trap";
 import { useI18n } from "@/lib/i18n";
 
 const EMAIL = "japcross@mail.ru";
@@ -16,6 +17,7 @@ export function AboutDialog({
 }) {
   const { t } = useI18n();
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -29,6 +31,7 @@ export function AboutDialog({
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      else trapFocus(event, cardRef.current);
     };
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -53,7 +56,7 @@ export function AboutDialog({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="win__card about__card">
+      <div ref={cardRef} className="win__card about__card">
         <button
           ref={closeRef}
           type="button"

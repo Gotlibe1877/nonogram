@@ -1311,6 +1311,7 @@
       max-width: 40ch; margin: 0 auto;
       color: var(--muted); font-size: 13px; line-height: 1.6;
     }
+    .donate-panel[hidden] { display: none; }
     .donate-panel p { margin: 0 0 14px; }
     .donate-pay { display: inline-flex; }
     .donate-qr {
@@ -1667,6 +1668,14 @@
     .full-canvas {
       position: absolute; display: block;
       touch-action: none; cursor: crosshair;
+    }
+    .full-canvas:focus-visible {
+      outline: 2px solid var(--kin); outline-offset: 2px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
     .full-done { flex-wrap: wrap; }
     .full-done__actions {

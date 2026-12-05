@@ -18,7 +18,13 @@ test("окно доната: карта и СБП", async ({ page }) => {
   await expect(cardLink).toHaveAttribute("target", "_blank");
   await expect(cardLink).toHaveAttribute("rel", /noopener/);
 
-  await dialog.getByRole("tab", { name: "СБП по QR" }).click();
+  await dialog.getByRole("tab", { name: "Картой / ЮMoney" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog.getByRole("tab", { name: "СБП по QR" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(dialog.locator("#donate-panel-card")).toBeHidden();
   const qr = dialog.locator(".donate-qr");
   await expect(qr).toBeVisible();
   await expect(qr).toHaveAttribute("src", /\/donate\/sbp-qr\.png$/);
