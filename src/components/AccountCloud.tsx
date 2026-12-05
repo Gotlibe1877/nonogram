@@ -7,13 +7,14 @@ import {
   login,
   readCloudAuth,
   register,
+  requestPasswordReset,
   saveCloudAuth,
   type CloudAuth,
 } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { syncCloud } from "@/lib/sync";
 
-type Mode = "login" | "register";
+type Mode = "login" | "register" | "reset";
 
 export function AccountCloud({ onSynced }: { onSynced: () => void }) {
   const { t } = useI18n();
@@ -62,6 +63,22 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
       setError(t("account.cloud.emailError") as string);
       return;
     }
+
+    if (mode === "reset") {
+      setBusy(true);
+      setError(null);
+      setMessage(null);
+      try {
+        await requestPasswordReset(normalized);
+        setMessage(t("account.cloud.resetSent") as string);
+      } catch {
+        setError(t("account.cloud.resetError") as string);
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
     if (password.length < 8) {
       setError(t("account.cloud.passwordError") as string);
       return;
@@ -121,22 +138,26 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
         </div>
       ) : (
         <div className="account-cloud__form">
-          <div className="account-cloud__modes" role="group" aria-label={t("account.cloud") as string}>
-            <button
-              type="button"
-              className={mode === "login" ? "is-active" : undefined}
-              onClick={() => setMode("login")}
-            >
-              {t("account.cloud.login")}
-            </button>
-            <button
-              type="button"
-              className={mode === "register" ? "is-active" : undefined}
-              onClick={() => setMode("register")}
-            >
-              {t("account.cloud.register")}
-            </button>
-          </div>
+          {mode === "reset" ? (
+            <p className="account-card__lead">{t("account.cloud.resetLead")}</p>
+          ) : (
+            <div className="account-cloud__modes" role="group" aria-label={t("account.cloud") as string}>
+              <button
+                type="button"
+                className={mode === "login" ? "is-active" : undefined}
+                onClick={() => setMode("login")}
+              >
+                {t("account.cloud.login")}
+              </button>
+              <button
+                type="button"
+                className={mode === "register" ? "is-active" : undefined}
+                onClick={() => setMode("register")}
+              >
+                {t("account.cloud.register")}
+              </button>
+            </div>
+          )}
           <label>
             <span>{t("account.cloud.email")}</span>
             <input
@@ -146,20 +167,50 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
               onChange={(event) => setEmail(event.target.value)}
             />
           </label>
-          <label>
-            <span>{t("account.cloud.password")}</span>
-            <input
-              type="password"
-              autoComplete={mode === "login" ? "current-password" : "new-password"}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
-          </label>
+          {mode === "reset" ? null : (
+            <label>
+              <span>{t("account.cloud.password")}</span>
+              <input
+                type="password"
+                autoComplete={mode === "login" ? "current-password" : "new-password"}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+              />
+            </label>
+          )}
           <button type="button" className="btn btn--shu" disabled={busy} onClick={() => void submit()}>
             {busy
               ? t("account.cloud.syncing")
-              : t(mode === "login" ? "account.cloud.loginAction" : "account.cloud.registerAction")}
+              : mode === "reset"
+                ? t("account.cloud.resetAction")
+                : t(mode === "login" ? "account.cloud.loginAction" : "account.cloud.registerAction")}
           </button>
+          {mode === "login" ? (
+            <button
+              type="button"
+              className="account-cloud__link"
+              onClick={() => {
+                setMode("reset");
+                setError(null);
+                setMessage(null);
+              }}
+            >
+              {t("account.cloud.forgot")}
+            </button>
+          ) : null}
+          {mode === "reset" ? (
+            <button
+              type="button"
+              className="account-cloud__link"
+              onClick={() => {
+                setMode("login");
+                setError(null);
+                setMessage(null);
+              }}
+            >
+              {t("account.cloud.backToLogin")}
+            </button>
+          ) : null}
         </div>
       )}
 

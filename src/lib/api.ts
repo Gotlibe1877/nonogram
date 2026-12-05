@@ -76,6 +76,70 @@ async function request<T>(
   return (await response.json()) as T;
 }
 
+async function requestVoid(
+  path: string,
+  init: RequestInit = {},
+  token?: string,
+): Promise<void> {
+  if (!API_URL) throw new Error("API is not configured");
+
+  const response = await fetch(`${API_URL}${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: token } : {}),
+      ...init.headers,
+    },
+  });
+
+  if (!response.ok) {
+    let message = `API error ${response.status}`;
+    try {
+      const body = (await response.json()) as { message?: string };
+      if (body.message) message = body.message;
+    } catch {
+      /* тело может быть пустым */
+    }
+    throw new Error(message);
+  }
+}
+
+/** Письмо со ссылкой на сброс пароля. Ответ одинаковый для любого email. */
+export async function requestPasswordReset(email: string): Promise<void> {
+  return requestVoid("/api/collections/users/request-password-reset", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+/** Установка нового пароля по токену из письма. */
+export async function confirmPasswordReset(
+  token: string,
+  password: string,
+  passwordConfirm: string,
+): Promise<void> {
+  return requestVoid("/api/collections/users/confirm-password-reset", {
+    method: "POST",
+    body: JSON.stringify({ token, password, passwordConfirm }),
+  });
+}
+
+/** Повторная отправка письма с подтверждением email. */
+export async function requestEmailVerification(email: string): Promise<void> {
+  return requestVoid("/api/collections/users/request-verification", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+/** Подтверждение email по токену из письма. */
+export async function confirmEmailVerification(token: string): Promise<void> {
+  return requestVoid("/api/collections/users/confirm-verification", {
+    method: "POST",
+    body: JSON.stringify({ token }),
+  });
+}
+
 export async function login(email: string, password: string): Promise<CloudAuth> {
   return request<CloudAuth>("/api/collections/users/auth-with-password", {
     method: "POST",

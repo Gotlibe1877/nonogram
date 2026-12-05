@@ -1574,6 +1574,14 @@
     .account-cloud__modes button.is-active {
       background: var(--sumi); color: var(--washi);
     }
+    .account-cloud__link {
+      justify-self: start;
+      padding: 0; border: 0; background: none;
+      color: var(--shu); font: inherit; font-size: 12px;
+      text-decoration: underline; text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .account-cloud__link:hover { color: var(--sumi); }
     .account-cloud__actions {
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
     }
