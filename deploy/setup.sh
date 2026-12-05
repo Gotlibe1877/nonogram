@@ -3,6 +3,8 @@
 # Запускать от root на Ubuntu 24.04.
 set -eu
 
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
 DOMAIN="${DOMAIN:-nonogramka.ru}"
 API_DOMAIN="${API_DOMAIN:-api.${DOMAIN}}"
 PB_VERSION="${PB_VERSION:-}"
@@ -46,8 +48,8 @@ if [ ! -x /opt/pocketbase/pocketbase ]; then
   chmod +x pocketbase
 fi
 
-cp deploy/pocketbase.service /etc/systemd/system/pocketbase.service
-cp deploy/Caddyfile /etc/caddy/Caddyfile
+cp "$SCRIPT_DIR/pocketbase.service" /etc/systemd/system/pocketbase.service
+cp "$SCRIPT_DIR/Caddyfile" /etc/caddy/Caddyfile
 systemctl daemon-reload
 systemctl enable --now pocketbase
 systemctl enable --now caddy
