@@ -298,7 +298,25 @@ curl -s https://gotlibe1877.github.io/nonogram/privacy/ | grep -o 'nonogramka.ru
 - **Диагностика** → проверить ошибки обхода;
 - при желании — «Переобход страниц» для главной и справочника.
 
-Google Search Console пока не подключён.
+## Google Search Console
+
+Ресурс с префиксом URL `https://nonogramka.ru/`. Подтверждение — HTML-файлом:
+
+| Параметр | Значение |
+|---|---|
+| Файл | `public/googlef48198b810c5f30f.html` |
+| Содержимое | `google-site-verification: googlef48198b810c5f30f.html` |
+| Адрес | `https://nonogramka.ru/googlef48198b810c5f30f.html` |
+| Статус | файл отдаётся с сайта (200, `text/html`), подтверждение в панели |
+
+Файл лежит в `public/` и попадает в каждую сборку. Удалять нельзя — иначе
+подтверждение слетит.
+
+После подтверждения: **Файлы Sitemap** → `https://nonogramka.ru/sitemap.xml`,
+затем «Проверка URL» для главной и справочника.
+
+Доменный ресурс (все поддомены) не создавался: для него нужна DNS-запись, а
+`www` и так редиректит на основной домен.
 
 ## IndexNow
 
