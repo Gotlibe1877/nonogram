@@ -8,6 +8,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { Crumbs } from "@/components/Crumbs";
 import { DocumentTitle } from "@/components/DocumentTitle";
 import { withBase } from "@/lib/basePath";
 import { FullBoard } from "@/components/FullBoard";
@@ -316,8 +317,18 @@ export function MuralGame({ mural }: { mural: Mural }) {
   return (
     <section className="mural wrap">
       <DocumentTitle
-        ru={`${title} — большая картина ${mural.width}×${mural.height} | Нонограм`}
-        en={`${title} — large picture ${mural.width}×${mural.height} | Nonogram`}
+        ru={`${title} — японский кроссворд ${mural.width}×${mural.height} онлайн | Нонограм`}
+        en={`${title} — Japanese crossword ${mural.width}×${mural.height} online | Nonogram`}
+      />
+      <Crumbs
+        items={[
+          { name: locale === "ru" ? "Главная" : "Home", path: "/" },
+          {
+            name: locale === "ru" ? "Японские кроссворды" : "Japanese crosswords",
+            path: "/yaponskie-krossvordy/",
+          },
+          { name: title },
+        ]}
       />
       <a className="puzzle__back" href={withBase("/#puzzles")}>
         <span aria-hidden="true">←</span> {t("mural.back")}

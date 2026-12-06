@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PuzzleGame } from "@/components/PuzzleGame";
 import { getPuzzle, puzzles } from "@/lib/puzzles";
-import { absoluteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 
 type Params = { id: string };
 
@@ -20,8 +21,8 @@ export async function generateMetadata({
 
   if (!puzzle) return { title: "Нонограм" };
 
-  const title = `${puzzle.ru} — головоломка ${puzzle.size}×${puzzle.size} | Нонограм`;
-  const description = `Разгадайте «${puzzle.ru}» — японский кроссворд ${puzzle.size}×${puzzle.size} в эстетике туши и рисовой бумаги.`;
+  const title = `${puzzle.ru} — японский кроссворд ${puzzle.size}×${puzzle.size} онлайн | Нонограм`;
+  const description = `Разгадайте «${puzzle.ru}» — японский кроссворд ${puzzle.size}×${puzzle.size} онлайн, бесплатно и без регистрации. Подсказки, таймер и автосохранение.`;
   const url = absoluteUrl(`/puzzle/${puzzle.id}/`);
 
   return {
@@ -48,5 +49,16 @@ export default async function PuzzlePage({
 
   if (!puzzle) notFound();
 
-  return <PuzzleGame puzzle={puzzle} />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Главная", path: "/" },
+          { name: "Японские кроссворды", path: "/yaponskie-krossvordy/" },
+          { name: puzzle.ru },
+        ])}
+      />
+      <PuzzleGame puzzle={puzzle} />
+    </>
+  );
 }

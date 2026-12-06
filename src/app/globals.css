@@ -545,6 +545,66 @@
     .privacy__links { margin-top: 6px !important; }
     .privacy__meta { color: var(--muted); font-size: 12px; }
 
+
+    /* ---------------- seo pages ---------------- */
+    .crumbs { margin: 4px 0 18px; font-size: 12px; color: var(--muted); }
+    .crumbs ol {
+      list-style: none; display: flex; flex-wrap: wrap;
+      gap: 6px; margin: 0; padding: 0;
+    }
+    .crumbs li { display: inline-flex; align-items: center; gap: 6px; }
+    .crumbs li + li::before { content: "›"; opacity: 0.5; }
+    .crumbs a { color: var(--muted); text-decoration: none; }
+    .crumbs a:hover { color: var(--sumi); text-decoration: underline; }
+    .crumbs [aria-current] { color: var(--sumi); }
+
+    .seo-page__body {
+      display: flex; flex-direction: column; gap: 18px;
+      margin-top: 26px; max-width: 72ch;
+      color: var(--sumi-soft); font-size: 14px; line-height: 1.75;
+    }
+    .seo-page__body p { margin: 0; }
+    .seo-page__section h2, .seo-faq h2 {
+      margin: 0 0 6px;
+      color: var(--sumi);
+      font-family: var(--serif); font-size: 22px; font-weight: 600;
+    }
+    .seo-page__section ul { margin: 8px 0 0; padding-left: 20px; }
+    .seo-page__section li + li { margin-top: 4px; }
+
+    .seo-page__more { margin: 0; }
+    .seo-page__more a {
+      color: var(--shu); text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .seo-page__more a:hover { color: var(--sumi); }
+
+    .seo-catalog { display: grid; gap: 10px; }
+    .seo-catalog ul {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+    .seo-catalog a {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 10px; padding: 10px 12px;
+      border: 1px solid var(--line); border-radius: 2px;
+      color: var(--sumi); text-decoration: none;
+    }
+    .seo-catalog a:hover { border-color: var(--shu); color: var(--shu); }
+    .seo-catalog small { color: var(--muted); font-size: 12px; }
+    .seo-catalog__group h3 {
+      margin: 4px 0 8px;
+      font-family: var(--serif); font-size: 17px; font-weight: 600;
+      color: var(--sumi);
+    }
+    .seo-catalog__group + .seo-catalog__group { margin-top: 14px; }
+    .seo-page__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+    .seo-faq__list { display: grid; gap: 12px; margin: 10px 0 0; }
+    .seo-faq dt { font-weight: 600; color: var(--sumi); }
+    .seo-faq dd { margin: 4px 0 0; color: var(--sumi-soft); }
+
     /* ---------------- footer ---------------- */
     .site-footer {
       position: relative; z-index: 1;

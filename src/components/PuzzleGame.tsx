@@ -10,6 +10,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { Crumbs } from "@/components/Crumbs";
 import { DocumentTitle } from "@/components/DocumentTitle";
 import {
   clearEntry,
@@ -550,8 +551,18 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
   return (
     <section className="puzzle wrap">
       <DocumentTitle
-        ru={`${puzzle.ru} — головоломка ${puzzle.size}×${puzzle.size} | Нонограм`}
-        en={`${puzzle.en} — puzzle ${puzzle.size}×${puzzle.size} | Nonogram`}
+        ru={`${puzzle.ru} — японский кроссворд ${puzzle.size}×${puzzle.size} онлайн | Нонограм`}
+        en={`${puzzle.en} — Japanese crossword ${puzzle.size}×${puzzle.size} online | Nonogram`}
+      />
+      <Crumbs
+        items={[
+          { name: locale === "ru" ? "Главная" : "Home", path: "/" },
+          {
+            name: locale === "ru" ? "Японские кроссворды" : "Japanese crosswords",
+            path: "/yaponskie-krossvordy/",
+          },
+          { name: locale === "ru" ? puzzle.ru : puzzle.en },
+        ]}
       />
       <a className="puzzle__back" href={withBase("/#training")}>
         <span aria-hidden="true">←</span> {t("puzzle.back")}

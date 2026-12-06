@@ -1,0 +1,93 @@
+import { expect, test } from "@playwright/test";
+
+test("главная: заголовок, FAQ и разметка WebSite", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: /Японские кроссворды/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Частые вопросы" }),
+  ).toBeVisible();
+
+  const jsonLd = await page
+    .locator('script[type="application/ld+json"]')
+    .allTextContents();
+  expect(jsonLd.join(" ")).toContain('"@type":"WebSite"');
+  expect(jsonLd.join(" ")).toContain('"@type":"FAQPage"');
+
+  await expect(page).toHaveTitle(/Японские кроссворды онлайн/);
+});
+
+test("хаб: крошки, коллекция и FAQ", async ({ page }) => {
+  await page.goto("/yaponskie-krossvordy/");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Японские кроссворды" }),
+  ).toBeVisible();
+
+  const crumbs = page.getByRole("navigation", { name: "Хлебные крошки" });
+  await expect(crumbs).toContainText("Главная");
+
+  await expect(page.getByRole("heading", { name: "Коллекция" })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Сакура/ }).first(),
+  ).toHaveAttribute("href", "/puzzle/sakura/");
+
+  const jsonLd = (
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).join(" ");
+  expect(jsonLd).toContain('"@type":"BreadcrumbList"');
+  expect(jsonLd).toContain('"@type":"ItemList"');
+});
+
+test("посадочная «онлайн» и размер 10×10", async ({ page }) => {
+  await page.goto("/yaponskie-krossvordy/onlajn/");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Японские кроссворды онлайн",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("Бесплатно и без регистрации")).toBeVisible();
+
+  await page.goto("/yaponskie-krossvordy/10x10/");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Японские кроссворды 10×10",
+    }),
+  ).toBeVisible();
+
+  const links = page.locator(".seo-catalog ul a");
+  await expect(links).toHaveCount(4);
+});
+
+test("страница картины: крошки ведут в хаб", async ({ page }) => {
+  await page.goto("/mural/bouquet/");
+
+  const crumbs = page.getByRole("navigation", { name: "Хлебные крошки" });
+  await expect(crumbs).toBeVisible();
+  await expect(
+    crumbs.getByRole("link", { name: "Японские кроссворды" }),
+  ).toHaveAttribute("href", "/yaponskie-krossvordy/");
+
+  const jsonLd = (
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).join(" ");
+  expect(jsonLd).toContain('"@type":"BreadcrumbList"');
+});
+
+test("sitemap содержит посадочные страницы", async ({ page }) => {
+  const response = await page.request.get("/sitemap.xml");
+  const text = await response.text();
+
+  for (const path of [
+    "/yaponskie-krossvordy/",
+    "/yaponskie-krossvordy/onlajn/",
+    "/yaponskie-krossvordy/10x10/",
+    "/yaponskie-krossvordy/dlya-nachinayushhih/",
+  ]) {
+    expect(text).toContain(path);
+  }
+});

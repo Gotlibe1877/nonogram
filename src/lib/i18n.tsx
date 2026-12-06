@@ -146,12 +146,12 @@ const ru = {
     "Следующий этап: вход по email и Google, облачная копия и общий прогресс на всех устройствах.",
   "account.sync.soon": "Скоро",
 
-  "hero.eyebrow": "Японские кроссворды",
-  "hero.title1": "Клетки, тушь",
-  "hero.title2a": "и ",
-  "hero.title2b": "тишина",
+  "hero.eyebrow": "Бесплатно и без регистрации",
+  "hero.title1": "Японские",
+  "hero.title2a": "кроссворды ",
+  "hero.title2b": "онлайн",
   "hero.lead":
-    "Нонограмма — головоломка, где числа подсказывают, какие клетки закрасить. Медленное занятие без спешки: только бумага, тушь и картина, которая проступает шаг за шагом.",
+    "Клетки, тушь и тишина. Короткие головоломки на десять минут и большие картины из секторов — без регистрации, таймеров и спешки.",
   "hero.cta": "Начать с журавля",
   "hero.cta2": "Как это устроено",
 
@@ -336,6 +336,7 @@ const ru = {
     "Спокойные японские кроссворды. Без таймеров на виду, без рекламы и без спешки.",
   "footer.play": "Играть",
   "footer.more": "Ещё",
+  "footer.crosswords": "Японские кроссворды",
   "footer.privacy": "Конфиденциальность",
   "footer.top": "Наверх",
   "footer.copy": "© 2026 Нонограм · сделано неспешно",
@@ -481,12 +482,12 @@ const en: Record<MessageKey, ReactNode> = {
     "Next: email and Google sign-in, cloud backup and progress across devices.",
   "account.sync.soon": "Soon",
 
-  "hero.eyebrow": "Japanese puzzles",
-  "hero.title1": "Cells, ink",
-  "hero.title2a": "and ",
-  "hero.title2b": "quiet",
+  "hero.eyebrow": "Free, no sign-up",
+  "hero.title1": "Japanese",
+  "hero.title2a": "crosswords ",
+  "hero.title2b": "online",
   "hero.lead":
-    "A nonogram is a puzzle where numbers tell you which cells to fill. A slow practice with no rush: just paper, ink and a picture emerging step by step.",
+    "Cells, ink and quiet. Ten-minute puzzles and large pictures split into sectors — no sign-up, no timers, no rush.",
   "hero.cta": "Start with the crane",
   "hero.cta2": "How it works",
 
@@ -671,6 +672,7 @@ const en: Record<MessageKey, ReactNode> = {
     "Quiet Japanese puzzles. No timers in sight, no ads, no rush.",
   "footer.play": "Play",
   "footer.more": "More",
+  "footer.crosswords": "Japanese crosswords",
   "footer.privacy": "Privacy",
   "footer.top": "Back to top",
   "footer.copy": "© 2026 Nonogram · made unhurriedly",

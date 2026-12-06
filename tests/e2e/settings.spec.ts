@@ -26,5 +26,5 @@ test("заголовок вкладки головоломки переводи�
   await expect(page).toHaveTitle(/Журавль/);
 
   await page.getByRole("button", { name: "EN" }).click();
-  await expect(page).toHaveTitle(/Crane — puzzle 10×10/);
+  await expect(page).toHaveTitle(/Crane — Japanese crossword 10×10/);
 });

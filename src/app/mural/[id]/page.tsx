@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MuralGame } from "@/components/MuralGame";
 import { getMural, murals } from "@/lib/murals";
-import { absoluteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 
 type Params = { id: string };
 
@@ -20,8 +21,8 @@ export async function generateMetadata({
 
   if (!mural) return { title: "Нонограм" };
 
-  const title = `${mural.ru} — большая картина ${mural.width}×${mural.height} | Нонограм`;
-  const description = `Соберите «${mural.ru}» по секторам: ${mural.width}×${mural.height} клеток, режимы 5×5 и 10×10, общий прогресс.`;
+  const title = `${mural.ru} — японский кроссворд ${mural.width}×${mural.height} онлайн | Нонограм`;
+  const description = `Соберите «${mural.ru}» — японский кроссворд ${mural.width}×${mural.height} по секторам 5×5 и 10×10. Бесплатно, без регистрации, с общим прогрессом.`;
   const url = absoluteUrl(`/mural/${mural.id}/`);
 
   return {
@@ -48,5 +49,16 @@ export default async function MuralPage({
 
   if (!mural) notFound();
 
-  return <MuralGame mural={mural} />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Главная", path: "/" },
+          { name: "Японские кроссворды", path: "/yaponskie-krossvordy/" },
+          { name: mural.ru },
+        ])}
+      />
+      <MuralGame mural={mural} />
+    </>
+  );
 }

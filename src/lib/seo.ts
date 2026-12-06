@@ -8,3 +8,85 @@ export const SITE_URL = (
 export function absoluteUrl(path: string) {
   return `${SITE_URL}${withBase(path)}`;
 }
+
+export type JsonLd = Record<string, unknown>;
+
+export type CrumbItem = {
+  name: string;
+  /** Путь без базового префикса, например `/mural/bouquet/`. */
+  path?: string;
+};
+
+export type ListItem = {
+  name: string;
+  path: string;
+};
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+const SITE_NAME = "Нонограм";
+
+/** Описание сайта как каталога японских кроссвордов. */
+export function webSiteJsonLd(): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_NAME,
+    alternateName: ["Нонограмма", "Японские кроссворды онлайн"],
+    url: absoluteUrl("/"),
+    inLanguage: "ru",
+    description:
+      "Японские кроссворды онлайн бесплатно и без регистрации: головоломки 8×8–12×12 и большие картины из секторов.",
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: absoluteUrl("/"),
+    },
+  };
+}
+
+export function breadcrumbJsonLd(items: CrumbItem[]): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      ...(item.path ? { item: absoluteUrl(item.path) } : {}),
+    })),
+  };
+}
+
+export function itemListJsonLd(name: string, items: ListItem[]): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function faqJsonLd(items: FaqItem[]): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}

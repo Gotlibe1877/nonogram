@@ -151,7 +151,7 @@
 
 **Готово, когда:** есть sitemap/OG/404 и понятно, сколько людей доходит до первой решённой картины.
 
-**Статус:** готово, кроме включения. Sitemap, canonical/OG/Twitter, robots, кастомная 404 и GoatCounter за флагом `NEXT_PUBLIC_GOATCOUNTER_CODE` уже есть. Решение: включить позже, после публикации — нужен код сайта GoatCounter, затем repository variable и пересборка. Визиты до включения не учитываются.
+**Статус:** техническая часть готова. Есть sitemap, canonical/OG/Twitter, robots, кастомная 404, JSON-LD (`WebSite`, `FAQPage`, `BreadcrumbList`, `ItemList`), справочник `/yaponskie-krossvordy/` и три посадочные страницы под кластер «японские кроссворды онлайн». Осталось: регистрация в Яндекс.Вебмастере и Google Search Console, IndexNow и включение аналитики (`NEXT_PUBLIC_GOATCOUNTER_CODE`).
 
 ### 11. Права на изображения
 

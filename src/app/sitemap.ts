@@ -28,6 +28,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
     {
+      url: absoluteUrl("/yaponskie-krossvordy/"),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    },
+    {
+      url: absoluteUrl("/yaponskie-krossvordy/onlajn/"),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    },
+    {
+      url: absoluteUrl("/yaponskie-krossvordy/10x10/"),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/yaponskie-krossvordy/dlya-nachinayushhih/"),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
       url: absoluteUrl("/privacy/"),
       lastModified,
       changeFrequency: "yearly",

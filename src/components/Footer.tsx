@@ -36,6 +36,9 @@ export function Footer() {
           <button type="button" onClick={openAbout}>
             {t("nav.about")}
           </button>
+          <a href={withBase("/yaponskie-krossvordy/")}>
+            {t("footer.crosswords")}
+          </a>
           <a href={withBase("/privacy/")}>{t("footer.privacy")}</a>
           <DonateButton variant="footer" />
           <a href={withBase("/")}>{t("footer.top")}</a>
