@@ -316,6 +316,7 @@ npm run check:art
 - Хлебные крошки ведут на справочник; `title` картин и головоломок содержит «японский кроссворд» и размер.
 - Контент страниц хранится в `src/lib/seo-content.ts` (ru/en), вёрстка — общий `SeoLanding`.
 - IndexNow: ключ лежит в `public/<ключ>.txt`, отправка — `npm run indexnow` (Яндекс, Bing, Seznam; Google не поддерживает).
+- Яндекс.Вебмастер: подтверждение HTML-файлом `public/yandex_040cafccb7e0ac91.html`, sitemap `https://nonogramka.ru/sitemap.xml`.
 - На главной и страницах — canonical, Open Graph и Twitter-карточка; OG-картинка `public/og.jpg` 1200×630.
 - Кастомная 404 отдаёт `404.html` с возвратом на главную.
 - Аналитика — GoatCounter, без куки; отправляет событие `device/phone|tablet|desktop`. Включается только при `NEXT_PUBLIC_GOATCOUNTER_CODE` (поддомен сайта); без переменной скрипт не загружается. В GitHub Actions значение берётся из repository variable.
