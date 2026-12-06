@@ -151,7 +151,7 @@
 
 **Готово, когда:** есть sitemap/OG/404 и понятно, сколько людей доходит до первой решённой картины.
 
-**Статус:** техническая часть готова. Есть sitemap, canonical/OG/Twitter, robots, кастомная 404, JSON-LD (`WebSite`, `FAQPage`, `BreadcrumbList`, `ItemList`), справочник `/yaponskie-krossvordy/` и три посадочные страницы под кластер «японские кроссворды онлайн». Осталось: регистрация в Яндекс.Вебмастере и Google Search Console, IndexNow и включение аналитики (`NEXT_PUBLIC_GOATCOUNTER_CODE`).
+**Статус:** техническая часть готова. Есть sitemap, canonical/OG/Twitter, robots, кастомная 404, JSON-LD (`WebSite`, `FAQPage`, `BreadcrumbList`, `ItemList`), справочник `/yaponskie-krossvordy/` и три посадочные страницы под кластер «японские кроссворды онлайн». IndexNow подключён: ключ на домене, `npm run indexnow` отправляет адреса из sitemap. Осталось: регистрация в Яндекс.Вебмастере и Google Search Console и включение аналитики (`NEXT_PUBLIC_GOATCOUNTER_CODE`).
 
 ### 11. Права на изображения
 

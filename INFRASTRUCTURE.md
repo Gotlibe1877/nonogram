@@ -277,6 +277,43 @@ curl -s https://gotlibe1877.github.io/nonogram/ | grep -o 'noindex[^"]*'
 curl -s https://gotlibe1877.github.io/nonogram/privacy/ | grep -o 'nonogramka.ru'
 ```
 
+## IndexNow
+
+Сообщает Яндексу, Bing и Seznam о новых и изменённых страницах, чтобы они
+переобходили их быстрее. Google IndexNow не поддерживает — ему нужен sitemap и
+Search Console.
+
+| Параметр | Значение |
+|---|---|
+| Ключ | `bc5b9ab67d462efa0e5e3e00bcdeec51` |
+| Файл ключа | `public/bc5b9ab67d462efa0e5e3e00bcdeec51.txt` → `https://nonogramka.ru/bc5b9ab67d462efa0e5e3e00bcdeec51.txt` |
+| Скрипт | `scripts/indexnow.mjs`, `npm run indexnow` |
+| Endpoint | `https://api.indexnow.org/indexnow` |
+
+Отправка всех адресов из собранного `out/sitemap.xml`:
+
+```bash
+npm run indexnow
+```
+
+Отправка конкретных страниц:
+
+```bash
+node scripts/indexnow.mjs https://nonogramka.ru/mural/new-picture/
+```
+
+Проверка без отправки:
+
+```bash
+node scripts/indexnow.mjs --dry
+```
+
+Ответ `202` — запрос принят, `200` — принят и обработан, `4xx` — ошибка ключа
+или адресов. Запускать после публикации на VPS, когда `out/` уже собран с
+`NEXT_PUBLIC_SITE_URL=https://nonogramka.ru`.
+
+Ключ менять не нужно: смена ключа требует нового файла и ломает отправку.
+
 ## Типичные проблемы
 
 | Симптом | Причина | Решение |
