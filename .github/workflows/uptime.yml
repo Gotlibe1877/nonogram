@@ -1,0 +1,22 @@
+name: Uptime
+
+# Внешняя проверка доступности. Сервер сам себя не увидит, если упадёт целиком.
+# GitHub может задерживать запуск по расписанию; workflow отключается после
+# 60 дней без активности в репозитории.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Сайт
+        run: curl -fsS --retry 2 --retry-delay 5 --max-time 20 https://nonogramka.ru/ -o /dev/null
+
+      - name: API
+        run: curl -fsS --retry 2 --retry-delay 5 --max-time 20 https://api.nonogramka.ru/api/health | grep -q healthy
