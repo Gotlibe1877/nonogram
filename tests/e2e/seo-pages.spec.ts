@@ -78,6 +78,27 @@ test("страница картины: крошки ведут в хаб", async
   expect(jsonLd).toContain('"@type":"BreadcrumbList"');
 });
 
+test("страница «О проекте»: автор, почта и Organization", async ({ page }) => {
+  await page.goto("/about/");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "О проекте" }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "japcross@mail.ru" })).toHaveAttribute(
+    "href",
+    "mailto:japcross@mail.ru",
+  );
+  await expect(
+    page.getByRole("link", { name: "Политика конфиденциальности" }),
+  ).toHaveAttribute("href", "/privacy/");
+
+  const jsonLd = (
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).join(" ");
+  expect(jsonLd).toContain('"@type":"Organization"');
+  expect(jsonLd).toContain('"@type":"AboutPage"');
+});
+
 test("sitemap содержит посадочные страницы", async ({ page }) => {
   const response = await page.request.get("/sitemap.xml");
   const text = await response.text();
@@ -87,6 +108,7 @@ test("sitemap содержит посадочные страницы", async ({ 
     "/yaponskie-krossvordy/onlajn/",
     "/yaponskie-krossvordy/10x10/",
     "/yaponskie-krossvordy/dlya-nachinayushhih/",
+    "/about/",
   ]) {
     expect(text).toContain(path);
   }

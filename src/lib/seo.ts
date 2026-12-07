@@ -48,6 +48,25 @@ export function webSiteJsonLd(): JsonLd {
   };
 }
 
+/** Организация-издатель: помогает поисковикам связать бренд и домен. */
+export function organizationJsonLd(): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    alternateName: "Нонограмма",
+    url: absoluteUrl("/"),
+    logo: absoluteUrl("/og.jpg"),
+    email: "japcross@mail.ru",
+    founder: {
+      "@type": "Person",
+      name: "Илья Даньшин",
+    },
+    description:
+      "Японские кроссворды онлайн: головоломки 8×8–12×12 и большие картины из секторов. Бесплатно и без регистрации.",
+  };
+}
+
 export function breadcrumbJsonLd(items: CrumbItem[]): JsonLd {
   return {
     "@context": "https://schema.org",

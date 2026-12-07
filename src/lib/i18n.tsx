@@ -298,6 +298,7 @@ const ru = {
   "about.haiku3": "Вместе теплее.",
   "about.text":
     "Меня зовут Даньшин Илья. Я люблю японские кроссворды (нонограммы) и в этом проекте хочу объединить любителей этого хобби.",
+  "about.more": "Подробнее о проекте",
   "about.signature": "Искренне ваш, Даньшин И. М.",
 
   "donate.label": "Поддержать",
@@ -634,6 +635,7 @@ const en: Record<MessageKey, ReactNode> = {
   "about.haiku3": "Warmer together.",
   "about.text":
     "My name is Ilya Danshin. I love Japanese crosswords (nonograms), and in this project I want to bring together fans of this hobby.",
+  "about.more": "More about the project",
   "about.signature": "Sincerely yours, I. M. Danshin",
 
   "donate.label": "Support",

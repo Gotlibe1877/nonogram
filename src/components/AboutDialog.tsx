@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { DonateButton } from "@/components/DonateButton";
+import { withBase } from "@/lib/basePath";
 import { donateEnabled } from "@/lib/donate";
 import { trapFocus } from "@/lib/focus-trap";
 import { useI18n } from "@/lib/i18n";
@@ -87,6 +88,14 @@ export function AboutDialog({
             <DonateButton variant="about" onBeforeOpen={onClose} />
           </>
         ) : null}
+
+        <a
+          className="about__mail"
+          href={withBase("/about/")}
+          onClick={onClose}
+        >
+          {t("about.more")}
+        </a>
 
         <a className="about__mail" href={`mailto:${EMAIL}`}>
           {EMAIL}

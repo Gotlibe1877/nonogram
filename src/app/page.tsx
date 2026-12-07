@@ -6,7 +6,7 @@ import { MuralsSection } from "@/components/MuralsSection";
 import { HowTo } from "@/components/HowTo";
 import { QuoteBand } from "@/components/QuoteBand";
 import { seoContent } from "@/lib/seo-content";
-import { absoluteUrl, faqJsonLd, webSiteJsonLd } from "@/lib/seo";
+import { absoluteUrl, faqJsonLd, organizationJsonLd, webSiteJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 
 const title =
@@ -47,7 +47,7 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd data={[webSiteJsonLd(), faqJsonLd(faq)]} />
+      <JsonLd data={[webSiteJsonLd(), organizationJsonLd(), faqJsonLd(faq)]} />
       <DocumentTitle
         ru="Японские кроссворды онлайн — Нонограм"
         en="Japanese crosswords online — Nonogram"

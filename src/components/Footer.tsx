@@ -1,13 +1,11 @@
 "use client";
 
-import { useAbout } from "@/components/AboutProvider";
 import { DonateButton } from "@/components/DonateButton";
 import { withBase } from "@/lib/basePath";
 import { useI18n } from "@/lib/i18n";
 
 export function Footer() {
   const { t } = useI18n();
-  const { openAbout } = useAbout();
 
   return (
     <footer className="site-footer">
@@ -33,9 +31,7 @@ export function Footer() {
         <div className="site-footer__col">
           <h4>{t("footer.more")}</h4>
           <a href={withBase("/account/")}>{t("nav.account")}</a>
-          <button type="button" onClick={openAbout}>
-            {t("nav.about")}
-          </button>
+          <a href={withBase("/about/")}>{t("nav.about")}</a>
           <a href={withBase("/yaponskie-krossvordy/")}>
             {t("footer.crosswords")}
           </a>

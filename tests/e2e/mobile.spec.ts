@@ -25,14 +25,12 @@ test("320: главная, обучение и «О проекте» без пр
   await page.locator(".gate").click();
   await expect(page.locator("#training-panel .card")).toHaveCount(6);
 
-  await page.locator(".site-footer").getByRole("button", { name: "О проекте" }).click();
-  await expect(page.locator(".about-overlay")).toBeVisible();
-
-  const overlayFits = await page.evaluate(() => {
-    const overlay = document.querySelector(".about-overlay")!.getBoundingClientRect();
-    return overlay.width <= document.documentElement.clientWidth;
-  });
-  expect(overlayFits).toBe(true);
+  await page.locator(".site-footer").getByRole("link", { name: "О проекте" }).click();
+  await expect(page).toHaveURL(/\/about\/$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "О проекте" }),
+  ).toBeVisible();
+  await noOverflow(page);
 });
 
 test("320: доска головоломки и сектор 10×10 влезают", async ({ page }) => {

@@ -21,11 +21,12 @@ test("«О проекте» открывается в окне, почта кл�
 
   await page
     .locator(".site-footer")
-    .getByRole("button", { name: "О проекте" })
+    .getByRole("link", { name: "О проекте" })
     .click();
-  await expect(dialog).toBeVisible();
-  await dialog.locator(".win__close").click();
-  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/\/about\/$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "О проекте" }),
+  ).toBeVisible();
 });
 
 test("окно «О проекте» переводится на английский", async ({ page }) => {

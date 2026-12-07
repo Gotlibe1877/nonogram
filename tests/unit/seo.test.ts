@@ -4,6 +4,7 @@ import {
   breadcrumbJsonLd,
   faqJsonLd,
   itemListJsonLd,
+  organizationJsonLd,
   webSiteJsonLd,
 } from "@/lib/seo";
 
@@ -15,6 +16,15 @@ describe("structured data", () => {
     expect(data.name).toBe("Нонограм");
     expect(String(data.url)).toMatch(/^https:\/\//);
     expect(data.inLanguage).toBe("ru");
+  });
+
+  it("Organization связывает бренд, домен и контакт", () => {
+    const data = organizationJsonLd() as Record<string, unknown>;
+    expect(data["@type"]).toBe("Organization");
+    expect(data.name).toBe("Нонограм");
+    expect(data.email).toBe("japcross@mail.ru");
+    expect(String(data.url)).toMatch(/^https:\/\//);
+    expect((data.founder as Record<string, unknown>).name).toBe("Илья Даньшин");
   });
 
   it("BreadcrumbList нумерует элементы по порядку", () => {
