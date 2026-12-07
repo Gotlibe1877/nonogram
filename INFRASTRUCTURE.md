@@ -195,7 +195,7 @@ PocketBase при первом старте создаёт служебного 
 | `NEXT_PUBLIC_SITE_URL` | `https://nonogramka.ru` | не используется: на Pages только редирект |
 | `NEXT_PUBLIC_API_URL` | `https://api.nonogramka.ru` | пусто |
 | `NEXT_PUBLIC_DONATE_URL` | `https://yoomoney.ru/to/4100119701710828` | то же |
-| `NEXT_PUBLIC_METRICA_ID` | номер счётчика Яндекс.Метрики | пусто |
+| `NEXT_PUBLIC_METRICA_ID` | `114925932` | пусто |
 | `NEXT_PUBLIC_GOATCOUNTER_CODE` | запасной вариант без cookies | пусто |
 
 `NEXT_PUBLIC_SITE_URL` задаёт canonical, OG-теги, `sitemap.xml` и `robots.txt`.
@@ -208,6 +208,7 @@ NEXT_PUBLIC_BASE_PATH="" \
 NEXT_PUBLIC_SITE_URL="https://nonogramka.ru" \
 NEXT_PUBLIC_API_URL="https://api.nonogramka.ru" \
 NEXT_PUBLIC_DONATE_URL="https://yoomoney.ru/to/4100119701710828" \
+NEXT_PUBLIC_METRICA_ID="114925932" \
 npm run build
 
 rsync -az --delete -e "ssh -i ~/.ssh/nonogramka_deploy" out/ root@195.19.12.141:/var/www/nonogram/
@@ -435,7 +436,7 @@ ok
 
 ## Аналитика
 
-Выбрана Яндекс.Метрика. Счётчик загружается **только после согласия** пользователя:
+Выбрана Яндекс.Метрика, счётчик `114925932`. Он загружается **только после согласия** пользователя:
 
 - при первом визите показывается баннер «Разрешить аналитику / Только необходимое»;
 - решение хранится в `localStorage` под ключом `nonogram:analytics-consent`;

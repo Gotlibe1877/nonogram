@@ -82,6 +82,7 @@ NEXT_PUBLIC_BASE_PATH="" \
 NEXT_PUBLIC_SITE_URL="https://nonogramka.ru" \
 NEXT_PUBLIC_API_URL="https://api.nonogramka.ru" \
 NEXT_PUBLIC_DONATE_URL="https://yoomoney.ru/to/4100119701710828" \
+NEXT_PUBLIC_METRICA_ID="114925932" \
 npm run build
 ```
 
