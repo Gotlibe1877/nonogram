@@ -1,5 +1,8 @@
 # Замените домены, если они другие.
 nonogramka.ru {
+	# Частая опечатка: /sitemap без .xml.
+	redir /sitemap /sitemap.xml 301
+
 	root * /var/www/nonogram
 	encode zstd gzip
 	try_files {path} {path}/ {path}.html {path}/index.html
