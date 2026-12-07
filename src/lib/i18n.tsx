@@ -338,6 +338,11 @@ const ru = {
   "footer.play": "Играть",
   "footer.more": "Ещё",
   "footer.crosswords": "Японские кроссворды",
+  "analytics.noticeTitle": "Аналитика",
+  "analytics.notice":
+    "Разрешить Яндекс.Метрику? Она использует cookies и помогает понять, какими страницами пользуются. Без согласия счётчик не загружается.",
+  "analytics.accept": "Разрешить аналитику",
+  "analytics.decline": "Только необходимое",
   "footer.privacy": "Конфиденциальность",
   "footer.top": "Наверх",
   "footer.copy": "© 2026 Нонограм · сделано неспешно",
@@ -675,6 +680,11 @@ const en: Record<MessageKey, ReactNode> = {
   "footer.play": "Play",
   "footer.more": "More",
   "footer.crosswords": "Japanese crosswords",
+  "analytics.noticeTitle": "Analytics",
+  "analytics.notice":
+    "Allow Yandex Metrica? It uses cookies and helps to see which pages are used. Without consent the counter does not load.",
+  "analytics.accept": "Allow analytics",
+  "analytics.decline": "Essential only",
   "footer.privacy": "Privacy",
   "footer.top": "Back to top",
   "footer.copy": "© 2026 Nonogram · made unhurriedly",

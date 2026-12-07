@@ -615,6 +615,30 @@
     .seo-faq dt { font-weight: 600; color: var(--sumi); }
     .seo-faq dd { margin: 4px 0 0; color: var(--sumi-soft); }
 
+    /* ---------------- cookie notice ---------------- */
+    .cookie-notice {
+      position: fixed; z-index: 60;
+      left: 50%; bottom: 16px; transform: translateX(-50%);
+      width: min(560px, calc(100vw - 24px));
+      display: grid; gap: 10px;
+      padding: 14px 16px;
+      background: var(--washi);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      box-shadow: 0 12px 32px rgba(27, 25, 22, 0.18);
+      font-size: 13px; line-height: 1.55;
+      color: var(--sumi-soft);
+    }
+    .cookie-notice p { margin: 0; }
+    .cookie-notice a { color: var(--shu); }
+    .cookie-notice__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (max-width: 560px) {
+      .cookie-notice {
+        left: 12px; right: 12px; bottom: 12px;
+        width: auto; transform: none;
+      }
+    }
+
     /* ---------------- footer ---------------- */
     .site-footer {
       position: relative; z-index: 1;

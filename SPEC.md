@@ -324,7 +324,7 @@ npm run check:art
 - Google Search Console: префикс URL `https://nonogramka.ru/`, подтверждение файлом `public/googlef48198b810c5f30f.html`.
 - На главной и страницах — canonical, Open Graph и Twitter-карточка; OG-картинка `public/og.jpg` 1200×630.
 - Кастомная 404 отдаёт `404.html` с возвратом на главную.
-- Аналитика — GoatCounter, без куки; отправляет событие `device/phone|tablet|desktop`. Включается только при `NEXT_PUBLIC_GOATCOUNTER_CODE` (поддомен сайта); без переменной скрипт не загружается. В GitHub Actions значение берётся из repository variable.
+- Аналитика — Яндекс.Метрика, включается только после согласия на cookies (баннер, ключ `nonogram:analytics-consent`). Без `NEXT_PUBLIC_METRICA_ID` используется cookie-less GoatCounter при `NEXT_PUBLIC_GOATCOUNTER_CODE`; без обеих переменных скриптов нет. Политика описывает cookies, Вебвизор и отказ.
 
 ## 9. Рабочий процесс
 

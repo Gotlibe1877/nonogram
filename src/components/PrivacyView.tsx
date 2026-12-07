@@ -10,7 +10,7 @@ const content = {
   ru: {
     eyebrow: "Документы",
     title: "Конфиденциальность",
-    lead: "Коротко: сайт статический, прогресс хранится в вашем браузере, платежи идут через банки, аналитика — без cookies.",
+    lead: "Коротко: сайт статический, прогресс хранится в вашем браузере, платежи идут через банки, аналитика — только с вашего согласия.",
     updated: "Обновлено 5 декабря 2026 года.",
     sections: [
       {
@@ -21,6 +21,7 @@ const content = {
           "прогресс головоломок, муралов и подсказок;",
           "лучшее время и личные оценки картин;",
           "выбранный аватар;",
+          "согласие на аналитику;",
           "отметка о входе в скрытую админку.",
         ],
         after: "Удалить эти данные можно очисткой данных сайта в браузере или кнопкой сброса прогресса.",
@@ -31,8 +32,8 @@ const content = {
       },
       {
         title: "Аналитика",
-        text: "Если включён GoatCounter, браузер загружает скрипт с gc.zgo.at. Он считает просмотры страниц и событие устройства — телефон, планшет или компьютер. GoatCounter не использует cookies и не создаёт рекламный профиль; технические данные обрабатываются по правилам GoatCounter.",
-        after: "Сейчас аналитика выключена, пока не задан код сайта.",
+        text: "Сайт может использовать Яндекс.Метрику: она считает просмотры, использует cookies и может записывать клики, прокрутку и поведение на странице (Вебвизор), чтобы показать владельцу, какими страницами пользуются. Метрика загружается только после нажатия «Разрешить аналитику»; отказ не мешает играть. Если Метрика не настроена, используется GoatCounter — без cookies и без рекламного профиля.",
+        after: "Решение хранится в браузере (nonogram:analytics-consent) и сбрасывается очисткой данных сайта. Отказаться можно в любой момент — на игру это не влияет.",
       },
       {
         title: "Хостинг",
@@ -69,7 +70,8 @@ const content = {
       },
     ],
     links: {
-      goatcounter: "Политика GoatCounter",
+      metrica: "Политика Яндекса",
+      metricaOptOut: "Как отказаться от Метрики",
       github: "Политика GitHub",
     },
     cloudOn: "Сейчас облачная синхронизация включена.",
@@ -100,8 +102,8 @@ const content = {
       },
       {
         title: "Analytics",
-        text: "If GoatCounter is enabled, the browser loads a script from gc.zgo.at. It counts page views and a device event — phone, tablet or desktop. GoatCounter does not use cookies or build an advertising profile; technical data is processed under GoatCounter's rules.",
-        after: "Analytics is currently off until a site code is configured.",
+        text: "The site may use Yandex Metrica: it counts page views, uses cookies and can record clicks, scrolling and on-page behaviour (Webvisor) to show the owner which pages are used. Metrica loads only after you press “Allow analytics”; declining does not affect the game. If Metrica is not configured, GoatCounter is used instead — no cookies and no advertising profile.",
+        after: "The choice is stored in your browser (nonogram:analytics-consent) and is cleared with site data. You can opt out at any time; it does not affect play.",
       },
       {
         title: "Hosting",
@@ -138,7 +140,8 @@ const content = {
       },
     ],
     links: {
-      goatcounter: "GoatCounter privacy",
+      metrica: "Yandex privacy policy",
+      metricaOptOut: "How to opt out of Metrica",
       github: "GitHub privacy",
     },
     cloudOn: "Cloud sync is currently enabled.",
@@ -192,11 +195,19 @@ export function PrivacyView() {
             {section.title === "Аналитика" || section.title === "Analytics" ? (
               <p className="privacy__links">
                 <a
-                  href="https://www.goatcounter.com/help/privacy"
+                  href="https://yandex.ru/legal/confidential/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {copy.links.goatcounter}
+                  {copy.links.metrica}
+                </a>
+                {" · "}
+                <a
+                  href="https://yandex.ru/support/metrica/general/opt-out.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {copy.links.metricaOptOut}
                 </a>
               </p>
             ) : null}

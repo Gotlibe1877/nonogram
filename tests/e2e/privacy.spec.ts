@@ -14,7 +14,8 @@ test("политика конфиденциальности доступна и�
 
   const body = page.locator(".privacy__body");
   await expect(body).toContainText("localStorage");
-  await expect(body).toContainText("GoatCounter");
+  await expect(body).toContainText("Яндекс.Метрику");
+  await expect(body).toContainText("cookies");
   await expect(body).toContainText("ЮMoney");
   await expect(body).toContainText("japcross@mail.ru");
 });
