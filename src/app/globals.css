@@ -572,6 +572,16 @@
     .seo-page__section ul { margin: 8px 0 0; padding-left: 20px; }
     .seo-page__section li + li { margin-top: 4px; }
 
+    .seo-page__links {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-wrap: wrap; gap: 8px 18px;
+    }
+    .seo-page__links a {
+      color: var(--shu); text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .seo-page__links a:hover { color: var(--sumi); }
+
     .seo-page__more { margin: 0; }
     .seo-page__more a {
       color: var(--shu); text-decoration: underline;

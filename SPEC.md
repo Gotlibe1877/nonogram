@@ -231,6 +231,7 @@ npm run check:art
 - `/mural/<id>/` — мурал; ссылка «К головоломкам» ведёт на `/#puzzles`.
 - `/yaponskie-krossvordy/` — справочник: правила, форматы, коллекция, FAQ.
 - `/yaponskie-krossvordy/onlajn/` — «онлайн бесплатно без регистрации».
+- `/yaponskie-krossvordy/kak-reshat/` — пошаговый гайд по решению.
 - `/yaponskie-krossvordy/10x10/` — головоломки 10×10.
 - `/yaponskie-krossvordy/dlya-nachinayushhih/` — материалы для новичков.
 - `/account/` — личный кабинет: локальный прогресс, подсказки, настройки, экспорт и импорт.
@@ -317,6 +318,7 @@ npm run check:art
 - Хлебные крошки ведут на справочник; `title` картин и головоломок содержит «японский кроссворд» и размер.
 - Контент страниц хранится в `src/lib/seo-content.ts` (ru/en), вёрстка — общий `SeoLanding`.
 - Организация описана в JSON-LD (`Organization`: бренд, домен, почта, автор) на главной и `/about/`; страница размечена как `AboutPage`.
+- Гайд `/yaponskie-krossvordy/kak-reshat/` размечен как `Article`, связан со справочником и подборкой 10×10.
 - IndexNow: ключ лежит в `public/<ключ>.txt`, отправка — `npm run indexnow` (Яндекс, Bing, Seznam; Google не поддерживает).
 - Яндекс.Вебмастер: подтверждение HTML-файлом `public/yandex_040cafccb7e0ac91.html`, sitemap `https://nonogramka.ru/sitemap.xml`.
 - Google Search Console: префикс URL `https://nonogramka.ru/`, подтверждение файлом `public/googlef48198b810c5f30f.html`.

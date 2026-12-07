@@ -8,12 +8,18 @@ export type SeoSection = {
   list?: string[];
 };
 
+export type SeoLink = {
+  label: string;
+  path: string;
+};
+
 export type SeoPageContent = {
   eyebrow: string;
   title: string;
   lead: string;
   intro: string[];
   sections: SeoSection[];
+  links?: SeoLink[];
   faqTitle: string;
   faq: FaqItem[];
 };
@@ -28,6 +34,7 @@ export type HomeSeoContent = {
 export type SeoContent = {
   home: HomeSeoContent;
   hub: SeoPageContent;
+  guide: SeoPageContent;
   online: SeoPageContent;
   size: SeoPageContent;
   beginner: SeoPageContent;
@@ -89,6 +96,9 @@ const ru: SeoContent = {
         text: "Начните с коротких головоломок 8×8–10×10: «Фонарь», «Сакура», «Тории». Когда числа начнут складываться в картину, переходите к «Журавлю», «Волне» и «Карпу», а затем к большим муралам.",
       },
     ],
+    links: [
+      { label: "Как решать: пошаговый гайд", path: "/yaponskie-krossvordy/kak-reshat/" },
+    ],
     faqTitle: "Вопросы о японских кроссвордах",
     faq: [
       {
@@ -110,6 +120,71 @@ const ru: SeoContent = {
         question: "Сохраняется ли прогресс?",
         answer:
           "Да, автоматически в браузере. С аккаунтом прогресс дополнительно хранится на сервере и синхронизируется между устройствами.",
+      },
+    ],
+  },
+  guide: {
+    eyebrow: "Гайд",
+    title: "Как решать японские кроссворды",
+    lead: "Пошаговый метод: от чисел на краях до готовой картины. Без угадывания и перебора.",
+    intro: [
+      "Японский кроссворд решается логически. Каждая строка и столбец подсказывают, где могут стоять закрашенные клетки, а каждый поставленный крестик сужает варианты для соседних линий.",
+    ],
+    sections: [
+      {
+        title: "1. Найдите полные линии",
+        text: "Сложите числа линии и прибавьте по одной пустой клетке между группами. Если сумма равна длине линии, она определена целиком: группы стоят вплотную к краям, а между ними ровно по одному промежутку. Такие линии заполняются сразу.",
+      },
+      {
+        title: "2. Используйте перекрытие",
+        text: "Если число больше половины длины линии, часть клеток закрашена точно. Для линии длиной 10 и числа 7 это клетки с 4-й по 7-ю: группа из семи клеток не может не задеть этот отрезок, как её ни сдвигай.",
+      },
+      {
+        title: "3. Отмечайте пустые клетки",
+        text: "Пустые клетки так же важны, как закрашенные. Поставив группу, отметьте клетки до и после неё: между группами всегда есть хотя бы один промежуток. Крестики уменьшают число вариантов и часто сразу открывают следующую линию.",
+      },
+      {
+        title: "4. Работайте от краёв",
+        text: "Числа у края линии ограничивают положение группы. Если первое число совпадает с краем и после него остаётся мало места, группа почти закреплена. Начинайте с линий, где вариантов меньше всего.",
+      },
+      {
+        title: "5. Не угадывайте",
+        text: "У японского кроссворда единственное решение, и оно выводится логически. Если приходится выбирать наугад, значит пропущена подсказка. Ошибка почти всегда приводит к противоречию через несколько ходов — тогда вернитесь к последнему уверенному шагу.",
+      },
+      {
+        title: "6. Большие картины",
+        text: "Муралы разбиты на сектора 5×5 и 10×10: у каждого свои числа, и его можно решать как отдельный кроссворд. Прогресс суммируется в целую картину. На компьютере доступен режим «Целиком» — вся картина на одной доске с зумом и клавиатурой.",
+      },
+      {
+        title: "7. Тренировка",
+        text: "Начните с «Фонаря» 8×8, затем «Сакуры» и «Торий» 10×10. Когда числа начнут складываться в картину, переходите к «Журавлю», «Волне» и «Карпу».",
+      },
+    ],
+    links: [
+      { label: "Справочник: правила и форматы", path: "/yaponskie-krossvordy/" },
+      { label: "Кроссворды 10×10", path: "/yaponskie-krossvordy/10x10/" },
+    ],
+    faqTitle: "Вопросы о решении",
+    faq: [
+      {
+        question: "Нужно ли угадывать?",
+        answer:
+          "Нет. Решение единственное и выводится логически. Если без догадок не получается, значит какая-то линия разобрана не до конца.",
+      },
+      {
+        question: "Что делать, если застрял?",
+        answer:
+          "Пересчитайте линии, где осталось мало свободных клеток, и отметьте заведомо пустые. В обучающих головоломках можно включить проверку ошибок.",
+      },
+      {
+        question: "Можно ли решать на телефоне?",
+        answer:
+          "Да. На телефоне удобнее по секторам; полная доска с зумом доступна на компьютере и планшете от 1024 px.",
+      },
+      {
+        question: "Зачем нужны крестики?",
+        answer:
+          "Они фиксируют пустые клетки. Так видно, куда группа уже не поместится, и вариантов становится меньше.",
       },
     ],
   },
@@ -292,6 +367,9 @@ const en: SeoContent = {
         text: "Start with the short 8×8–10×10 puzzles: Lantern, Sakura, Torii. Then move on to Crane, Wave and Koi, and finally to the large murals.",
       },
     ],
+    links: [
+      { label: "How to solve: step-by-step guide", path: "/yaponskie-krossvordy/kak-reshat/" },
+    ],
     faqTitle: "Questions about Japanese crosswords",
     faq: [
       {
@@ -313,6 +391,71 @@ const en: SeoContent = {
         question: "Is progress saved?",
         answer:
           "Yes, in your browser. With an account it is also stored on the server and synced between devices.",
+      },
+    ],
+  },
+  guide: {
+    eyebrow: "Guide",
+    title: "How to solve Japanese crosswords",
+    lead: "A step-by-step method: from the numbers on the edges to the finished picture. No guessing.",
+    intro: [
+      "A Japanese crossword is solved by logic. Every row and column tells you where filled cells can be, and every cross you place narrows the options for neighbouring lines.",
+    ],
+    sections: [
+      {
+        title: "1. Find complete lines",
+        text: "Add the numbers in a line and one empty cell between groups. If the total equals the line length, the line is fully determined: groups touch the edges and exactly one gap sits between them. Fill such lines immediately.",
+      },
+      {
+        title: "2. Use overlap",
+        text: "If a number is longer than half the line, some cells are certainly filled. For a line of 10 and the number 7 those are cells 4 to 7: a group of seven cannot avoid that span, however you shift it.",
+      },
+      {
+        title: "3. Mark empty cells",
+        text: "Empty cells matter as much as filled ones. After placing a group, mark the cells before and after it: groups always have at least one gap between them. Crosses reduce options and often open the next line.",
+      },
+      {
+        title: "4. Work from the edges",
+        text: "Numbers near an edge limit where a group can sit. If the first number touches the edge and little space remains after it, the group is almost fixed. Start with the lines that have the fewest options.",
+      },
+      {
+        title: "5. Do not guess",
+        text: "A Japanese crossword has a single solution that follows from logic. If you have to guess, a clue was missed. A mistake almost always leads to a contradiction a few moves later — go back to the last confident step.",
+      },
+      {
+        title: "6. Large pictures",
+        text: "Murals are split into 5×5 and 10×10 sectors, each with its own numbers, so a sector works as a separate puzzle. Progress adds up to the whole picture. On a computer the full board opens with zoom and keyboard controls.",
+      },
+      {
+        title: "7. Practice",
+        text: "Start with Lantern 8×8, then Sakura and Torii 10×10. When the numbers begin to form a picture, move on to Crane, Wave and Koi.",
+      },
+    ],
+    links: [
+      { label: "Guide: rules and formats", path: "/yaponskie-krossvordy/" },
+      { label: "10×10 crosswords", path: "/yaponskie-krossvordy/10x10/" },
+    ],
+    faqTitle: "Questions about solving",
+    faq: [
+      {
+        question: "Do I have to guess?",
+        answer:
+          "No. The solution is unique and follows from logic. If guessing feels necessary, some line has not been worked through.",
+      },
+      {
+        question: "What if I get stuck?",
+        answer:
+          "Recount lines with only a few empty cells and mark obviously empty ones. Tutorial puzzles can check for errors.",
+      },
+      {
+        question: "Can I solve on a phone?",
+        answer:
+          "Yes. Sector play works on phones; the full board with zoom is available on computers and tablets from 1024 px.",
+      },
+      {
+        question: "Why use crosses?",
+        answer:
+          "They record empty cells, so you can see where a group no longer fits and the number of options drops.",
       },
     ],
   },
@@ -440,6 +583,6 @@ const en: SeoContent = {
 };
 
 /** Страницы-посадочные, у которых одинаковый набор блоков. */
-export type SeoLandingKey = "hub" | "online" | "size" | "beginner";
+export type SeoLandingKey = "hub" | "guide" | "online" | "size" | "beginner";
 
 export const seoContent: Record<SeoLocale, SeoContent> = { ru, en };

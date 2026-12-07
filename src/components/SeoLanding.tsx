@@ -133,6 +133,16 @@ export function SeoLanding({
           </section>
         ))}
 
+        {copy.links && copy.links.length > 0 ? (
+          <ul className="seo-page__links">
+            {copy.links.map((link) => (
+              <li key={link.path}>
+                <a href={withBase(link.path)}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
         <FaqBlock title={copy.faqTitle} items={copy.faq} />
       </div>
     </section>

@@ -34,6 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: absoluteUrl("/yaponskie-krossvordy/kak-reshat/"),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    },
+    {
       url: absoluteUrl("/yaponskie-krossvordy/onlajn/"),
       lastModified,
       changeFrequency: "monthly" as const,

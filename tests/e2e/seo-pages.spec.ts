@@ -78,6 +78,29 @@ test("страница картины: крошки ведут в хаб", async
   expect(jsonLd).toContain('"@type":"BreadcrumbList"');
 });
 
+test("гайд «Как решать»: шаги, ссылки и разметка Article", async ({ page }) => {
+  await page.goto("/yaponskie-krossvordy/kak-reshat/");
+
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Как решать японские кроссворды",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "1. Найдите полные линии" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Кроссворды 10×10" }),
+  ).toHaveAttribute("href", "/yaponskie-krossvordy/10x10/");
+
+  const jsonLd = (
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).join(" ");
+  expect(jsonLd).toContain('"@type":"Article"');
+  expect(jsonLd).toContain('"@type":"FAQPage"');
+});
+
 test("страница «О проекте»: автор, почта и Organization", async ({ page }) => {
   await page.goto("/about/");
 
@@ -108,6 +131,7 @@ test("sitemap содержит посадочные страницы", async ({ 
     "/yaponskie-krossvordy/onlajn/",
     "/yaponskie-krossvordy/10x10/",
     "/yaponskie-krossvordy/dlya-nachinayushhih/",
+    "/yaponskie-krossvordy/kak-reshat/",
     "/about/",
   ]) {
     expect(text).toContain(path);
