@@ -109,7 +109,26 @@ Caddy сам выдаст HTTPS.
 15 3 * * * /opt/nonogram/deploy/backup.sh >> /var/log/nonogram-backup.log 2>&1
 ```
 
+Скрипт проверяет целостность копии, ставит права `600` и хранит 14 дней.
 Проверьте восстановление из копии.
+
+Вывоз на локальную машину (рекомендуется раз в неделю):
+
+```bash
+sh deploy/pull-backup.sh
+```
+
+## 8. Мониторинг
+
+Внутренние проверки каждые 15 минут:
+
+```cron
+*/15 * * * * root /opt/nonogram/deploy/healthcheck.sh >> /var/log/nonogram-health.log 2>&1
+```
+
+Письма отправляются через `msmtp` (конфиг `/etc/msmtprc`, права `600`).
+Внешняя проверка — `.github/workflows/uptime.yml`. Подробности —
+`INFRASTRUCTURE.md`, раздел «Мониторинг».
 
 ## 8. Обновление сайта
 
