@@ -196,7 +196,6 @@ PocketBase при первом старте создаёт служебного 
 | `NEXT_PUBLIC_API_URL` | `https://api.nonogramka.ru` | пусто |
 | `NEXT_PUBLIC_DONATE_URL` | `https://yoomoney.ru/to/4100119701710828` | то же |
 | `NEXT_PUBLIC_METRICA_ID` | `114925932` | пусто |
-| `NEXT_PUBLIC_GOATCOUNTER_CODE` | запасной вариант без cookies | пусто |
 
 `NEXT_PUBLIC_SITE_URL` задаёт canonical, OG-теги, `sitemap.xml` и `robots.txt`.
 
@@ -442,8 +441,7 @@ ok
 - решение хранится в `localStorage` под ключом `nonogram:analytics-consent`;
 - при отказе скрипт Метрики не загружается, игра работает как обычно;
 - Вебвизор, карта скроллинга и аналитика форм включены в настройках счётчика;
-- если `NEXT_PUBLIC_METRICA_ID` не задан, используется cookie-less GoatCounter
-  (при заданном `NEXT_PUBLIC_GOATCOUNTER_CODE`), и баннер не показывается.
+- если `NEXT_PUBLIC_METRICA_ID` не задан, счётчиков нет и баннер не показывается.
 
 Политика конфиденциальности обновлена: cookies, Вебвизор, ссылка на политику
 Яндекса и инструкция по отказу.

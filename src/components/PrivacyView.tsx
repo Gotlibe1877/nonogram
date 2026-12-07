@@ -32,7 +32,7 @@ const content = {
       },
       {
         title: "Аналитика",
-        text: "Сайт может использовать Яндекс.Метрику: она считает просмотры, использует cookies и может записывать клики, прокрутку и поведение на странице (Вебвизор), чтобы показать владельцу, какими страницами пользуются. Метрика загружается только после нажатия «Разрешить аналитику»; отказ не мешает играть. Если Метрика не настроена, используется GoatCounter — без cookies и без рекламного профиля.",
+        text: "Сайт может использовать Яндекс.Метрику: она считает просмотры, использует cookies и может записывать клики, прокрутку и поведение на странице (Вебвизор), чтобы показать владельцу, какими страницами пользуются. Метрика загружается только после нажатия «Разрешить аналитику»; отказ не мешает играть и означает, что счётчик не загружается.",
         after: "Решение хранится в браузере (nonogram:analytics-consent) и сбрасывается очисткой данных сайта. Отказаться можно в любой момент — на игру это не влияет.",
       },
       {
@@ -102,7 +102,7 @@ const content = {
       },
       {
         title: "Analytics",
-        text: "The site may use Yandex Metrica: it counts page views, uses cookies and can record clicks, scrolling and on-page behaviour (Webvisor) to show the owner which pages are used. Metrica loads only after you press “Allow analytics”; declining does not affect the game. If Metrica is not configured, GoatCounter is used instead — no cookies and no advertising profile.",
+        text: "The site may use Yandex Metrica: it counts page views, uses cookies and can record clicks, scrolling and on-page behaviour (Webvisor) to show the owner which pages are used. Metrica loads only after you press “Allow analytics”; declining does not affect the game and means the counter never loads.",
         after: "The choice is stored in your browser (nonogram:analytics-consent) and is cleared with site data. You can opt out at any time; it does not affect play.",
       },
       {

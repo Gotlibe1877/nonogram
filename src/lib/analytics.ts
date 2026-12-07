@@ -30,3 +30,17 @@ export function saveConsent(
     /* localStorage может быть недоступен */
   }
 }
+
+/**
+ * Отправляет цель в Яндекс.Метрику. Если счётчик не загружен (нет согласия или
+ * не задан ID), вызов ничего не делает.
+ */
+export function trackGoal(goal: string, params?: Record<string, unknown>) {
+  if (typeof window === "undefined") return;
+
+  const id = process.env.NEXT_PUBLIC_METRICA_ID;
+  if (!id) return;
+
+  const ym = (window as Window & { ym?: (...args: unknown[]) => void }).ym;
+  ym?.(Number(id), "reachGoal", goal, params);
+}

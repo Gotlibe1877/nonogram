@@ -7,19 +7,14 @@ import {
   SBP_PROVIDERS,
   sbpEnabled,
 } from "@/lib/donate";
+import { trackGoal } from "@/lib/analytics";
 import { useI18n, type MessageKey } from "@/lib/i18n";
 import { trapFocus } from "@/lib/focus-trap";
 
 type Tab = "card" | "sbp";
 
-type GoatCounter = {
-  count: (data: { path: string; title?: string; event?: boolean }) => void;
-};
-
 function trackDonate(path: string) {
-  const counter = (window as Window & { goatcounter?: GoatCounter })
-    .goatcounter;
-  counter?.count({ path, title: "Donate", event: true });
+  trackGoal(path.replaceAll("/", "_"));
 }
 
 export function DonateDialog({
