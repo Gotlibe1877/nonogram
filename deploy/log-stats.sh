@@ -1,0 +1,98 @@
+#!/bin/sh
+# Статистика по access-логам Caddy: без cookies и внешних счётчиков.
+# Использование: sh deploy/log-stats.sh [часы] [файл лога]
+set -eu
+
+LOG="${2:-${LOG:-/var/log/caddy/access.log}}"
+HOURS="${1:-24}"
+
+python3 - "$LOG" "$HOURS" <<'PY'
+import json
+import sys
+import time
+from collections import Counter
+from urllib.parse import urlparse
+
+path, hours = sys.argv[1], int(sys.argv[2])
+cutoff = time.time() - hours * 3600
+host = "nonogramka.ru"
+
+assets = ("/_next/", "/fonts/", "/images/", "/avatars/", "/donate/")
+skip_suffix = (".css", ".js", ".woff2", ".png", ".jpg", ".jpeg", ".svg",
+               ".webp", ".ico", ".webmanifest", ".txt", ".xml", ".json")
+
+pages = Counter()
+visitors = set()
+referrers = Counter()
+statuses = Counter()
+total = 0
+
+def is_page(uri: str) -> bool:
+    u = uri.split("?", 1)[0]
+    return not (u.startswith(assets) or u.endswith(skip_suffix))
+
+def source(referer: str) -> str:
+    if not referer:
+        return "прямой заход"
+    try:
+        hostname = urlparse(referer).hostname or ""
+    except ValueError:
+        return "другое"
+    hostname = hostname.lower()
+    for name in ("yandex", "google", "bing", "duckduckgo", "mail.ru", "rambler"):
+        if name in hostname:
+            return name
+    if hostname == host:
+        return "внутренний переход"
+    return hostname
+
+with open(path, "r", encoding="utf-8", errors="replace") as log:
+    for line in log:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+
+        ts = entry.get("ts")
+        if not isinstance(ts, (int, float)) or ts < cutoff:
+            continue
+
+        request = entry.get("request") or {}
+        if request.get("host") != host:
+            continue
+
+        uri = request.get("uri") or "/"
+        status = int(entry.get("status") or 0)
+        headers = request.get("headers") or {}
+        ua = (headers.get("User-Agent") or [""])[0]
+        referer = (headers.get("Referer") or [""])[0]
+        remote = request.get("remote_ip") or ""
+
+        total += 1
+        statuses[f"{status // 100}xx"] += 1
+
+        if status < 400 and is_page(uri):
+            pages[uri.split("?", 1)[0]] += 1
+            visitors.add((remote, ua))
+            referrers[source(referer)] += 1
+
+print(f"Период: последние {hours} ч")
+print(f"Всего запросов: {total}")
+print(f"Просмотров страниц: {sum(pages.values())}")
+print(f"Посетителей (IP+UA): {len(visitors)}")
+if statuses:
+    print("Статусы: " + ", ".join(f"{k} {v}" for k, v in sorted(statuses.items())))
+
+if pages:
+    print("\nПопулярные страницы:")
+    for uri, count in pages.most_common(15):
+        print(f"  {count:5d}  {uri}")
+
+if referrers:
+    print("\nИсточники:")
+    for name, count in referrers.most_common(10):
+        print(f"  {count:5d}  {name}")
+PY

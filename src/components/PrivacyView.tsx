@@ -37,7 +37,7 @@ const content = {
       },
       {
         title: "Хостинг",
-        text: "Сайт и серверная часть размещены на сервере в России (Рег.облако). Сервер обрабатывает технические данные запроса — IP-адрес и user-agent — чтобы выдать страницу и обеспечить вход в аккаунт. Старый адрес на GitHub Pages теперь только перенаправляет на основной домен.",
+        text: "Сайт и серверная часть размещены на сервере в России (Рег.облако). Сервер обрабатывает технические данные запроса — IP-адрес и user-agent — чтобы выдать страницу и обеспечить вход в аккаунт. Старый адрес на GitHub Pages теперь только перенаправляет на основной домен. Сервер ведёт технические логи запросов — IP-адрес, user-agent и адрес страницы — и хранит их до 7 дней для безопасности и обезличенной статистики посещений.",
       },
       {
         title: "Аккаунты и облако",
@@ -107,7 +107,7 @@ const content = {
       },
       {
         title: "Hosting",
-        text: "The site and backend run on a server in Russia (Reg.cloud). The server processes technical request data — IP address and user-agent — to serve pages and support account sign-in. The old GitHub Pages address now only redirects to the main domain.",
+        text: "The site and backend run on a server in Russia (Reg.cloud). The server processes technical request data — IP address and user-agent — to serve pages and support account sign-in. The old GitHub Pages address now only redirects to the main domain. The server keeps technical request logs — IP address, user-agent and page address — for up to 7 days for security and aggregated visit statistics.",
       },
       {
         title: "Accounts and cloud",
