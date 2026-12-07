@@ -43,6 +43,7 @@ export function Footer() {
 
       <div className="wrap site-footer__bottom">
         <span>{t("footer.copy")}</span>
+        <span className="site-footer__domain">nonogramka.ru</span>
         <span className="kanji" aria-hidden="true">
           墨と紙
         </span>

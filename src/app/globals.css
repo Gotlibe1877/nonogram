@@ -633,6 +633,9 @@
     .site-footer__col button:hover {
       color: var(--sumi); text-decoration: underline; text-underline-offset: 4px;
     }
+    .site-footer__domain {
+      color: var(--muted); font-size: 12px; letter-spacing: 0.02em;
+    }
     .site-footer__bottom {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
       padding-block: 16px; border-top: 1px solid var(--line);

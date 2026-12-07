@@ -54,7 +54,7 @@ export function organizationJsonLd(): JsonLd {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
-    alternateName: "Нонограмма",
+    alternateName: ["Нонограмма", "Nonogramka"],
     url: absoluteUrl("/"),
     logo: absoluteUrl("/og.jpg"),
     email: "japcross@mail.ru",

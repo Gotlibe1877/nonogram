@@ -31,7 +31,7 @@ const ru: AboutContent = {
     },
     {
       title: "Кто делает",
-      text: "Проект ведёт Илья Даньшин. Это личная работа без рекламы, подписок и обязательных платежей.",
+      text: "Проект ведёт Илья Даньшин, адрес — nonogramka.ru. Это личная работа без рекламы, подписок и обязательных платежей.",
     },
     {
       title: "Обратная связь",
@@ -64,7 +64,7 @@ const en: AboutContent = {
     },
     {
       title: "Who makes it",
-      text: "The project is run by Ilya Danshin. It is a personal work without ads, subscriptions or mandatory payments.",
+      text: "The project is run by Ilya Danshin at nonogramka.ru. It is a personal work without ads, subscriptions or mandatory payments.",
     },
     {
       title: "Contact",
