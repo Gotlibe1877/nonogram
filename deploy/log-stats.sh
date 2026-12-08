@@ -34,11 +34,23 @@ bots = 0
 bot_markers = ("bot", "crawl", "spider", "slurp", "yandex", "google", "bing",
                "python", "curl", "wget", "headless", "scrapy", "httpclient",
                "okhttp", "facebookexternalhit", "semrush", "ahrefs", "mj12",
-               "dotbot", "petalbot", "applebot", "uptime", "monitor")
+               "dotbot", "petalbot", "applebot", "uptime", "monitor",
+               "wordpress", "go-http", "java/", "libwww", "perl", "ruby",
+               "node-fetch", "axios", "zgrab", "masscan", "nmap", "nikto",
+               "sqlmap", "censys", "shodan", "expanse")
 
-def is_bot(ua: str) -> bool:
+bot_paths = ("wp-", "cgi-bin", ".php", ".env", "/cache/", "/config",
+             "/js/env", "/api/config", "/vendor/", "/.git", "/shell",
+             "/etc/", "/setup", "/admin/")
+
+def is_bot(ua: str, uri: str) -> bool:
     ua = ua.lower()
-    return any(marker in ua for marker in bot_markers)
+    path = uri.lower()
+    if not ua:
+        return True
+    if any(marker in ua for marker in bot_markers):
+        return True
+    return any(marker in path for marker in bot_paths)
 
 def is_page(uri: str) -> bool:
     u = uri.split("?", 1)[0]
@@ -50,6 +62,8 @@ def source(referer: str) -> str:
     try:
         hostname = urlparse(referer).hostname or ""
     except ValueError:
+        return "другое"
+    if not hostname:
         return "другое"
     hostname = hostname.lower()
     for name in ("yandex", "google", "bing", "duckduckgo", "mail.ru", "rambler"):
@@ -86,14 +100,16 @@ with open(path, "r", encoding="utf-8", errors="replace") as log:
 
         total += 1
         statuses[f"{status // 100}xx"] += 1
-        bot = is_bot(ua)
+        bot = is_bot(ua, uri)
         if bot:
             bots += 1
 
         path_only = uri.split("?", 1)[0]
 
-        if status >= 400:
+        if status == 404 and not bot:
             missing[path_only] += 1
+
+        if status < 200 or status >= 300:
             continue
 
         if is_page(uri):

@@ -2,6 +2,7 @@
 nonogramka.ru {
 	# Частая опечатка: /sitemap без .xml.
 	redir /sitemap /sitemap.xml 301
+	redir /favicon.ico /favicon.svg 301
 
 	log {
 		output file /var/log/caddy/access.log {
