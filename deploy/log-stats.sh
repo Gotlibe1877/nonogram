@@ -22,10 +22,23 @@ skip_suffix = (".css", ".js", ".woff2", ".png", ".jpg", ".jpeg", ".svg",
                ".webp", ".ico", ".webmanifest", ".txt", ".xml", ".json")
 
 pages = Counter()
+bot_pages = Counter()
 visitors = set()
+bot_visitors = set()
 referrers = Counter()
 statuses = Counter()
+missing = Counter()
 total = 0
+bots = 0
+
+bot_markers = ("bot", "crawl", "spider", "slurp", "yandex", "google", "bing",
+               "python", "curl", "wget", "headless", "scrapy", "httpclient",
+               "okhttp", "facebookexternalhit", "semrush", "ahrefs", "mj12",
+               "dotbot", "petalbot", "applebot", "uptime", "monitor")
+
+def is_bot(ua: str) -> bool:
+    ua = ua.lower()
+    return any(marker in ua for marker in bot_markers)
 
 def is_page(uri: str) -> bool:
     u = uri.split("?", 1)[0]
@@ -73,22 +86,40 @@ with open(path, "r", encoding="utf-8", errors="replace") as log:
 
         total += 1
         statuses[f"{status // 100}xx"] += 1
+        bot = is_bot(ua)
+        if bot:
+            bots += 1
 
-        if status < 400 and is_page(uri):
-            pages[uri.split("?", 1)[0]] += 1
-            visitors.add((remote, ua))
-            referrers[source(referer)] += 1
+        path_only = uri.split("?", 1)[0]
+
+        if status >= 400:
+            missing[path_only] += 1
+            continue
+
+        if is_page(uri):
+            if bot:
+                bot_pages[path_only] += 1
+                bot_visitors.add((remote, ua))
+            else:
+                pages[path_only] += 1
+                visitors.add((remote, ua))
+                referrers[source(referer)] += 1
 
 print(f"Период: последние {hours} ч")
-print(f"Всего запросов: {total}")
-print(f"Просмотров страниц: {sum(pages.values())}")
-print(f"Посетителей (IP+UA): {len(visitors)}")
+print(f"Запросов: {total} (люди {total - bots}, боты {bots})")
+print(f"Просмотров страниц: {sum(pages.values()) + sum(bot_pages.values())} (люди {sum(pages.values())}, боты {sum(bot_pages.values())})")
+print(f"Посетителей: {len(visitors) + len(bot_visitors)} (люди {len(visitors)}, боты {len(bot_visitors)})")
 if statuses:
     print("Статусы: " + ", ".join(f"{k} {v}" for k, v in sorted(statuses.items())))
 
 if pages:
-    print("\nПопулярные страницы:")
+    print("\nПопулярные страницы (люди):")
     for uri, count in pages.most_common(15):
+        print(f"  {count:5d}  {uri}")
+
+if missing:
+    print("\nЧастые ошибки (4xx):")
+    for uri, count in missing.most_common(10):
         print(f"  {count:5d}  {uri}")
 
 if referrers:
