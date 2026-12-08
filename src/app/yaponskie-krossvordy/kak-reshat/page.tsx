@@ -3,12 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SeoLanding } from "@/components/SeoLanding";
 import { puzzleCatalog } from "@/lib/seo-catalog";
 import { seoContent } from "@/lib/seo-content";
-import {
-  absoluteUrl,
-  breadcrumbJsonLd,
-  faqJsonLd,
-  itemListJsonLd,
-} from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, itemListJsonLd, ogImage } from "@/lib/seo";
 
 const copy = seoContent.ru.guide;
 const catalog = puzzleCatalog((puzzle) => puzzle.diff !== "hard");
@@ -24,7 +19,12 @@ export const metadata: Metadata = {
     description:
       "Метод от чисел на краях до готовой картины: полные линии, перекрытие, пустые клетки, работа от краёв.",
     url,
+    images: ogImage("Как решать японские кроссворды — пошаговый гайд"),
     type: "article",
+    publishedTime: "2026-12-07T00:00:00+04:00",
+    modifiedTime: "2026-12-07T00:00:00+04:00",
+    authors: [absoluteUrl("/about/")],
+    section: "Гайды",
   },
 };
 

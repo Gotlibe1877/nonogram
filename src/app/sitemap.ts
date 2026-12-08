@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...murals.map((mural) => ({
       url: absoluteUrl(`/mural/${mural.id}/`),
-      lastModified,
+      lastModified: new Date(`${mural.release}-01T00:00:00Z`),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: absoluteUrl("/yaponskie-krossvordy/kak-reshat/"),
-      lastModified,
+      lastModified: new Date("2026-12-07T00:00:00Z"),
       changeFrequency: "monthly" as const,
       priority: 0.85,
     },

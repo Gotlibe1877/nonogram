@@ -2,11 +2,7 @@ import type { Metadata } from "next";
 import { AboutView } from "@/components/AboutView";
 import { JsonLd } from "@/components/JsonLd";
 import { aboutContent } from "@/lib/about-content";
-import {
-  absoluteUrl,
-  breadcrumbJsonLd,
-  organizationJsonLd,
-} from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, ogImage, organizationJsonLd } from "@/lib/seo";
 
 const copy = aboutContent.ru;
 
@@ -20,6 +16,7 @@ export const metadata: Metadata = {
     description:
       "Кто делает «Нонограм», как устроен сайт, как поддержать проект и куда писать.",
     url: absoluteUrl("/about/"),
+    images: ogImage("О проекте «Нонограм»"),
     type: "website",
   },
 };

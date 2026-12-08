@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SeoLanding } from "@/components/SeoLanding";
 import { puzzleCatalog } from "@/lib/seo-catalog";
 import { seoContent } from "@/lib/seo-content";
-import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, itemListJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, itemListJsonLd, ogImage } from "@/lib/seo";
 
 const copy = seoContent.ru.size;
 const catalog = puzzleCatalog((puzzle) => puzzle.size === 10);
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     description:
       "Головоломки 10×10 для первого знакомства: понятные подсказки и узнаваемые картинки.",
     url: absoluteUrl("/yaponskie-krossvordy/10x10/"),
+    images: ogImage("Японские кроссворды 10×10 — играть онлайн"),
     type: "article",
   },
 };

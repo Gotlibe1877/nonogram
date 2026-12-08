@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { MuralGame } from "@/components/MuralGame";
 import { getMural, murals } from "@/lib/murals";
 import { JsonLd } from "@/components/JsonLd";
-import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, ogImage } from "@/lib/seo";
 
 type Params = { id: string };
 
@@ -34,7 +34,7 @@ export async function generateMetadata({
       description,
       url,
       type: "article",
-      images: [{ url: absoluteUrl("/og.jpg"), width: 1200, height: 630 }],
+      images: ogImage(`«${mural.ru}» — японский кроссворд ${mural.width}×${mural.height} онлайн`),
     },
   };
 }

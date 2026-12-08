@@ -318,7 +318,9 @@ npm run check:art
 - Хлебные крошки ведут на справочник; `title` картин и головоломок содержит «японский кроссворд» и размер.
 - Контент страниц хранится в `src/lib/seo-content.ts` (ru/en), вёрстка — общий `SeoLanding`.
 - Организация описана в JSON-LD (`Organization`: бренд, домен, почта, автор) на главной и `/about/`; страница размечена как `AboutPage`.
-- Гайд `/yaponskie-krossvordy/kak-reshat/` размечен как `Article`, связан со справочником и подборкой 10×10.
+- Гайд `/yaponskie-krossvordy/kak-reshat/` размечен как `Article`, связан со справочником и подборкой 10×10; в метаданных есть `article:published_time`, `article:modified_time`, `article:author`, `article:section`.
+- У всех страниц заполнен `og:image:alt`; `theme-color` и `apple-touch-icon` заданы в `viewport` и иконках.
+- В `sitemap.xml` дата картины берётся из `release`, у гайда — фиксированная дата публикации.
 - IndexNow: ключ лежит в `public/<ключ>.txt`, отправка — `npm run indexnow` (Яндекс, Bing, Seznam; Google не поддерживает).
 - Яндекс.Вебмастер: подтверждение HTML-файлом `public/yandex_040cafccb7e0ac91.html`, sitemap `https://nonogramka.ru/sitemap.xml`.
 - Google Search Console: префикс URL `https://nonogramka.ru/`, подтверждение файлом `public/googlef48198b810c5f30f.html`.

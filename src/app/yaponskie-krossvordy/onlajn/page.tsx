@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SeoLanding } from "@/components/SeoLanding";
 import { muralCatalog, puzzleCatalog } from "@/lib/seo-catalog";
 import { seoContent } from "@/lib/seo-content";
-import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage } from "@/lib/seo";
 
 const copy = seoContent.ru.online;
 const groups = [
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     description:
       "Откройте головоломку в браузере и заполняйте клетки по числам. Без установки и регистрации.",
     url: absoluteUrl("/yaponskie-krossvordy/onlajn/"),
+    images: ogImage("Японские кроссворды онлайн — бесплатно и без регистрации"),
     type: "article",
   },
 };

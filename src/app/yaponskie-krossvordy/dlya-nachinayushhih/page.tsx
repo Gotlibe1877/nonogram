@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SeoLanding } from "@/components/SeoLanding";
 import { puzzleCatalog } from "@/lib/seo-catalog";
 import { seoContent } from "@/lib/seo-content";
-import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, ogImage } from "@/lib/seo";
 
 const copy = seoContent.ru.beginner;
 const catalog = puzzleCatalog((puzzle) => puzzle.diff !== "hard");
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     description:
       "Правила простыми словами, первые шаги и ошибки, которых стоит избегать.",
     url: absoluteUrl("/yaponskie-krossvordy/dlya-nachinayushhih/"),
+    images: ogImage("Японские кроссворды для начинающих"),
     type: "article",
   },
 };

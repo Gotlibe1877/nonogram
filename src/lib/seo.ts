@@ -9,6 +9,18 @@ export function absoluteUrl(path: string) {
   return `${SITE_URL}${withBase(path)}`;
 }
 
+/** Стандартная OG-картинка с alt для предпросмотра в соцсетях. */
+export function ogImage(alt: string) {
+  return [
+    {
+      url: absoluteUrl("/og.jpg"),
+      width: 1200,
+      height: 630,
+      alt,
+    },
+  ];
+}
+
 export type JsonLd = Record<string, unknown>;
 
 export type CrumbItem = {

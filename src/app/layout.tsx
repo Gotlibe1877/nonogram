@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/Providers";
 import { withBase } from "@/lib/basePath";
@@ -19,7 +19,10 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: absoluteUrl("/") },
-  icons: { icon: withBase("/favicon.svg") },
+  icons: {
+    icon: withBase("/favicon.svg"),
+    apple: withBase("/apple-touch-icon.png"),
+  },
   openGraph: {
     title,
     description,
@@ -42,6 +45,11 @@ export const metadata: Metadata = {
     description,
     images: [absoluteUrl("/og.jpg")],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f4efe6",
+  colorScheme: "light dark",
 };
 
 const themeInit = `(function () {

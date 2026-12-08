@@ -3,12 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SeoLanding } from "@/components/SeoLanding";
 import { muralCatalog, puzzleCatalog } from "@/lib/seo-catalog";
 import { seoContent } from "@/lib/seo-content";
-import {
-  absoluteUrl,
-  breadcrumbJsonLd,
-  faqJsonLd,
-  itemListJsonLd,
-} from "@/lib/seo";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, itemListJsonLd, ogImage } from "@/lib/seo";
 
 const copy = seoContent.ru.hub;
 const groups = [
@@ -27,6 +22,7 @@ export const metadata: Metadata = {
     description:
       "Правила, форматы и коллекция японских кроссвордов: числа, группы клеток, муралы из секторов.",
     url: absoluteUrl("/yaponskie-krossvordy/"),
+    images: ogImage("Японские кроссворды: правила, форматы и коллекция — Нонограм"),
     type: "article",
   },
 };

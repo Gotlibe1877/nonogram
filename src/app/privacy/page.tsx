@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PrivacyView } from "@/components/PrivacyView";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, ogImage } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Конфиденциальность — Нонограм",
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     description:
       "Прогресс — в браузере, платежи — через банки, аналитика — без cookies.",
     url: absoluteUrl("/privacy/"),
+    images: ogImage("Политика конфиденциальности «Нонограм»"),
     type: "website",
   },
 };
