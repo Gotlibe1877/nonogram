@@ -12,6 +12,7 @@ import {
 } from "react";
 import { Crumbs } from "@/components/Crumbs";
 import { DocumentTitle } from "@/components/DocumentTitle";
+import { trackGoal } from "@/lib/analytics";
 import {
   clearEntry,
   nextCellValue,
@@ -194,6 +195,24 @@ export function PuzzleGame({ puzzle }: { puzzle: Puzzle }) {
 
     return () => window.clearInterval(timer);
   }, [saveHints]);
+
+  /* ---------- цель Метрики: победа ---------- */
+  const winTracked = useRef<boolean | null>(null);
+  useEffect(() => {
+    if (!loaded) return;
+    if (winTracked.current === null) {
+      winTracked.current = won;
+      return;
+    }
+    if (!winTracked.current && won) {
+      trackGoal("puzzle_solved", {
+        puzzle: puzzle.id,
+        size: puzzle.size,
+        seconds: elapsed,
+      });
+    }
+    winTracked.current = won;
+  }, [loaded, won, puzzle.id, puzzle.size, elapsed]);
 
   /* ---------- таймер ---------- */
   useEffect(() => {

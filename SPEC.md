@@ -327,6 +327,7 @@ npm run check:art
 - На главной и страницах — canonical, Open Graph и Twitter-карточка; OG-картинка `public/og.jpg` 1200×630.
 - Кастомная 404 отдаёт `404.html` с возвратом на главную.
 - Аналитика — Яндекс.Метрика, включается только после согласия на cookies (баннер, ключ `nonogram:analytics-consent`). Без `NEXT_PUBLIC_METRICA_ID` счётчика нет. Политика описывает cookies, Вебвизор и отказ.
+- Цели: `signup`, `login`, `sync` (ручная), `puzzle_solved`, `mural_solved`, события донатов.
 
 ## 9. Рабочий процесс
 

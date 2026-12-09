@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Crumbs } from "@/components/Crumbs";
 import { DocumentTitle } from "@/components/DocumentTitle";
+import { trackGoal } from "@/lib/analytics";
 import { withBase } from "@/lib/basePath";
 import { FullBoard } from "@/components/FullBoard";
 import { CanvasFullBoard } from "@/components/CanvasFullBoard";
@@ -229,6 +230,23 @@ export function MuralGame({ mural }: { mural: Mural }) {
   const cols = mural.width / sectorSize;
   const totals = useMemo(() => sectorTotals(mural, sectors), [mural, sectors]);
   const done = isMuralSolved(mural, cells);
+
+  const doneTracked = useRef<boolean | null>(null);
+  useEffect(() => {
+    if (!loaded) return;
+    if (doneTracked.current === null) {
+      doneTracked.current = done;
+      return;
+    }
+    if (!doneTracked.current && done) {
+      trackGoal("mural_solved", {
+        mural: mural.id,
+        width: mural.width,
+        height: mural.height,
+      });
+    }
+    doneTracked.current = done;
+  }, [loaded, done, mural.id, mural.width, mural.height]);
   const title = muralTitle(mural, done, locale);
   const percent = useMemo(
     () => muralSnapshot(mural, cells, sectors).percent,

@@ -16,6 +16,7 @@ import {
   type CloudAuth,
 } from "@/lib/api";
 import { resetProgress } from "@/lib/account";
+import { trackGoal } from "@/lib/analytics";
 import { withBase } from "@/lib/basePath";
 import { useI18n } from "@/lib/i18n";
 import { syncCloud } from "@/lib/sync";
@@ -43,13 +44,14 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
   }, []);
 
   const sync = useCallback(
-    async (current: CloudAuth) => {
+    async (current: CloudAuth, manual = false) => {
       setBusy(true);
       setError(null);
       try {
         await syncCloud(current, window.localStorage);
         onSynced();
         setMessage(t("account.cloud.synced") as string);
+        if (manual) trackGoal("sync");
         // Тихая отметка активности для удаления заброшенных аккаунтов.
         void touchAccount(current).catch(() => {});
       } catch {
@@ -111,6 +113,7 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
           ? await login(normalized, password)
           : await register(normalized, password);
       saveCloudAuth(current);
+      trackGoal(mode === "register" ? "signup" : "login");
       autoSynced.current = true;
       setAuth(current);
       setPassword("");
@@ -230,7 +233,7 @@ export function AccountCloud({ onSynced }: { onSynced: () => void }) {
               type="button"
               className="btn btn--shu"
               disabled={busy}
-              onClick={() => void sync(auth)}
+              onClick={() => void sync(auth, true)}
             >
               {busy ? t("account.cloud.syncing") : t("account.cloud.sync")}
             </button>
