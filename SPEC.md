@@ -232,6 +232,7 @@ npm run check:art
 - `/yaponskie-krossvordy/` — справочник: правила, форматы, коллекция, FAQ.
 - `/yaponskie-krossvordy/onlajn/` — «онлайн бесплатно без регистрации».
 - `/yaponskie-krossvordy/kak-reshat/` — пошаговый гайд по решению.
+- `/yaponskie-krossvordy/oboznacheniya/` — обозначения, подсказки и проверка ошибок.
 - `/yaponskie-krossvordy/10x10/` — головоломки 10×10.
 - `/yaponskie-krossvordy/dlya-nachinayushhih/` — материалы для новичков.
 - `/account/` — личный кабинет: локальный прогресс, подсказки, настройки, экспорт и импорт.
@@ -319,6 +320,7 @@ npm run check:art
 - Контент страниц хранится в `src/lib/seo-content.ts` (ru/en), вёрстка — общий `SeoLanding`.
 - Организация описана в JSON-LD (`Organization`: бренд, домен, почта, автор) на главной и `/about/`; страница размечена как `AboutPage`.
 - Гайд `/yaponskie-krossvordy/kak-reshat/` размечен как `Article`, связан со справочником и подборкой 10×10; в метаданных есть `article:published_time`, `article:modified_time`, `article:author`, `article:section`.
+- Второй гайд `/yaponskie-krossvordy/oboznacheniya/` описывает числа, состояния клеток, запас подсказок, проверку ошибок и режимы; связан с первым гайдом и справочником.
 - У всех страниц заполнен `og:image:alt`; `theme-color` и `apple-touch-icon` заданы в `viewport` и иконках.
 - В `sitemap.xml` дата картины берётся из `release`, у гайда — фиксированная дата публикации.
 - IndexNow: ключ лежит в `public/<ключ>.txt`, отправка — `npm run indexnow` (Яндекс, Bing, Seznam; Google не поддерживает).

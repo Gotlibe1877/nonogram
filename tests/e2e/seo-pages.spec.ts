@@ -101,6 +101,31 @@ test("гайд «Как решать»: шаги, ссылки и разметк
   expect(jsonLd).toContain('"@type":"FAQPage"');
 });
 
+test("гайд «Обозначения и подсказки»: разделы и перелинковка", async ({ page }) => {
+  await page.goto("/yaponskie-krossvordy/oboznacheniya/");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Обозначения и подсказки" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Запас подсказок" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Как решать: пошаговый гайд" }),
+  ).toHaveAttribute("href", "/yaponskie-krossvordy/kak-reshat/");
+
+  const jsonLd = (
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).join(" ");
+  expect(jsonLd).toContain('"@type":"Article"');
+  expect(jsonLd).toContain('"@type":"FAQPage"');
+
+  await page.goto("/yaponskie-krossvordy/");
+  await expect(
+    page.getByRole("link", { name: "Обозначения и подсказки" }),
+  ).toHaveAttribute("href", "/yaponskie-krossvordy/oboznacheniya/");
+});
+
 test("страница «О проекте»: автор, почта и Organization", async ({ page }) => {
   await page.goto("/about/");
 
@@ -132,6 +157,7 @@ test("sitemap содержит посадочные страницы", async ({ 
     "/yaponskie-krossvordy/10x10/",
     "/yaponskie-krossvordy/dlya-nachinayushhih/",
     "/yaponskie-krossvordy/kak-reshat/",
+    "/yaponskie-krossvordy/oboznacheniya/",
     "/about/",
   ]) {
     expect(text).toContain(path);

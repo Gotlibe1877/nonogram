@@ -40,6 +40,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
+      url: absoluteUrl("/yaponskie-krossvordy/oboznacheniya/"),
+      lastModified: new Date("2026-12-09T00:00:00Z"),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    },
+    {
       url: absoluteUrl("/yaponskie-krossvordy/onlajn/"),
       lastModified,
       changeFrequency: "monthly" as const,

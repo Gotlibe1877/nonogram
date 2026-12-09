@@ -35,6 +35,7 @@ export type SeoContent = {
   home: HomeSeoContent;
   hub: SeoPageContent;
   guide: SeoPageContent;
+  notation: SeoPageContent;
   online: SeoPageContent;
   size: SeoPageContent;
   beginner: SeoPageContent;
@@ -98,6 +99,7 @@ const ru: SeoContent = {
     ],
     links: [
       { label: "Как решать: пошаговый гайд", path: "/yaponskie-krossvordy/kak-reshat/" },
+      { label: "Обозначения и подсказки", path: "/yaponskie-krossvordy/oboznacheniya/" },
     ],
     faqTitle: "Вопросы о японских кроссвордах",
     faq: [
@@ -185,6 +187,67 @@ const ru: SeoContent = {
         question: "Зачем нужны крестики?",
         answer:
           "Они фиксируют пустые клетки. Так видно, куда группа уже не поместится, и вариантов становится меньше.",
+      },
+    ],
+  },
+  notation: {
+    eyebrow: "Справочник",
+    title: "Обозначения и подсказки",
+    lead: "Что означают числа, крестики и зачёркнутые подсказки — и как работает запас подсказок.",
+    intro: [
+      "В японском кроссворде нет слов: вся информация записана числами по краям сетки и состоянием клеток. Если понимать эти обозначения, решение идёт без догадок.",
+    ],
+    sections: [
+      {
+        title: "Числа — это длины групп",
+        text: "Одно число — одна группа закрашенных клеток подряд. Несколько чисел — несколько групп, между ними минимум одна пустая клетка. Порядок чисел совпадает с порядком групп: слева направо в строке и сверху вниз в столбце. Ноль в подсказках не используется.",
+      },
+      {
+        title: "Три состояния клетки",
+        text: "Клетка может быть закрашенной, заведомо пустой или ещё неизвестной. Крестик отмечает пустую: туда группа не помещается. Пустая клетка без крестика — это не «пусто», а «пока не решено», её ещё можно закрасить.",
+      },
+      {
+        title: "Запас подсказок",
+        text: "На каждую картину даётся три подсказки. Одна возвращается каждые 30 минут, пока запас не станет полным. Подсказка открывает одну верную клетку. В муралах запас общий для режимов 5×5, 10×10 и «Целиком» — тратить его в одном секторе и получать в другом нельзя.",
+      },
+      {
+        title: "Зачёркнутые подсказки",
+        text: "Истраченные подсказки отмечаются зачёркиванием, рядом виден таймер до следующей. Когда запас полный, таймер скрыт. Подсказки бесплатные, регистрация для них не нужна.",
+      },
+      {
+        title: "Проверка ошибок",
+        text: "В обучающих головоломках есть проверка: панель сообщает, что в решении есть ошибка, и по кнопке «Показать ошибки» подсвечивает неверные клетки. В муралах конкретные ошибки не подсвечиваются: победа считается по подсказкам строк и столбцов, поэтому ориентируйтесь на числа.",
+      },
+      {
+        title: "Сектора и режимы",
+        text: "Большие картины разбиты на сектора 5×5 и 10×10. У каждого сектора свои числа, но прогресс и запас подсказок общие. На компьютере доступен режим «Целиком» — вся картина на одной доске, с зумом и управлением с клавиатуры.",
+      },
+    ],
+    links: [
+      { label: "Как решать: пошаговый гайд", path: "/yaponskie-krossvordy/kak-reshat/" },
+      { label: "Справочник: правила и форматы", path: "/yaponskie-krossvordy/" },
+      { label: "Кроссворды 10×10", path: "/yaponskie-krossvordy/10x10/" },
+    ],
+    faqTitle: "Вопросы об обозначениях",
+    faq: [
+      {
+        question: "Что означает ноль в подсказках?",
+        answer:
+          "Ничего: ноль не используется. Если чисел нет, линия полностью пустая.",
+      },
+      {
+        question: "Почему подсказка не срабатывает?",
+        answer:
+          "Либо запас равен нулю и нужно дождаться восстановления, либо открывать уже нечего — все клетки стоят верно.",
+      },
+      {
+        question: "Сбрасывается ли запас при смене режима?",
+        answer:
+          "Нет. В муралах 5×5, 10×10 и «Целиком» это один общий запас на картину.",
+      },
+      {
+        question: "Подсказки платные?",
+        answer: "Нет, они бесплатны и не требуют аккаунта.",
       },
     ],
   },
@@ -369,6 +432,7 @@ const en: SeoContent = {
     ],
     links: [
       { label: "How to solve: step-by-step guide", path: "/yaponskie-krossvordy/kak-reshat/" },
+      { label: "Notation and hints", path: "/yaponskie-krossvordy/oboznacheniya/" },
     ],
     faqTitle: "Questions about Japanese crosswords",
     faq: [
@@ -456,6 +520,66 @@ const en: SeoContent = {
         question: "Why use crosses?",
         answer:
           "They record empty cells, so you can see where a group no longer fits and the number of options drops.",
+      },
+    ],
+  },
+  notation: {
+    eyebrow: "Reference",
+    title: "Notation and hints",
+    lead: "What the numbers, crosses and crossed-out hints mean — and how the hint supply works.",
+    intro: [
+      "A Japanese crossword has no words: all information is written in the numbers along the grid and in the state of the cells. Once the notation is clear, solving needs no guessing.",
+    ],
+    sections: [
+      {
+        title: "Numbers are group lengths",
+        text: "One number is one run of filled cells. Several numbers mean several groups with at least one empty cell between them. The order matches the groups: left to right in a row and top to bottom in a column. Zero is never used.",
+      },
+      {
+        title: "Three cell states",
+        text: "A cell can be filled, known to be empty, or still unknown. A cross marks an empty cell: no group fits there. An empty cell without a cross is not “empty” but “not solved yet” — it can still be filled.",
+      },
+      {
+        title: "The hint supply",
+        text: "Each picture gives three hints. One returns every 30 minutes until the supply is full. A hint reveals one correct cell. In murals the supply is shared across 5×5, 10×10 and the full-board mode — you cannot spend it in one sector and get more in another.",
+      },
+      {
+        title: "Crossed-out hints",
+        text: "Spent hints are crossed out, with a timer to the next one. When the supply is full the timer is hidden. Hints are free and need no account.",
+      },
+      {
+        title: "Error checking",
+        text: "Tutorial puzzles check the solution: a panel reports an error, and the “Show mistakes” button highlights wrong cells. Murals do not highlight specific mistakes: victory is counted by row and column clues, so rely on the numbers.",
+      },
+      {
+        title: "Sectors and modes",
+        text: "Large pictures are split into 5×5 and 10×10 sectors. Each sector has its own numbers, while progress and hints are shared. On a computer the full-board mode shows the whole picture with zoom and keyboard controls.",
+      },
+    ],
+    links: [
+      { label: "How to solve: step-by-step guide", path: "/yaponskie-krossvordy/kak-reshat/" },
+      { label: "Guide: rules and formats", path: "/yaponskie-krossvordy/" },
+      { label: "10×10 crosswords", path: "/yaponskie-krossvordy/10x10/" },
+    ],
+    faqTitle: "Questions about notation",
+    faq: [
+      {
+        question: "What does zero mean in the clues?",
+        answer: "Nothing: zero is not used. A line without numbers is completely empty.",
+      },
+      {
+        question: "Why does a hint not work?",
+        answer:
+          "Either the supply is empty and you need to wait, or there is nothing left to reveal — every cell is already correct.",
+      },
+      {
+        question: "Does the supply reset when I switch modes?",
+        answer:
+          "No. In murals 5×5, 10×10 and full board share one supply per picture.",
+      },
+      {
+        question: "Are hints paid?",
+        answer: "No, they are free and require no account.",
       },
     ],
   },
@@ -583,6 +707,12 @@ const en: SeoContent = {
 };
 
 /** Страницы-посадочные, у которых одинаковый набор блоков. */
-export type SeoLandingKey = "hub" | "guide" | "online" | "size" | "beginner";
+export type SeoLandingKey =
+  | "hub"
+  | "guide"
+  | "notation"
+  | "online"
+  | "size"
+  | "beginner";
 
 export const seoContent: Record<SeoLocale, SeoContent> = { ru, en };
