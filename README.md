@@ -149,6 +149,7 @@ npm run mural
 - `BACKEND.md` — PocketBase, аккаунты, синхронизация и SMTP.
 - `deploy/` — VPS, Caddy, systemd и бэкапы.
 - `INFRASTRUCTURE.md` — домен, VPS, DNS и SSH без секретов.
+- `docs/architecture.png` — блок-схема архитектуры проекта.
 - `/privacy/` — политика конфиденциальности для посетителей.
 - `IDEAS.md` — бэклог и статусы.
 - `ROADMAP.md` — что исправить, улучшить и доделать: приоритеты и критерии готовности.
