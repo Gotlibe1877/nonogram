@@ -70,6 +70,7 @@ export function organizationJsonLd(): JsonLd {
     url: absoluteUrl("/"),
     logo: absoluteUrl("/og.jpg"),
     email: "japcross@mail.ru",
+    sameAs: ["https://vk.ru/nonogramka"],
     founder: {
       "@type": "Person",
       name: "Илья Даньшин",

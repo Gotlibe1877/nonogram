@@ -52,6 +52,14 @@ export function AboutView() {
 
         <p>
           <a href={`mailto:${copy.email}`}>{copy.email}</a>
+          {" · "}
+          <a
+            href="https://vk.ru/nonogramka"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {locale === "ru" ? "Сообщество ВКонтакте" : "VK community"}
+          </a>
         </p>
       </div>
     </section>

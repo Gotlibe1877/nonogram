@@ -147,6 +147,18 @@ test("страница «О проекте»: автор, почта и Organiza
   expect(jsonLd).toContain('"@type":"AboutPage"');
 });
 
+test("ссылка на сообщество ВКонтакте", async ({ page }) => {
+  await page.goto("/");
+  const vk = page.locator('.site-footer a[href="https://vk.ru/nonogramka"]');
+  await expect(vk).toHaveCount(1);
+  await expect(vk).toHaveAttribute("target", "_blank");
+
+  await page.goto("/about/");
+  await expect(
+    page.getByRole("link", { name: "Сообщество ВКонтакте" }),
+  ).toHaveAttribute("href", "https://vk.ru/nonogramka");
+});
+
 test("sitemap содержит посадочные страницы", async ({ page }) => {
   const response = await page.request.get("/sitemap.xml");
   const text = await response.text();

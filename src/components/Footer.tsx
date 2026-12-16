@@ -35,6 +35,13 @@ export function Footer() {
           <a href={withBase("/yaponskie-krossvordy/")}>
             {t("footer.crosswords")}
           </a>
+          <a
+            href="https://vk.ru/nonogramka"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t("footer.vk")}
+          </a>
           <a href={withBase("/privacy/")}>{t("footer.privacy")}</a>
           <DonateButton variant="footer" />
           <a href={withBase("/")}>{t("footer.top")}</a>
