@@ -60,6 +60,14 @@ export function AboutView() {
           >
             {locale === "ru" ? "Сообщество ВКонтакте" : "VK community"}
           </a>
+          {" · "}
+          <a
+            href="https://max.ru/join/XqWmFuLMR3NxL1A4InKSkf7joKPzPWMF0O9QEnrdHA8"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {locale === "ru" ? "Канал в MAX" : "MAX channel"}
+          </a>
         </p>
       </div>
     </section>

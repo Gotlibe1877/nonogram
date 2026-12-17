@@ -339,6 +339,7 @@ const ru = {
   "footer.more": "Ещё",
   "footer.crosswords": "Японские кроссворды",
   "footer.vk": "ВКонтакте",
+  "footer.max": "Канал в MAX",
   "analytics.noticeTitle": "Аналитика",
   "analytics.notice":
     "Разрешить Яндекс.Метрику? Она использует cookies и помогает понять, какими страницами пользуются. Без согласия счётчик не загружается.",
@@ -682,6 +683,7 @@ const en: Record<MessageKey, ReactNode> = {
   "footer.more": "More",
   "footer.crosswords": "Japanese crosswords",
   "footer.vk": "VK",
+  "footer.max": "MAX channel",
   "analytics.noticeTitle": "Analytics",
   "analytics.notice":
     "Allow Yandex Metrica? It uses cookies and helps to see which pages are used. Without consent the counter does not load.",

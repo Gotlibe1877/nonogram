@@ -42,6 +42,13 @@ export function Footer() {
           >
             {t("footer.vk")}
           </a>
+          <a
+            href="https://max.ru/join/XqWmFuLMR3NxL1A4InKSkf7joKPzPWMF0O9QEnrdHA8"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t("footer.max")}
+          </a>
           <a href={withBase("/privacy/")}>{t("footer.privacy")}</a>
           <DonateButton variant="footer" />
           <a href={withBase("/")}>{t("footer.top")}</a>
