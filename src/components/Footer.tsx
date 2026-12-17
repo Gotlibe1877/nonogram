@@ -49,6 +49,13 @@ export function Footer() {
           >
             {t("footer.max")}
           </a>
+          <a
+            href="https://ok.ru/group/70000063321007"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t("footer.ok")}
+          </a>
           <a href={withBase("/privacy/")}>{t("footer.privacy")}</a>
           <DonateButton variant="footer" />
           <a href={withBase("/")}>{t("footer.top")}</a>

@@ -68,6 +68,14 @@ export function AboutView() {
           >
             {locale === "ru" ? "Канал в MAX" : "MAX channel"}
           </a>
+          {" · "}
+          <a
+            href="https://ok.ru/group/70000063321007"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {locale === "ru" ? "Группа в Одноклассниках" : "OK group"}
+          </a>
         </p>
       </div>
     </section>
