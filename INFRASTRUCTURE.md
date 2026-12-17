@@ -122,7 +122,7 @@ ssh -i ~/.ssh/nonogramka_deploy root@195.19.12.141
 
 | Компонент | Версия / состояние |
 |---|---|
-| Caddy | 2.11.9, слушает 80/443, конфиг `/etc/caddy/Caddyfile` |
+| Caddy | 2.11.9, слушает 80/443, конфиг `/etc/caddy/Caddyfile`; дополнительно импортирует `/etc/caddy/sites/*.caddy` |
 | PocketBase | 0.40.6, слушает `127.0.0.1:8090` |
 | Схема БД | миграция `pb_migrations/1765000000_create_progress.js` |
 | Коллекции | `users`, `progress` (уникальный индекс по `user`) |
