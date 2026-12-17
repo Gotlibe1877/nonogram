@@ -1005,9 +1005,9 @@ export const generatedMurals = [
   },
   {
     id: "goat",
-    ru: "Козёл",
-    en: "Goat",
-    jp: "山羊",
+    ru: "Год огненной козы",
+    en: "Year of the Fire Goat",
+    jp: "火の山羊",
     seal: "羊",
     width: 200,
     height: 200,
