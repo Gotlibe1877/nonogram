@@ -32,11 +32,18 @@ export type Sector = {
   givens: MuralGiven[];
 };
 
-export const murals: Mural[] = generatedMurals.map((mural) => ({
-  ...mural,
-  sectorSizes: [...mural.sectorSizes],
-  solution: [...mural.solution],
-}));
+function currentRelease(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+}
+
+export const murals: Mural[] = generatedMurals
+  .filter((mural) => mural.release <= currentRelease())
+  .map((mural) => ({
+    ...mural,
+    sectorSizes: [...mural.sectorSizes],
+    solution: [...mural.solution],
+  }));
 
 export const getMural = (id: string) =>
   murals.find((mural) => mural.id === id);
