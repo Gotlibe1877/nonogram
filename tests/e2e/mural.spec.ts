@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { Cell } from "../../src/lib/game";
 import { sectorGivens } from "../../src/lib/mural-givens";
+import { groupMuralsByRelease } from "../../src/lib/mural-months";
 import {
   buildSectors,
   getMural,
@@ -244,7 +245,7 @@ test("старый прогресс после замены картинки н�
 test("оценка хризантемами ставится, сбрасывается и не открывает картину", async ({
   page,
 }) => {
-  const mural = murals[0];
+  const mural = groupMuralsByRelease(murals)[0].murals[0];
   await page.goto("/");
 
   const link = page.locator(
